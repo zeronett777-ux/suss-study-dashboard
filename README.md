@@ -1,13 +1,13 @@
 # SUSS Command Centre (Unofficial)
 
-![Version](https://img.shields.io/badge/release-v0.7.3-2c5ea8)
+![Version](https://img.shields.io/badge/release-v0.7.4-2c5ea8)
 ![Platform](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-1f7a4c)
 ![Privacy](https://img.shields.io/badge/privacy-100%25%20local%20%26%20read--only-b45d09)
 ![Licence](https://img.shields.io/badge/licence-Personal%20SUSS%20Use%20Only-646057)
 
 **A centralised, real-time academic Command Centre rendered locally on your own desktop or laptop — built for SUSS Undergraduate and Postgraduate students.**
 
-**[Try Live Interactive Demo](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download v0.7.3 for Chrome & Edge (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[60-Second Setup](#install-in-60-seconds-auto-populates-from-your-logins)** · **[Privacy & Legal](#is-this-safe-30-second-trust-check)**
+**[Try Live Interactive Demo](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download v0.7.4 for Chrome & Edge (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[60-Second Setup](#install-in-60-seconds-auto-populates-from-your-logins)** · **[Privacy & Legal](#is-this-safe-30-second-trust-check)**
 
 ---
 
@@ -76,6 +76,7 @@ Before loading any unpacked browser extension, you should be skeptical. Here is 
 
 ### 5. Kinetic UI, instant search, themes & mail digest
 - **Smooth 60fps Motion & Quick Themes:** Spring-gliding pill navigation, animated KPI count-ups, self-drawing GPA trend curves, pointer-tracked card spotlights, 1-click **Light / Dark / Auto** header toggle, and 9 customisable front & ambient lighting presets (**Floating Bubbles (Front)**, **Mesh Silk**, **Cosmic Nebula**, **Sunset Aurora**, **Ocean Breathing**, **Chroma Wave**, **Neon Swirl**, **Night Starlight**, **Razer Edge**) with selectable `In front` / `Behind cards` layer depth — all automatically respecting OS `prefers-reduced-motion`.
+- **Study Mode, Zen Focus & Countdown Timer:** One-click `Study Mode` in the header opens a Pomodoro / Deep Study / Custom countdown ring (`25m`, `50m`, `5m`, `15m`, or `1–180m`), live browser-tab timer, gentle Web Audio chime, distraction-free `Zen focus` toggle, local scratchpad, and a live `Dd HHh MMm SSs` countdown to your next SUSS exam or deadline.
 - **Global Quick Search (`/` or `Cmd+K`):** Press `/` anywhere in the dashboard to search across courses, Canvas scores, the 3-year roadmap, announcements, SUSSConnect posts, and inbox threads.
 - **Quick-Launch SUSS Portal Strip:** One-click shortcuts to `Canvas`, `eServices`, `Progression`, `Course Offer`, `Results`, and `SUSSConnect`.
 - **SUSS Mail Digest (`SUSS email`):** Categorises Canvas inbox conversations and notifications by topic with unread bars, a 12-month bar chart, and keyword search.
@@ -85,7 +86,7 @@ Before loading any unpacked browser extension, you should be skeptical. Here is 
 
 ## Install in 60 seconds (auto-populates from your logins)
 
-1. Download **`suss-command-centre-v0.7.3.zip`** from [**Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it.
+1. Download **`suss-command-centre-v0.7.4.zip`** from [**Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and turn on **Developer mode** (top-right).
 3. Click **Load unpacked** and select the unzipped `suss-study-dashboard` folder (the one containing `manifest.json`).
 4. The **Welcome** guide opens automatically (or click the extension icon anytime):
@@ -141,8 +142,8 @@ Canvas REST API (JSON)    eServices Pages (HTML)        SUSSConnect (JSON)
 - **Spot a layout change or parser bug?** Open **Sources and settings -> Connection details -> Copy details** (contains no cookies or passwords) and open a GitHub Issue or Pull Request.
 
 ```text
-Release bundle (suss-command-centre-v0.7.3.zip):
-  manifest.json               Manifest V3 extension manifest (v0.7.3, PI: W2410538)
+Release bundle (suss-command-centre-v0.7.4.zip):
+  manifest.json               Manifest V3 extension manifest (v0.7.4, PI: W2410538)
   LICENSE / TERMS.md          All-Rights-Reserved Personal SUSS Student Use Licence & SG-law Terms
   PRIVACY.md                  Local-only zero-server Privacy Notice
   icons/                      Extension toolbar icons (16, 32, 48, 128 px)

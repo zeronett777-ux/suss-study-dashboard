@@ -1,13 +1,13 @@
 # SUSS Command Centre (Unofficial)
 
-![Version](https://img.shields.io/badge/release-v0.7.5-2c5ea8)
-![Platform](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-1f7a4c)
+![Version](https://img.shields.io/badge/release-v0.7.6-2c5ea8)
+![Platform](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(1--Click%20%2B%20Auto--Update)-1f7a4c)
 ![Privacy](https://img.shields.io/badge/privacy-100%25%20local%20%26%20read--only-b45d09)
 ![Licence](https://img.shields.io/badge/licence-Personal%20SUSS%20Use%20Only-646057)
 
 **A centralised, real-time academic Command Centre rendered locally on your own desktop or laptop — built for SUSS Undergraduate and Postgraduate students.**
 
-**[Try Live Interactive Demo](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download v0.7.5 for Chrome & Edge (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[60-Second Setup](#install-in-60-seconds-auto-populates-from-your-logins)** · **[Privacy & Legal](#is-this-safe-30-second-trust-check)**
+**[✨ 1-Click Add to Laptop (Auto-Updates)](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download v0.7.6 Extension (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[Setup Options](#add-to-your-laptop-1-click--auto-update)** · **[Privacy & Legal](#is-this-safe-30-second-trust-check)**
 
 ---
 
@@ -84,18 +84,18 @@ Before loading any unpacked browser extension, you should be skeptical. Here is 
 
 ---
 
-## Install in 60 seconds (auto-populates from your logins)
+## Add to your laptop (1-click & auto-update)
 
-1. Download **`suss-command-centre-v0.7.5.zip`** from [**Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it.
+### Option A — Recommended for Everyone (Zero Technical Setup · Updates Automatically)
+1. Open **[SUSS Command Centre](https://suss-command-centre-mockup.prototype-01.workers.dev/)** in Chrome or Microsoft Edge on your laptop.
+2. Click **✨ 1-Click Add (Auto-Updates)** -> **Add to My Laptop (1 Click)**.
+3. Done! It pins straight to your Mac Dock or Windows Taskbar, includes **Study Mode + Custom TMA/GBA/Exam Countdowns + GPA & Pass/Fail Calculator + 3-Year Module Planner**, and **updates itself automatically** whenever new features (such as **LearnNova**) launch.
+
+### Option B — Full SUSS Portal Auto-Sync Extension (Canvas + SIMS eServices)
+1. Download **`suss-command-centre-v0.7.6.zip`** from [**Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and turn on **Developer mode** (top-right).
 3. Click **Load unpacked** and select the unzipped `suss-study-dashboard` folder (the one containing `manifest.json`).
-4. The **Welcome** guide opens automatically (or click the extension icon anytime):
-   - Click **Open remaining login pages** and sign in to **Canvas**, **eServices**, and **SUSSConnect** in the same browser.
-   - Each row turns green automatically — as soon as all 3 are signed in, the extension **immediately pulls your data** and opens your populated Command Centre. *(No extra setup clicks needed; OneDrive backup folder is optional.)*
-
-> **Tip:** Pin the extension to your browser toolbar. It refreshes in the background automatically (default: every 60 minutes) and sends desktop reminders before upcoming deadlines and exams. Click **Compute all** anytime for an immediate refresh.
-
-*(Browsers only allow 1-click installs without Developer mode via their official extension stores; see [STORE.md](STORE.md) for store-publishing notes.)*
+4. Sign in to **Canvas**, **eServices**, and **SUSSConnect** in the same browser — your courses, exam venues, and deadlines sync locally automatically, and a built-in **✨ Update Ready (1-Click)** badge notifies you whenever a new release is out.
 
 ---
 

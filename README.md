@@ -128,7 +128,8 @@ Canvas REST API (JSON)    eServices Pages (HTML)        SUSSConnect (JSON)
 | **SUSSConnect** (`sussconnect.suss.edu.sg`) | SUSS Students topic news, upcoming events, unread notification count |
 | **My Calendars** *(Optional)* | Private `.ics` / `webcal://` links you approve one host at a time, or local `.ics` file imports |
 
-### Deliberately excluded
+### Deliberately excluded & upcoming
+- **Learnova *(Planned)*:** Not included yet as the author does not currently have access to Learnova; the extension will be updated with a Learnova segment once access is available.
 - **Fees / ePayment:** Hands off to a payment gateway with your student ID, so it is never read — the Fees tile links straight to ePayment instead.
 - **SUSS Outlook mailbox:** Requires a Microsoft Graph OAuth app approved by SUSS IT; the **SUSS email** tab summarises Canvas inbox/notifications and links straight to Outlook on the web.
 

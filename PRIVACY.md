@@ -1,6 +1,6 @@
 # Privacy & Local-Only Data Notice
 
-**Last updated: 1 December 2026 (v0.7.4)**
+**Last updated: 1 December 2026 (v0.7.5)**
 
 SUSS Command Centre (Unofficial) is a 100% local, client-side browser extension that renders all data strictly inside your own desktop or laptop browser. See also [TERMS.md](TERMS.md) for Terms of Use, Disclaimer of Warranties, and Singapore-law Limitation of Liability.
 

@@ -1,6 +1,6 @@
 # Terms of Use, Legal Disclaimer & Limitation of Liability
 
-**Effective date: 1 December 2026 (v0.7.4)**  
+**Effective date: 1 December 2026 (v0.7.5)**  
 **Project:** SUSS Command Centre (Unofficial)  
 **Author:** SUSS Student (PI: `W2410538`)  
 **Licence:** [All Rights Reserved — Personal SUSS Student Use Only](LICENSE)

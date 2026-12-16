@@ -1,13 +1,13 @@
 # SUSS Command Centre (Unofficial)
 
-![Version](https://img.shields.io/badge/release-v0.8.0-2c5ea8)
+![Version](https://img.shields.io/badge/release-v0.8.1-2c5ea8)
 ![Platform](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-1f7a4c)
 ![Privacy](https://img.shields.io/badge/privacy-100%25%20local%20%26%20read--only-b45d09)
 ![Licence](https://img.shields.io/badge/licence-Personal%20SUSS%20Use%20Only-646057)
 
 **A centralised, real-time academic Command Centre rendered locally on your own desktop or laptop — built for SUSS Undergraduate and Postgraduate students.**
 
-**[Try Live Interactive Demo](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download v0.8.0 for Chrome & Edge (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[60-Second Setup](#install-in-60-seconds-auto-populates-from-your-logins)** · **[Privacy & Legal](#is-this-safe-30-second-trust-check)**
+**[Try Live Interactive Demo](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download v0.8.1 for Chrome & Edge (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[60-Second Setup](#install-in-60-seconds-auto-populates-from-your-logins)** · **[Privacy & Legal](#is-this-safe-30-second-trust-check)**
 
 ---
 
@@ -69,6 +69,7 @@ Before loading any unpacked browser extension, you should be skeptical. Here is 
 ### 3. Course score calculator, P/F conversion & Optimum CGPA Optimiser (`Grades`)
 - **Course Score & Exam / ECA Target Calculator:** Auto-imports released Canvas marks into weighted **OCAS + OES** components, checks SUSS's dual `>= 40%` pass gates (`OCAS >= 40%` and `OES >= 40%`), and computes the **exact Exam / ECA score (`/100`) needed** for `A+`, `A`, `A-`, `B+`, `B`, `B-`, `C+`, or minimum pass `D`, with 1-click push into the P/F Optimiser.
 - **Pass/Fail (P/F) Conversion & Exact Optimum CGPA Optimiser:** Tracks your remaining **SUSS Core** and **Non-Core** P/F credit-unit quotas (auto-detected for PT Basic `15+15`, PT Honours `20+20`, FT Honours `40+10`, Law `15`, or custom caps) and runs an exact knapsack fractional solver (`✨ Optimise P/F for Max CGPA` or `Shield Band — Save Quota`) to find the globally optimal P/F combination and exact marginal CGPA impact of every course.
+- **Official SUSS & External Scholarships Directory (`Scholarships`):** Covers all 7 categories of scholarships, sponsorships, and study awards tenable at SUSS (Core SUSS Merit, Donor-Sponsored, HomeTeamNS / SAFRA / NTUC Sponsorships, School of Law, Postgraduate & PhD Research, External Government / Sector awards such as MHA, NCSS & ECDA, and Means-Tested Full-Tuition Aid) — matched live against your current and P/F-optimised CGPA, with verified official source hyperlinks on every entry.
 - **GPA Trend Chart:** Interactive semester GPA bar + cumulative GPA line chart on SUSS's full `0.00–5.00` scale with Honours reference bands (`4.50`, `4.00`, `3.50`, `3.00`).
 - **All Scores in One Place:** Released eServices exam results (or the official results release date) alongside every released Canvas TMA, GBA, PCT, and RJ score.
 
@@ -89,7 +90,7 @@ Before loading any unpacked browser extension, you should be skeptical. Here is 
 
 ## Install in 60 seconds (auto-populates from your logins)
 
-1. Download **`suss-command-centre-v0.8.0.zip`** from [**Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it.
+1. Download **`suss-command-centre-v0.8.1.zip`** from [**Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and turn on **Developer mode** (top-right).
 3. Click **Load unpacked** and select the unzipped `suss-study-dashboard` folder (the one containing `manifest.json`).
 4. The **Welcome** guide opens automatically (or click the extension icon anytime):
@@ -145,8 +146,8 @@ Canvas REST API (JSON)    eServices Pages (HTML)        SUSSConnect (JSON)
 - **Spot a layout change or parser bug?** Open **Sources and settings -> Connection details -> Copy details** (contains no cookies or passwords) and open a GitHub Issue or Pull Request.
 
 ```text
-Release bundle (suss-command-centre-v0.8.0.zip):
-  manifest.json               Manifest V3 extension manifest (v0.8.0, PI: W2410538)
+Release bundle (suss-command-centre-v0.8.1.zip):
+  manifest.json               Manifest V3 extension manifest (v0.8.1, PI: W2410538)
   LICENSE / TERMS.md          All-Rights-Reserved Personal SUSS Student Use Licence & SG-law Terms
   PRIVACY.md                  Local-only zero-server Privacy Notice
   icons/                      Extension toolbar icons (16, 32, 48, 128 px)

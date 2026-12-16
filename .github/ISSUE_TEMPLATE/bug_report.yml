@@ -1,25 +1,25 @@
 name: Bug Report / Parser Adjustment
-description: Report a layout change or bug (DO NOT attach personal data, grades, cookies, or suss-data.json)
+description: Report a layout change or bug (do not attach personal data, grades, cookies, or suss-data.json)
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        ### Personal Data Protection Warning (PDPA)
-        **NEVER paste or upload** your Student PI, NRIC/FIN, full name, session cookies, passwords, unredacted screenshots of grades, or `suss-data.json` into a public GitHub Issue. Use **Sources and settings → Connection details → Copy details** instead (it contains zero cookies, passwords, or page content).
+        ### Privacy Reminder
+        **Please do NOT paste or upload** your Student ID, NRIC/FIN, full name, session cookies, passwords, unredacted grade screenshots, or `suss-data.json` into a public GitHub Issue. Use **Sources and settings → Connection details → Copy details** instead (it contains no cookies, passwords, or personal records).
   - type: checkboxes
     id: privacy-confirm
     attributes:
-      label: Privacy Check (Mandatory)
+      label: Privacy Check
       options:
-        - label: I confirm this report contains NO personal details, NRIC/FIN, Student PI, cookies, or `suss-data.json` exports.
+        - label: I confirm this issue contains no personal details, Student ID, cookies, or `suss-data.json` exports.
           required: true
   - type: textarea
     id: description
     attributes:
       label: What happened?
-      placeholder: Describe which tab or eServices/Canvas section did not display as expected.
+      placeholder: Describe which tab or Canvas/eServices section did not display as expected.
     validations:
       required: true
   - type: textarea

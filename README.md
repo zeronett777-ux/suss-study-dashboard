@@ -1,178 +1,197 @@
 # SUSS Command Centre (Unofficial)
 
-![Version](https://img.shields.io/badge/release-v0.8.3-2c5ea8)
+![Release](https://img.shields.io/badge/release-v0.8.4-2c5ea8)
 ![GitHub Downloads](https://img.shields.io/github/downloads/zeronett777-ux/suss-study-dashboard/total?label=GitHub%20downloads&color=0e7490)
-![Platform](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-1f7a4c)
-![Privacy](https://img.shields.io/badge/privacy-100%25%20local%20%26%20read--only-b45d09)
-![Licence](https://img.shields.io/badge/licence-Personal%20SUSS%20Use%20Only-646057)
+![Browser](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-1f7a4c)
+![Privacy](https://img.shields.io/badge/data-100%25%20local%20%26%20read--only-b45d09)
+![Purpose](https://img.shields.io/badge/purpose-non--commercial%20student%20tool-646057)
 
-**A centralised, real-time academic Command Centre rendered locally on your own desktop or laptop — built for SUSS Undergraduate and Postgraduate students.**
+A local, read-only Chrome and Edge extension built for **SUSS Undergraduate and Postgraduate students** to view coursework deadlines, scores, degree progression, Pass/Fail simulations, module planning, scholarships, announcements, and calendar clashes in one place on their own computer.
 
-**[Try Live Interactive Demo](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download v0.8.3 for Chrome & Edge (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[60-Second Setup](#install-in-60-seconds-auto-populates-from-your-logins)** · **[Privacy & Legal](#is-this-safe-30-second-trust-check)**
-
----
-
-## Why I built this
-
-Every semester at SUSS means bouncing across at least four places just to stay on top of coursework: **Canvas** for deadlines and TMA/GBA scores, **eServices** for credit units, academic progression, course offers, exam seats, and GPA, **SUSSConnect** for campus advisories, and your own **Google / Apple / Outlook calendar** to check for work or family clashes.
-
-This extension pulls everything your own browser logins can already see into **one centralised dashboard rendered right on your own laptop or desktop** — so you can open one tab and immediately know what is due next, where your GPA stands, which modules run over the next 3 years, and whether anything clashes with your schedule.
+**[Live Interactive Demo](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download Latest Release (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[Functions Available](#functions-available-in-this-extension)** · **[60-Second Install](#quick-install-60-seconds)** · **[Auto-Update](#1-click-auto-update-retains-cached-data)** · **[Privacy & Architecture](#how-it-works-locally)** · **[Disclaimer](#disclaimer--non-commercial-notice)**
 
 ---
 
-## Is this safe? (30-second trust check)
+## Overview
 
-Before loading any unpacked browser extension, you should be skeptical. Here is the exact security model:
+Managing a semester at SUSS typically requires checking several separate portals: **Canvas** for assignment deadlines, quizzes, and marks; **eServices** for academic progression, course offers, exam timetables, and GPA; **SUSSConnect** for student notices and events; and personal **Google, Apple, or Outlook calendars** to spot schedule clashes.
 
-| Question | Answer |
+**SUSS Command Centre** reads the pages your browser is already signed into and organises them into a single local dashboard on your laptop or desktop — with zero external developer servers, zero password prompts, and zero write actions.
+
+---
+
+## Functions Available in This Extension
+
+### Quick Feature Matrix
+
+| Tab / Area | Core Functions Available |
 |---|---|
-| **Does it ask for my SUSS password?** | **No.** It uses the browser sessions you are already signed into. |
-| **Does any data leave my computer?** | **No.** Zero external servers, zero databases, zero analytics, zero trackers. Everything lives in your browser's local `chrome.storage.local`. |
-| **Does it read or store my NRIC, Student PI, or full name?** | **No.** eServices identity fields are skipped by the parser, and Canvas `/users/self` is only used to verify your login session (neither your name nor user ID is stored). |
-| **Can it submit work, confirm/drop courses, or pay fees?** | **No.** Every request is strictly read-only `GET`. It never clicks Submit, Confirm, Drop, or Pay. |
-| **How can I verify zero data leaves my laptop?** | Open Chrome/Edge DevTools (`Network` tab) anytime: every request goes strictly via read-only `GET` to `canvas.suss.edu.sg`, `sims1.suss.edu.sg`, and `sussconnect.suss.edu.sg` — zero external servers, zero analytics, zero telemetry. |
-
-> *Unofficial community tool — not affiliated with or endorsed by Singapore University of Social Sciences (SUSS). Provided strictly "AS IS" under the [Personal SUSS Student Use Licence (All Rights Reserved)](LICENSE) and [Terms of Use & Legal Disclaimer](TERMS.md) (Singapore law). All data stays 100% on your own device; please always check and verify against the actual data on official SUSS Canvas and eServices portals, as the author is not liable for any discrepancies, errors, missed deadlines/exams, course offer/registration issues, device data exposure, or losses to the maximum extent permitted by law. Read [TERMS.md](TERMS.md) and [PRIVACY.md](PRIVACY.md) before installing.*
-
----
-
-## Screenshots & Themes (Sanitised Demo)
-
-*All screenshots below use generic placeholder modules with personal scores, GPA, and degree progress omitted.*
-
-| Theme & Feature | Preview |
-|---|---|
-| **Overview — Warm Paper (Light)**<br>Hero Command Bar, Quick Search (`/`), Portal Strip, Live Countdowns, KPI Tiles | ![Overview Warm Paper](docs/screenshots/01-overview-warm-paper.png) |
-| **Dark Mode + Front Floating Bubbles & Lighting Panel**<br>Front-elevated lighting popover (`z-index: 10015`) + click-through `Bubbles (Front)` & 9 lighting presets | ![Dark Mode Sunset Aurora](docs/screenshots/02-dark-aurora-lighting-panel.png) |
-| **Course Command Cards — Deep Ocean Breathing FX**<br>Active semester courses with tutorial groups, Canvas score badges, exam seats, and Clash alerts | ![Course Command Cards](docs/screenshots/03-overview-ocean-course-cards.png) |
-| **3-Year Academic Progression Roadmap — Chroma Rainbow Wave**<br>Filterable `2027–2029` `Available (EVE)` modules and graduation CU breakdown | ![Modules Roadmap](docs/screenshots/04-modules-suss-navy-roadmap.png) |
-| **Interactive GPA What-If Simulator — Midnight Slate Dark**<br>Test expected grades & P/F conversions to preview Projected SGPA, CGPA, and Honours band | ![GPA What-If Simulator](docs/screenshots/05-grades-slate-gpa-simulator.png) |
-| **Unified Calendar & Clash Finder — Sage + Edge Matrix FX**<br>Merges SUSS exams/deadlines with Google, Apple & Outlook calendars and flags overlapping times | ![Calendar Clash Finder](docs/screenshots/06-calendar-sage-clash-finder.png) |
+| **Overview** | Automatic UG / PG programme detection, active semester course cards (tutorial group, released Canvas marks, exam seat), live countdown spotlight, clickable KPI tiles, and 1-click SUSS portal shortcuts |
+| **Attention** | Priority queue of open, late, and missing coursework items with direct Canvas links, imminent calendar clash warnings, and SUSSConnect notices tagged by course relevance |
+| **Grades — Score Calculator** | Weighted **OCAS + OES** course score calculator, automatic Canvas mark import, dual `>= 40%` pass-threshold check, and exact **Exam / ECA target score (`/100`)** needed for `A+` through `D` |
+| **Grades — P/F & CGPA Optimiser** | Tracks remaining **SUSS Core** and **Non-Core** Pass/Fail credit-unit quotas and runs an exact mathematical solver to find the P/F combination that maximises CGPA or shields a target Honours band, plus GPA trend charts |
+| **Modules — Remaining Planner** | 3-year progression roadmap (`Jan` / `Jul` runs), auto-paced semester planner (`Balanced`, `Fastest`, `Ultra-Light`), manual semester pinning, custom elective slots, and live **Projected Final Graduation CGPA** |
+| **Scholarships** | Directory of **7 scholarship, sponsorship, and financial-aid categories** (18 programmes) matched against your current and P/F-optimised CGPA, with official source hyperlinks on every entry |
+| **Calendar** | Unified monthly and list calendar merging SUSS exams, deadlines, classes, and events with personal `.ics` feeds (Google, Apple, Outlook) plus an automatic **60-Day Clash Finder** |
+| **Journey, Mail & SUSSConnect** | Intake-to-graduation semester timeline, local study notes, Canvas inbox and notification digest with topic filters, and SUSSConnect campus news and upcoming events |
+| **Header Tools & Study Mode** | Global instant search (`/` or `Cmd+K`), Pomodoro / Deep Study timer (`Study Mode` + `Zen focus`), live `Days / Hours / Mins / Secs` exam countdown, Light/Dark themes, and 9 ambient lighting presets |
+| **Sources & Settings** | **1-Click GitHub Auto-Update** (with live GitHub download counter, `SHA-256` verification, 100% cache retention, and post-update verification checklist), offline HTML/ICS export, JSON backup/restore, and optional Copilot planning brief |
 
 ---
 
-## What this dashboard tracks for you
+### Detailed Function Breakdown
 
-### 1. Real-time semester command (`Overview` & `Attention`)
-- **Works for Undergrad & Postgrad:** Automatically detects your programme level from eServices and adapts the header (**SUSS Undergraduate Command Centre** or **SUSS Postgraduate Command Centre**).
-- **This Semester Course Cards:** Rolls up each active course into one card with your **tutorial/resit group** (`T01`, `T02`, `R01`), **released Canvas scores** (colour-coded), **exam date & seat**, and **missing submission alerts**, with direct 1-click links into Canvas.
-- **Live Countdown Spotlight:** Highlights urgent open actions alongside day countdowns to upcoming exams, deadlines, SUSS events, and **official exam results release dates** auto-parsed from eServices.
-- **Priority Action List (`Attention`):** Ranks every open, late, or missing item by priority with exact sign-in links, plus SUSSConnect notices tagged for relevance (`Yes: <COURSE>`, `Likely`, `General`).
-- **Clickable KPI Tiles & Live Tab Badges:** Click CU Cleared, CGPA, In-Progress Courses, or Attention counts to jump straight to that filtered view.
+#### 1. Semester Overview & Priority Triage (`Overview` & `Attention`)
+- **Undergraduate & Postgraduate Support:** Detects your programme track from eServices and adapts labels and progression views automatically.
+- **Active Course Command Cards:** Groups each current module with its tutorial or resit group (`T01`, `T02`, `R01`), released Canvas assessment scores, exam date/time/venue/seat, and direct links into Canvas.
+- **Live Countdowns & Results Release Dates:** Counts down to upcoming TMA/GBA/ECA deadlines, quizzes, exams, campus events, and official exam results release dates parsed from eServices.
+- **Priority Attention List:** Ranks open, late, or unsubmitted items by urgency alongside relevant SUSSConnect announcements.
 
-### 2. Degree progression & 3-year module planning (`Modules` & `Journey`)
-- **Interactive Remaining Modules & Graduation CGPA Planner:** Auto-builds a balanced, fastest, or ultra-light multi-semester schedule from `StudentAcademicProgression.aspx`, and lets you **pin modules to specific future semesters**, **add unassigned Free/Minor/Major Electives**, and assign **target grades or planned P/F shields** to preview your **Projected Final Graduation CGPA & Honours Classification** live.
-- **3-Year Progression Roadmap (`StudentAcademicProgression.aspx`):** Displays every course across UCORE, Major, and Minor requirements with presentation semesters (`Jan` / `Jul` across the next 3 years) and 1-click filters (`All`, `Available (EVE)`, `In-Progress`, `Passed`) so you can plan future semesters without hunting through tables.
-- **Credit Unit & Subsidy Tracking:** Visual progress bar across Cleared, In-Progress, and Still-to-Clear CUs, plus remaining candidature and Government Subsidy (GS) window.
-- **eCourse Registration & Offer Confirmation:** Reads your requested courses for next semester (`CourseRegistrationMain.aspx`) and monitors `ECourseOfferConfirmRequest.aspx` (flagging open confirmation deadlines, or cleanly displaying when the confirmation window is closed).
-- **Degree Journey & Private Notes:** Semester-by-semester timeline from intake to estimated finish, plus local study notes saved on your machine.
+#### 2. Course Score & Exam / ECA Target Calculator (`Grades`)
+- **Weighted OCAS + OES Breakdown:** Imports released Canvas marks automatically or lets you configure custom component weights (with quick presets for `50% OCAS + 50% Exam/ECA`, `60/40`, `30% TMA + 40% GBA + 30% ECA`, and `100% Continuous Assessment`).
+- **SUSS Dual Pass-Threshold Check:** Flags whether both Continuous Assessment (`OCAS >= 40%`) and Exam/ECA (`OES >= 40%`) meet minimum component thresholds.
+- **Target Exam / ECA Marks:** Calculates the exact mark (`/100`) required on remaining ungraded components to finish with `A+`, `A`, `A-`, `B+`, `B`, `B-`, `C+`, or `D`, and lets you push projected grades straight into the P/F Optimiser.
 
-### 3. Course score calculator, P/F conversion & Optimum CGPA Optimiser (`Grades`)
-- **Course Score & Exam / ECA Target Calculator:** Auto-imports released Canvas marks into weighted **OCAS + OES** components, checks SUSS's dual `>= 40%` pass gates (`OCAS >= 40%` and `OES >= 40%`), and computes the **exact Exam / ECA score (`/100`) needed** for `A+`, `A`, `A-`, `B+`, `B`, `B-`, `C+`, or minimum pass `D`, with 1-click push into the P/F Optimiser.
-- **Pass/Fail (P/F) Conversion & Exact Optimum CGPA Optimiser:** Tracks your remaining **SUSS Core** and **Non-Core** P/F credit-unit quotas (auto-detected for PT Basic `15+15`, PT Honours `20+20`, FT Honours `40+10`, Law `15`, or custom caps) and runs an exact knapsack fractional solver (`✨ Optimise P/F for Max CGPA` or `Shield Band — Save Quota`) to find the globally optimal P/F combination and exact marginal CGPA impact of every course.
-- **Official SUSS & External Scholarships Directory (`Scholarships`):** Covers all 7 categories of scholarships, sponsorships, and study awards tenable at SUSS (Core SUSS Merit, Donor-Sponsored, HomeTeamNS / SAFRA / NTUC Sponsorships, School of Law, Postgraduate & PhD Research, External Government / Sector awards such as MHA, NCSS & ECDA, and Means-Tested Full-Tuition Aid) — matched live against your current and P/F-optimised CGPA, with verified official source hyperlinks on every entry.
-- **GPA Trend Chart:** Interactive semester GPA bar + cumulative GPA line chart on SUSS's full `0.00–5.00` scale with Honours reference bands (`4.50`, `4.00`, `3.50`, `3.00`).
-- **All Scores in One Place:** Released eServices exam results (or the official results release date) alongside every released Canvas TMA, GBA, PCT, and RJ score.
+#### 3. Pass/Fail (P/F) Conversion & Optimum CGPA Optimiser (`Grades`)
+- **Core & Non-Core Quota Tracking:** Supports SUSS P/F credit-unit buckets across Part-Time Basic (`15 Core + 15 Non-Core CU`), Part-Time Honours (`20 + 20 CU`), Full-Time Honours (`40 + 10 CU`), Pre-2023 / Law quotas, or custom CU caps.
+- **Exact Optimum CGPA Solver:** Computes the marginal CGPA impact of every eligible module and recommends the exact P/F conversion set to either **maximise overall CGPA** or **shield a chosen Honours band while conserving P/F quota** for later semesters.
+- **Visual GPA History & Full Score Tables:** Plots semester GPA bars against cumulative GPA (`0.00–5.00`) and consolidates released eServices exam results with Canvas coursework marks.
 
-### 4. Unified calendar & clash finder (`Calendar`)
-- **Everything on One Calendar:** Combines eServices exams, Canvas deadlines & classes, SUSSConnect events, exam results release dates, and your own **Google, Apple (iCloud/Mac), or Outlook calendars** (via private `.ics` links or `.ics` file imports).
-- **Automatic Clash Finder:** Detects overlapping timed events over the next 60 days and flags imminent clashes (especially exam clashes) inside your Attention list.
+#### 4. Remaining Modules & Graduation Planner (`Modules` & `Journey`)
+- **Interactive Multi-Semester Planner:** Builds a suggested schedule (`Balanced`, `Fastest Realistic Finish`, or `Ultra-Light`) from your remaining requirements and `Jan` / `Jul` module presentation windows.
+- **Custom Pinning, Electives & Final CGPA Forecast:** Pin modules to specific future semesters, add unassigned Free/Major/Minor electives, and set target letter grades or planned P/F shields to see your **Projected Final Graduation CGPA and Honours Band** update live.
+- **3-Year Progression Roadmap & Course Offers:** Filter `StudentAcademicProgression.aspx` by `Available`, `In-Progress`, or `Passed`, monitor next-semester `eCourse Registration` requests and `eCourse Offer Confirmation` status, and track cleared/in-progress/remaining CUs and Government Subsidy windows.
 
-### 5. Kinetic UI, instant search, themes & mail digest
-- **Smooth 60fps Motion & Quick Themes:** Spring-gliding pill navigation, animated KPI count-ups, self-drawing GPA trend curves, pointer-tracked card spotlights, 1-click **Light / Dark / Auto** header toggle, and 9 customisable front & ambient lighting presets (**Floating Bubbles (Front)**, **Mesh Silk**, **Cosmic Nebula**, **Sunset Aurora**, **Ocean Breathing**, **Chroma Wave**, **Neon Swirl**, **Night Starlight**, **Razer Edge**) with selectable `In front` / `Behind cards` layer depth — all automatically respecting OS `prefers-reduced-motion`.
-- **Study Mode, Zen Focus & Countdown Timer:** One-click `Study Mode` in the header opens a Pomodoro / Deep Study / Custom countdown ring (`25m`, `50m`, `5m`, `15m`, or `1–180m`), live browser-tab timer, gentle Web Audio chime, distraction-free `Zen focus` toggle, local scratchpad, and a live `Dd HHh MMm SSs` countdown to your next SUSS exam or deadline.
-- **Global Quick Search (`/` or `Cmd+K`):** Press `/` anywhere in the dashboard to search across courses, Canvas scores, the 3-year roadmap, announcements, SUSSConnect posts, and inbox threads.
-- **Quick-Launch SUSS Portal Strip:** One-click shortcuts to `Canvas`, `eServices`, `Progression`, `Course Offer`, `Results`, and `SUSSConnect`.
-- **SUSS Mail Digest (`SUSS email`):** Categorises Canvas inbox conversations and notifications by topic with unread bars, a 12-month bar chart, and keyword search.
-- **1-Click In-Extension Auto-Update from GitHub:** Months after installing, click **`✨ Update & Auto-Load`** in the header or under `Sources and settings` — the extension fetches the SHA-256-verified update bundle directly from GitHub, installs it into your linked unpacked extension folder, auto-reloads Chrome while **retaining 100% of your cached scores, P/F selections, module plan, calendars, and notes**, and opens a **Post-Update Verification Checklist** prompting you to review all cached data against official SUSS portals.
-- **Portable Offline Backup & AI Study Brief:** Exports a self-contained offline `SUSS-Dashboard.html` + `suss-calendar.ics` into your OneDrive or Downloads folder, and drafts a PII-free planning prompt for Microsoft 365 Copilot (SUSS account) or any study assistant.
+#### 5. Scholarships, Sponsorships & Financial Aid Directory (`Scholarships`)
+- **7 Categories Covered:** Includes SUSS Core Merit Scholarships, Donor-Sponsored Awards, SAFRA / HomeTeamNS / NTUC Sponsorships, School of Law Awards, Postgraduate & PhD Scholarships, External Government/Sector Scholarships (such as MHA, NCSS, and ECDA), and Tuition Aid / Bursaries.
+- **Live CGPA Matching & Official Source Links:** Highlights awards matching your detected study track and current or P/F-optimised CGPA, supports bond-free and shortlist (`★`) filtering, and links directly to the official SUSS or external application page for every entry.
 
----
+#### 6. Unified Calendar & 60-Day Clash Finder (`Calendar`)
+- **Combined Academic & Personal Schedule:** Merges SUSS exams, Canvas assignment due dates, class sessions, and SUSSConnect events with private `.ics` links or `.ics` file imports from Google Calendar, Apple Calendar, or Outlook.
+- **Automatic Clash Detection:** Identifies overlapping timed events over the next 60 days so exam or class conflicts with work and family commitments stand out early.
 
-## Install in 60 seconds (auto-populates from your logins)
+#### 7. Study Mode, Global Search, Mail Digest & Visual Themes
+- **Study Mode & Focus Timer:** Built-in Pomodoro / Deep Study countdown ring (`25m`, `50m`, `5m`, `15m`, or custom `1–180m`), browser-tab timer readout, optional completion chime, distraction-free `Zen focus`, scratchpad, and live second-by-second exam countdown.
+- **Global Search (`/` or `Cmd+K`):** Jump directly to any module, score, roadmap row, scholarship, announcement, or inbox item.
+- **Canvas Mail Digest & SUSSConnect:** Groups Canvas inbox threads and activity notifications by topic and monthly volume, alongside campus news and events.
+- **Themes & Lighting:** One-click `Light / Dark / Auto` theme toggle plus 9 optional ambient and floating-bubble lighting presets (automatically honouring OS `prefers-reduced-motion`).
 
-1. Download **`suss-command-centre-v0.8.3.zip`** from [**Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it.
-2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and turn on **Developer mode** (top-right).
-3. Click **Load unpacked** and select the unzipped `suss-study-dashboard` folder (the one containing `manifest.json`).
-4. The **Welcome** guide opens automatically (or click the extension icon anytime):
-   - Click **Open remaining login pages** and sign in to **Canvas**, **eServices**, and **SUSSConnect** in the same browser.
-   - Each row turns green automatically — as soon as all 3 are signed in, the extension **immediately pulls your data** and opens your populated Command Centre. *(No extra setup clicks needed; OneDrive backup folder is optional.)*
-
-> **Tip:** Pin the extension to your browser toolbar. It refreshes in the background automatically (default: every 60 minutes) and sends desktop reminders before upcoming deadlines and exams. Click **Compute all** anytime for an immediate refresh.
-
-*(Browsers only allow 1-click installs without Developer mode via their official extension stores; see [STORE.md](STORE.md) for store-publishing notes.)*
+#### 8. 1-Click Auto-Update, Offline Snapshots & Local Study Brief (`Sources and settings`)
+- **1-Click Auto-Update from GitHub:** Shows live community download counts from GitHub Releases before updating, verifies every file's `SHA-256` hash, reloads the extension in place while **retaining 100% of cached scores, P/F selections, module plans, notes, and calendars**, and prompts you with a post-update checklist to re-sync and review your data.
+- **Portable Offline Copy & JSON Backup:** Saves an offline `SUSS-Dashboard.html` and `suss-calendar.ics` to Downloads or a chosen folder (such as OneDrive), plus full JSON settings/planner backup and restore.
+- **Optional Copilot Study Brief:** Prepares a local, ID-free text summary of upcoming tasks that you can review and manually paste into Microsoft Copilot if desired.
 
 ---
 
-## How it works locally
+## Repository & Extension Structure
 
 ```text
-Your existing browser logins (Canvas · eServices · SUSSConnect)
+Public Repository (zeronett777-ux/suss-study-dashboard)
+├── README.md                     Extension overview, function guide & setup instructions
+├── PRIVACY.md                    Local-only data & read-only architecture notice
+├── TERMS.md                      General terms of use & accuracy/non-liability disclaimer
+├── LICENSE                       Personal non-commercial student use licence
+├── docs/screenshots/             Sanitised UI preview screenshots
+└── release/
+    └── update-bundle.json        SHA-256-verified bundle used by 1-Click Auto-Update
+
+Unpacked Extension Package (suss-command-centre-v0.8.4.zip -> suss-study-dashboard/)
+├── manifest.json                 Chrome / Edge Manifest V3 configuration
+├── icons/                        Toolbar & notification icons (16, 32, 48, 128 px)
+└── src/
+    ├── sw.js                     Read-only background sync, alarms & update checker
+    ├── offscreen.{html,js}       Local DOM parser for eServices HTML tables
+    ├── dashboard.{html,css,js}   Main dashboard UI, calculators, planners & search
+    ├── welcome.{html,css,js}     First-run 3-step portal login & setup guide
+    ├── saver.js                  Local snapshot writer & 1-click GitHub auto-updater
+    └── fx.js                     Optional ambient & floating-bubble lighting canvas
+```
+
+---
+
+## Screenshots (Sanitised Sample Data)
+
+*All previews below use synthetic placeholder modules and sample figures.*
+
+| View | Preview |
+|---|---|
+| **Overview — Light Theme**<br>Header controls, quick search (`/`), portal shortcuts, countdowns & KPI tiles | ![Overview Light](docs/screenshots/01-overview-warm-paper.png) |
+| **Dark Mode & Ambient Lighting Panel**<br>Theme switcher with optional floating-bubble & aurora presets | ![Dark Mode Lighting](docs/screenshots/02-dark-aurora-lighting-panel.png) |
+| **Active Semester Course Cards**<br>Tutorial groups, released Canvas marks, exam seats & status badges | ![Course Cards](docs/screenshots/03-overview-ocean-course-cards.png) |
+| **3-Year Academic Progression & Module Planning**<br>`Jan` / `Jul` availability roadmap & graduation credit-unit progress | ![Modules Roadmap](docs/screenshots/04-modules-suss-navy-roadmap.png) |
+| **Grades, P/F Conversion & CGPA Simulation**<br>Score calculation, P/F simulation & Honours band projections | ![Grades Simulator](docs/screenshots/05-grades-slate-gpa-simulator.png) |
+| **Unified Calendar & Clash Finder**<br>SUSS exams, deadlines, classes & personal `.ics` calendar clash checks | ![Calendar Clash Finder](docs/screenshots/06-calendar-sage-clash-finder.png) |
+
+---
+
+## Quick Install (60 Seconds)
+
+1. Download **`suss-command-centre-v0.8.4.zip`** from [**GitHub Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it to a permanent folder on your computer (for example, `Documents/suss-study-dashboard`).
+2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and switch on **Developer mode** (top-right).
+3. Click **Load unpacked** and select the unzipped `suss-study-dashboard` folder (the folder containing `manifest.json`).
+4. On the **Welcome** page that opens:
+   - Tick the disclaimer confirmation box, sign in to **Canvas**, **eServices**, and **SUSSConnect** in the same browser, and optionally click **Link extension folder** so future GitHub updates install in one click.
+   - Once signed in, the extension pulls your portal data locally and opens your dashboard automatically.
+
+---
+
+## 1-Click Auto-Update (Retains Cached Data)
+
+When a new release is published on GitHub months later, you do not need to re-set your calculators, notes, or calendars:
+
+1. Click **`✨ Update Ready — Auto-Load`** in the top bar (or open **Sources and settings → Update & Auto-Load from GitHub**).
+2. A dialog displays the latest release notes and live GitHub community download count, confirms **100% cached data retention**, verifies all file `SHA-256` hashes from GitHub, writes the updated files into your linked unpacked extension folder, and reloads the extension automatically.
+3. After reloading, a **Post-Update Verification Checklist** opens automatically so you can press **Re-Sync Portals & Verify Now** and double-check your retained cached information against official SUSS portals.
+
+---
+
+## How It Works Locally
+
+```text
+Existing Browser Sessions (Canvas · eServices · SUSSConnect)
         │
-        ▼  Background service worker (hourly, or click "Compute all")
-           Strictly read-only GET requests, spaced 400 ms apart
+        ▼  Background service worker (scheduled sync or "Compute all")
+           Read-only HTTP GET requests, spaced >= 400 ms apart
         │
   ┌─────┴──────────────────────────┬────────────────────────────┐
   ▼                                ▼                            ▼
-Canvas REST API (JSON)    eServices Pages (HTML)        SUSSConnect (JSON)
+Canvas API (JSON)         eServices Pages (HTML)        SUSSConnect (JSON)
                           └─► Local Offscreen Parser
         │                          │                            │
         └──────────────────────────┴────────────────────────────┘
                                    ▼
-         chrome.storage.local (stays on your desktop/laptop only)
-                                   │
+         chrome.storage.local (stored only on your own computer)
                                    ▼
-           SUSS Command Centre Tab + Optional Offline HTML / .ics
+          Dashboard UI + Optional Local HTML / .ics / JSON Backup
 ```
 
-### Exact read-only sources
+### Privacy & Read-Only Safeguards
 
-| Portal | Endpoints / Pages Read |
+| Question | How It Works |
 |---|---|
-| **Canvas** (`canvas.suss.edu.sg`) | `/api/v1/users/self`, `/courses`, `/planner/items` (assignments, quizzes & due discussions), `/courses/:id/students/submissions`, `/announcements`, `/calendar_events`, `/conversations`, `/users/self/activity_stream`, `/conversations/unread_count` |
-| **eServices** (`sims1.suss.edu.sg`) | Student Portal (`default.aspx`), Student Academic Progression (`StudentAcademicProgression.aspx`), eCourse Offer Confirmation (`ECourseOfferConfirmRequest.aspx`), Student Academic Profile (`ViewAcademicProfile.aspx`), Course Timetable (`CourseTimetableMain.aspx`), Personalised Exam Timetable (`StuPersonalizedTimetable.aspx`), View Exam Results (`ViewExamResults.aspx`), eCourse Registration (`CourseRegistrationMain.aspx`) |
-| **SUSSConnect** (`sussconnect.suss.edu.sg`) | SUSS Students topic news, upcoming events, unread notification count |
-| **My Calendars** *(Optional)* | Private `.ics` / `webcal://` links you approve one host at a time, or local `.ics` file imports |
+| **Does it ask for my SUSS password?** | **No.** It reuses the active login sessions already open in your browser. |
+| **Does any personal data leave my computer?** | **No.** There are no developer servers, databases, analytics, or telemetry. Everything stays in `chrome.storage.local` on your device (plus any local folder you explicitly choose for backups). |
+| **Does it store my NRIC, Student PI, or full name?** | **No.** Personal identity fields on eServices and Canvas are skipped and not stored. |
+| **Can it submit assignments, confirm/drop modules, or make payments?** | **No.** All portal requests are strictly read-only `GET` requests. |
+| **How can I verify this myself?** | Open your browser's DevTools `Network` tab while syncing — requests only go to `canvas.suss.edu.sg`, `sims1.suss.edu.sg`, `sussconnect.suss.edu.sg`, GitHub Releases (for version checks), and any optional `.ics` calendar host you explicitly add. |
 
-### Deliberately excluded & upcoming
-- **Learnova *(Planned)*:** Not included yet as the author does not currently have access to Learnova; the extension will be updated with a Learnova segment once access is available.
-- **Fees / ePayment:** Hands off to a payment gateway with your student ID, so it is never read — the Fees tile links straight to ePayment instead.
-- **SUSS Outlook mailbox:** Requires a Microsoft Graph OAuth app approved by SUSS IT; the **SUSS email** tab summarises Canvas inbox/notifications and links straight to Outlook on the web.
-
----
-
-## Troubleshooting & contributing
-
-- **Portal shows red (`log in`):** Open that portal in a normal tab in the same browser, make sure your page loads, keep the tab open, and press **Compute all**.
-- **Spot a layout change or parser bug?** Open **Sources and settings -> Connection details -> Copy details** (contains no cookies or passwords) and open a GitHub Issue or Pull Request.
-
-```text
-Release bundle (suss-command-centre-v0.8.3.zip):
-  manifest.json               Manifest V3 extension manifest (v0.8.3, PI: W2410538)
-  LICENSE / TERMS.md          All-Rights-Reserved Personal SUSS Student Use Licence & SG-law Terms
-  PRIVACY.md                  Local-only zero-server Privacy Notice
-  icons/                      Extension toolbar icons (16, 32, 48, 128 px)
-  src/
-    sw.js                     Bundled read-only background sync & reminder worker
-    offscreen.{html,js}       Local MV3 DOM parser for eServices pages
-    dashboard.{html,css,js}   Command Centre UI, Quick Search, Course Cards & GPA Simulator
-    fx.js                     Front-layer Floating Bubbles & 9 ambient lighting presets
-    welcome.{html,css,js}     Guided 3-step portal sign-in & auto-populate flow
-    saver.js                  Optional local OneDrive / Downloads snapshot writer
-```
-
-## Author, Legal & Non-Commercial Disclaimer
-
-Created by **SUSS Student (PI: `W2410538`)**.  
-All Rights Reserved under the **[Personal SUSS Student Use Licence](LICENSE)** — see [TERMS.md](TERMS.md) (Terms of Use, PDPA 2012 Local-Only Notice & UCTA 1977 Limitation of Liability, governed by Singapore law) and [PRIVACY.md](PRIVACY.md).
-
-> **Non-Commercial Student-Community Disclaimer:** This extension is a free, strictly non-commercial initiative designed solely to help fellow SUSS students better manage their coursework, deadlines, CGPA planning, and study–work–family balance. **Strictly not for commercial purposes — do not sell, monetise, bundle into paid services, or redistribute this extension (or any part of it) for monetary gain.**
-
-- **Zero developer liability for local data breaches:** All academic records render exclusively inside your own browser on your own laptop or desktop. The developer runs zero servers and never receives, stores, or controls any user data.
-- **No warranty & verify official portals:** Provided "as is" free of charge; always confirm official graduation, exam, registration, offer confirmation, P/F, scholarship, and fee records directly on SUSS eServices and Canvas.
-- **Never post personal data in GitHub Issues:** Do not attach `suss-data.json`, cookies, passwords, NRIC/FIN, or Student PI when reporting bugs.
-
+### Out of Scope
+- **Learnova *(Planned)*:** Not yet included; support is planned once portal access is available.
+- **Fees / ePayment:** Never read directly because it hands off to a payment gateway — the dashboard provides a direct shortcut link instead.
+- **SUSS Outlook Mailbox:** Requires institutional OAuth approval; the **SUSS email** tab summarises Canvas inbox messages/notifications and links directly to Outlook on the web.
 
 ---
 
-**Institutional cooperation:** Built in good faith by a current SUSS student (`PI: W2410538`) as a local, read-only, strictly non-commercial personal study organiser (zero university emblems, gentle 400 ms request spacing, >=30 min background interval). Should SUSS IT or Administration wish to request any modification, rate-limit change, or withdrawal, please open a GitHub Issue referencing `PI: W2410538` and it will be actioned promptly.
+## Troubleshooting
+
+- **A portal pill shows `Log in`:** Open that portal in a normal tab in the same browser, confirm the page loads, keep the tab signed in, and click **Compute all**.
+- **Reporting a layout change or bug:** Open **Sources and settings → Connection details → Copy details** (contains no cookies, passwords, or personal records) and open a [GitHub Issue](https://github.com/zeronett777-ux/suss-study-dashboard/issues). Never upload `suss-data.json`, grades, Student IDs, or session cookies to public issues.
+
+---
+
+## Disclaimer & Non-Commercial Notice
+
+- **Always Check Actual Official Sources — Does Not Replace Official Information:** This extension is an unofficial, supplementary personal study aid and **does not replace your actual official academic, examination, course-offer, Pass/Fail, scholarship, or financial records**. Always check and verify every deadline, exam date/time/venue/seat, mark, calculation, P/F rule, module offer, and scholarship term directly against the actual official source (`Canvas`, `eServices`, `SUSSConnect`, and `suss.edu.sg`) before taking action.
+- **Provided "As Is" — No Liability for Code Misinterpretation or Sync Lag:** Automated parsers, score/CGPA formulas, module projections, and cached local data can misinterpret information when code or portal layouts change, and may lag behind live updates between syncs or after session expiry. This extension is provided **"as is"** without warranty of any kind. Neither this extension nor the developer shall be held liable for any misinterpretation, calculation discrepancy, bug, sync or caching lag between the extension and the actual source, portal/policy changes, missed deadlines/exams/offers/applications, local device data exposure, or any resulting loss.
+- **Strictly Non-Commercial Student-Community Project:** Built and shared free of charge solely to help fellow SUSS students better manage their studies, deadlines, CGPA planning, and study–work–family balance. **Not for commercial purposes — do not sell, monetise, bundle into paid services, or redistribute for monetary gain.**
+- **Unofficial & Independent:** Not affiliated with, endorsed by, or sponsored by Singapore University of Social Sciences (SUSS). See [TERMS.md](TERMS.md), [PRIVACY.md](PRIVACY.md), and [LICENSE](LICENSE) for full details. Should SUSS IT or Administration request any adjustment or removal, please open a GitHub Issue and it will be actioned promptly.

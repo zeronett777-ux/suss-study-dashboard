@@ -1,6 +1,6 @@
 # Terms of Use, Legal Disclaimer & Limitation of Liability
 
-**Effective date: 1 December 2026 (v0.7.5)**  
+**Effective date: 16 December 2026 (v0.8.2)**  
 **Project:** SUSS Command Centre (Unofficial)  
 **Author:** SUSS Student (PI: `W2410538`)  
 **Licence:** [All Rights Reserved — Personal SUSS Student Use Only](LICENSE)
@@ -47,6 +47,7 @@ By ticking the mandatory first-run acceptance box, downloading, installing, load
 2. **Nominative Fair Use:** University, portal, and product names belong to their respective owners and are used purely nominatively to identify portal compatibility (**Trade Marks Act 1998**).
 3. **Good-Faith Institutional Cooperation:** Built in good faith to help fellow SUSS students organise coursework locally. Should SUSS IT, Administration, or Legal wish to request any modification, rate-limit change, renaming, or withdrawal, please open an issue at `https://github.com/zeronett777-ux/suss-study-dashboard/issues` referencing `PI: W2410538` and the request will be honoured promptly.
 4. **Copyright, Moral Rights & Anti-Cloning Lock:** Copyright (c) 2026 SUSS Student (PI: `W2410538`). All rights reserved under the **Copyright Act 2021 (Singapore)**, with moral rights of authorship expressly asserted under Part 7 (ss 371–376). Copying, forking, mirroring, redistributing, modifying, rebranding, or removing/altering the `PI: W2410538` attribution or cryptographic `SHA-256` integrity seal is strictly prohibited and automatically locks Extension execution.
+5. **Strictly Non-Commercial Student-Community Purpose & Prohibition on Monetary Gain:** This Extension is designed and shared **free of charge solely to help fellow SUSS students better manage their academic workload, deadlines, CGPA planning, and study–work–family balance**. It is **strictly not for commercial purposes**. You must **not** sell, license, rent, charge fees for, monetise, bundle with paid tutoring/assignment/consulting services, or redistribute this Extension (or any derivative, export, or component thereof) for monetary or commercial gain.
 
 ---
 

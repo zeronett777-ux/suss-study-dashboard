@@ -1,13 +1,13 @@
 # SUSS Command Centre (Unofficial)
 
-![Version](https://img.shields.io/badge/release-v0.8.1-2c5ea8)
+![Version](https://img.shields.io/badge/release-v0.8.2-2c5ea8)
 ![Platform](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-1f7a4c)
 ![Privacy](https://img.shields.io/badge/privacy-100%25%20local%20%26%20read--only-b45d09)
 ![Licence](https://img.shields.io/badge/licence-Personal%20SUSS%20Use%20Only-646057)
 
 **A centralised, real-time academic Command Centre rendered locally on your own desktop or laptop — built for SUSS Undergraduate and Postgraduate students.**
 
-**[Try Live Interactive Demo](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download v0.8.1 for Chrome & Edge (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[60-Second Setup](#install-in-60-seconds-auto-populates-from-your-logins)** · **[Privacy & Legal](#is-this-safe-30-second-trust-check)**
+**[Try Live Interactive Demo](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download v0.8.2 for Chrome & Edge (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[60-Second Setup](#install-in-60-seconds-auto-populates-from-your-logins)** · **[Privacy & Legal](#is-this-safe-30-second-trust-check)**
 
 ---
 
@@ -90,7 +90,7 @@ Before loading any unpacked browser extension, you should be skeptical. Here is 
 
 ## Install in 60 seconds (auto-populates from your logins)
 
-1. Download **`suss-command-centre-v0.8.1.zip`** from [**Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it.
+1. Download **`suss-command-centre-v0.8.2.zip`** from [**Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and turn on **Developer mode** (top-right).
 3. Click **Load unpacked** and select the unzipped `suss-study-dashboard` folder (the one containing `manifest.json`).
 4. The **Welcome** guide opens automatically (or click the extension icon anytime):
@@ -146,8 +146,8 @@ Canvas REST API (JSON)    eServices Pages (HTML)        SUSSConnect (JSON)
 - **Spot a layout change or parser bug?** Open **Sources and settings -> Connection details -> Copy details** (contains no cookies or passwords) and open a GitHub Issue or Pull Request.
 
 ```text
-Release bundle (suss-command-centre-v0.8.1.zip):
-  manifest.json               Manifest V3 extension manifest (v0.8.1, PI: W2410538)
+Release bundle (suss-command-centre-v0.8.2.zip):
+  manifest.json               Manifest V3 extension manifest (v0.8.2, PI: W2410538)
   LICENSE / TERMS.md          All-Rights-Reserved Personal SUSS Student Use Licence & SG-law Terms
   PRIVACY.md                  Local-only zero-server Privacy Notice
   icons/                      Extension toolbar icons (16, 32, 48, 128 px)
@@ -160,16 +160,18 @@ Release bundle (suss-command-centre-v0.8.1.zip):
     saver.js                  Optional local OneDrive / Downloads snapshot writer
 ```
 
-## Author, Legal & Licence
+## Author, Legal & Non-Commercial Disclaimer
 
 Created by **SUSS Student (PI: `W2410538`)**.  
-Open-source under the **MIT Licence** — see [LICENSE](LICENSE), [TERMS.md](TERMS.md) (Terms of Use, PDPA 2012 Local-Only Notice & UCTA 1977 Limitation of Liability, governed by Singapore law), and [PRIVACY.md](PRIVACY.md).
+All Rights Reserved under the **[Personal SUSS Student Use Licence](LICENSE)** — see [TERMS.md](TERMS.md) (Terms of Use, PDPA 2012 Local-Only Notice & UCTA 1977 Limitation of Liability, governed by Singapore law) and [PRIVACY.md](PRIVACY.md).
+
+> **Non-Commercial Student-Community Disclaimer:** This extension is a free, strictly non-commercial initiative designed solely to help fellow SUSS students better manage their coursework, deadlines, CGPA planning, and study–work–family balance. **Strictly not for commercial purposes — do not sell, monetise, bundle into paid services, or redistribute this extension (or any part of it) for monetary gain.**
 
 - **Zero developer liability for local data breaches:** All academic records render exclusively inside your own browser on your own laptop or desktop. The developer runs zero servers and never receives, stores, or controls any user data.
-- **No warranty & verify official portals:** Provided "as is" free of charge; always confirm official graduation, exam, registration, offer confirmation, and fee records directly on SUSS eServices and Canvas.
+- **No warranty & verify official portals:** Provided "as is" free of charge; always confirm official graduation, exam, registration, offer confirmation, P/F, scholarship, and fee records directly on SUSS eServices and Canvas.
 - **Never post personal data in GitHub Issues:** Do not attach `suss-data.json`, cookies, passwords, NRIC/FIN, or Student PI when reporting bugs.
 
 
 ---
 
-**Institutional cooperation:** Built in good faith by a current SUSS student (`PI: W2410538`) as a local, read-only personal study organiser (zero university emblems, gentle 400 ms request spacing, >=30 min background interval). Should SUSS IT or Administration wish to request any modification, rate-limit change, or withdrawal, please open a GitHub Issue referencing `PI: W2410538` and it will be actioned promptly.
+**Institutional cooperation:** Built in good faith by a current SUSS student (`PI: W2410538`) as a local, read-only, strictly non-commercial personal study organiser (zero university emblems, gentle 400 ms request spacing, >=30 min background interval). Should SUSS IT or Administration wish to request any modification, rate-limit change, or withdrawal, please open a GitHub Issue referencing `PI: W2410538` and it will be actioned promptly.

@@ -1,13 +1,13 @@
 # SUSS Command Centre (Unofficial)
 
-![Version](https://img.shields.io/badge/release-v0.7.6-2c5ea8)
-![Platform](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(1--Click%20%2B%20Auto--Update)-1f7a4c)
+![Version](https://img.shields.io/badge/release-v0.8.0-2c5ea8)
+![Platform](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-1f7a4c)
 ![Privacy](https://img.shields.io/badge/privacy-100%25%20local%20%26%20read--only-b45d09)
 ![Licence](https://img.shields.io/badge/licence-Personal%20SUSS%20Use%20Only-646057)
 
 **A centralised, real-time academic Command Centre rendered locally on your own desktop or laptop — built for SUSS Undergraduate and Postgraduate students.**
 
-**[✨ 1-Click Add to Laptop (Auto-Updates)](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download v0.7.6 Extension (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[Setup Options](#add-to-your-laptop-1-click--auto-update)** · **[Privacy & Legal](#is-this-safe-30-second-trust-check)**
+**[Try Live Interactive Demo](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download v0.8.0 for Chrome & Edge (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[60-Second Setup](#install-in-60-seconds-auto-populates-from-your-logins)** · **[Privacy & Legal](#is-this-safe-30-second-trust-check)**
 
 ---
 
@@ -60,13 +60,15 @@ Before loading any unpacked browser extension, you should be skeptical. Here is 
 - **Clickable KPI Tiles & Live Tab Badges:** Click CU Cleared, CGPA, In-Progress Courses, or Attention counts to jump straight to that filtered view.
 
 ### 2. Degree progression & 3-year module planning (`Modules` & `Journey`)
+- **Interactive Remaining Modules & Graduation CGPA Planner:** Auto-builds a balanced, fastest, or ultra-light multi-semester schedule from `StudentAcademicProgression.aspx`, and lets you **pin modules to specific future semesters**, **add unassigned Free/Minor/Major Electives**, and assign **target grades or planned P/F shields** to preview your **Projected Final Graduation CGPA & Honours Classification** live.
 - **3-Year Progression Roadmap (`StudentAcademicProgression.aspx`):** Displays every course across UCORE, Major, and Minor requirements with presentation semesters (`Jan` / `Jul` across the next 3 years) and 1-click filters (`All`, `Available (EVE)`, `In-Progress`, `Passed`) so you can plan future semesters without hunting through tables.
 - **Credit Unit & Subsidy Tracking:** Visual progress bar across Cleared, In-Progress, and Still-to-Clear CUs, plus remaining candidature and Government Subsidy (GS) window.
 - **eCourse Registration & Offer Confirmation:** Reads your requested courses for next semester (`CourseRegistrationMain.aspx`) and monitors `ECourseOfferConfirmRequest.aspx` (flagging open confirmation deadlines, or cleanly displaying when the confirmation window is closed).
 - **Degree Journey & Private Notes:** Semester-by-semester timeline from intake to estimated finish, plus local study notes saved on your machine.
 
-### 3. GPA chart & interactive What-If simulator (`Grades`)
-- **SUSS GPA What-If Simulator:** Test projected grades (`A+` to `D`, plus **P/F conversion** excluded from GPA) across your current courses to watch your **Projected SGPA**, **Projected CGPA** (+ delta), and **Projected Honours Band** update live — including a 1-click **Target Merit (3.50+)** preset.
+### 3. Course score calculator, P/F conversion & Optimum CGPA Optimiser (`Grades`)
+- **Course Score & Exam / ECA Target Calculator:** Auto-imports released Canvas marks into weighted **OCAS + OES** components, checks SUSS's dual `>= 40%` pass gates (`OCAS >= 40%` and `OES >= 40%`), and computes the **exact Exam / ECA score (`/100`) needed** for `A+`, `A`, `A-`, `B+`, `B`, `B-`, `C+`, or minimum pass `D`, with 1-click push into the P/F Optimiser.
+- **Pass/Fail (P/F) Conversion & Exact Optimum CGPA Optimiser:** Tracks your remaining **SUSS Core** and **Non-Core** P/F credit-unit quotas (auto-detected for PT Basic `15+15`, PT Honours `20+20`, FT Honours `40+10`, Law `15`, or custom caps) and runs an exact knapsack fractional solver (`✨ Optimise P/F for Max CGPA` or `Shield Band — Save Quota`) to find the globally optimal P/F combination and exact marginal CGPA impact of every course.
 - **GPA Trend Chart:** Interactive semester GPA bar + cumulative GPA line chart on SUSS's full `0.00–5.00` scale with Honours reference bands (`4.50`, `4.00`, `3.50`, `3.00`).
 - **All Scores in One Place:** Released eServices exam results (or the official results release date) alongside every released Canvas TMA, GBA, PCT, and RJ score.
 
@@ -80,22 +82,23 @@ Before loading any unpacked browser extension, you should be skeptical. Here is 
 - **Global Quick Search (`/` or `Cmd+K`):** Press `/` anywhere in the dashboard to search across courses, Canvas scores, the 3-year roadmap, announcements, SUSSConnect posts, and inbox threads.
 - **Quick-Launch SUSS Portal Strip:** One-click shortcuts to `Canvas`, `eServices`, `Progression`, `Course Offer`, `Results`, and `SUSSConnect`.
 - **SUSS Mail Digest (`SUSS email`):** Categorises Canvas inbox conversations and notifications by topic with unread bars, a 12-month bar chart, and keyword search.
+- **1-Click In-Extension Auto-Update from GitHub:** Months after installing, click **`✨ Update & Auto-Load`** in the header or under `Sources and settings` — the extension fetches the SHA-256-verified update bundle directly from GitHub, installs it into your linked unpacked extension folder, auto-reloads Chrome while **retaining 100% of your cached scores, P/F selections, module plan, calendars, and notes**, and opens a **Post-Update Verification Checklist** prompting you to review all cached data against official SUSS portals.
 - **Portable Offline Backup & AI Study Brief:** Exports a self-contained offline `SUSS-Dashboard.html` + `suss-calendar.ics` into your OneDrive or Downloads folder, and drafts a PII-free planning prompt for Microsoft 365 Copilot (SUSS account) or any study assistant.
 
 ---
 
-## Add to your laptop (1-click & auto-update)
+## Install in 60 seconds (auto-populates from your logins)
 
-### Option A — Recommended for Everyone (Zero Technical Setup · Updates Automatically)
-1. Open **[SUSS Command Centre](https://suss-command-centre-mockup.prototype-01.workers.dev/)** in Chrome or Microsoft Edge on your laptop.
-2. Click **✨ 1-Click Add (Auto-Updates)** -> **Add to My Laptop (1 Click)**.
-3. Done! It pins straight to your Mac Dock or Windows Taskbar, includes **Study Mode + Custom TMA/GBA/Exam Countdowns + GPA & Pass/Fail Calculator + 3-Year Module Planner**, and **updates itself automatically** whenever new features (such as **LearnNova**) launch.
-
-### Option B — Full SUSS Portal Auto-Sync Extension (Canvas + SIMS eServices)
-1. Download **`suss-command-centre-v0.7.6.zip`** from [**Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it.
+1. Download **`suss-command-centre-v0.8.0.zip`** from [**Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and turn on **Developer mode** (top-right).
 3. Click **Load unpacked** and select the unzipped `suss-study-dashboard` folder (the one containing `manifest.json`).
-4. Sign in to **Canvas**, **eServices**, and **SUSSConnect** in the same browser — your courses, exam venues, and deadlines sync locally automatically, and a built-in **✨ Update Ready (1-Click)** badge notifies you whenever a new release is out.
+4. The **Welcome** guide opens automatically (or click the extension icon anytime):
+   - Click **Open remaining login pages** and sign in to **Canvas**, **eServices**, and **SUSSConnect** in the same browser.
+   - Each row turns green automatically — as soon as all 3 are signed in, the extension **immediately pulls your data** and opens your populated Command Centre. *(No extra setup clicks needed; OneDrive backup folder is optional.)*
+
+> **Tip:** Pin the extension to your browser toolbar. It refreshes in the background automatically (default: every 60 minutes) and sends desktop reminders before upcoming deadlines and exams. Click **Compute all** anytime for an immediate refresh.
+
+*(Browsers only allow 1-click installs without Developer mode via their official extension stores; see [STORE.md](STORE.md) for store-publishing notes.)*
 
 ---
 
@@ -142,8 +145,8 @@ Canvas REST API (JSON)    eServices Pages (HTML)        SUSSConnect (JSON)
 - **Spot a layout change or parser bug?** Open **Sources and settings -> Connection details -> Copy details** (contains no cookies or passwords) and open a GitHub Issue or Pull Request.
 
 ```text
-Release bundle (suss-command-centre-v0.7.5.zip):
-  manifest.json               Manifest V3 extension manifest (v0.7.5, PI: W2410538)
+Release bundle (suss-command-centre-v0.8.0.zip):
+  manifest.json               Manifest V3 extension manifest (v0.8.0, PI: W2410538)
   LICENSE / TERMS.md          All-Rights-Reserved Personal SUSS Student Use Licence & SG-law Terms
   PRIVACY.md                  Local-only zero-server Privacy Notice
   icons/                      Extension toolbar icons (16, 32, 48, 128 px)

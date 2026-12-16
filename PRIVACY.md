@@ -1,6 +1,6 @@
 # Privacy & Local-Only Data Notice
 
-**Last updated: 1 December 2026 (v0.7.5)**
+**Last updated: 16 December 2026 (v0.8.0)**
 
 SUSS Command Centre (Unofficial) is a 100% local, client-side browser extension that renders all data strictly inside your own desktop or laptop browser. See also [TERMS.md](TERMS.md) for Terms of Use, Disclaimer of Warranties, and Singapore-law Limitation of Liability.
 
@@ -18,6 +18,7 @@ When you press **Compute all**, or a scheduled background sync runs, the extensi
 - **eServices** (`sims1.suss.edu.sg`): Student Portal session check (`default.aspx`), Academic Progression roadmap (`StudentAcademicProgression.aspx`), eCourse Offer Confirmation status (`ECourseOfferConfirmRequest.aspx`), Academic Profile (`ViewAcademicProfile.aspx`), Course Timetable (`CourseTimetableMain.aspx`), Personalised Exam Timetable (`StuPersonalizedTimetable.aspx`), Exam Results / official results release notice (`ViewExamResults.aspx`), and eCourse Registration requests (`CourseRegistrationMain.aspx`). Your NRIC/ID number, Student PI, and full name appear on these pages but are deliberately never read or stored.
 - **SUSSConnect** (`sussconnect.suss.edu.sg`): news and upcoming events in the SUSS Students topic, and your unread notification count.
 - **Your own calendars** *(optional, only if you add them)*: the private iCal (`.ics` / `webcal://`) links or `.ics` files you explicitly choose. Each link is fetched without cookies and only from the host you approve when adding it.
+- **GitHub release updates** *(anonymous, zero user data)*: checks `api.github.com` / `raw.githubusercontent.com` (`zeronett777-ux/suss-study-dashboard`) without cookies to notify you of new releases and, when you click **Update & Auto-Load**, verifies SHA-256 hashes before writing updated extension files locally while preserving 100% of your cached `chrome.storage.local` data.
 
 Your browser attaches your existing session to SUSS requests. The extension never asks for, reads, copies, exports, or stores your passwords, cookies, or login tokens.
 

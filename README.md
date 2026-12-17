@@ -1,6 +1,6 @@
 # SUSS Command Centre (Unofficial)
 
-![Release](https://img.shields.io/badge/release-v0.8.4-2c5ea8)
+![Release](https://img.shields.io/badge/release-v0.8.5-2c5ea8)
 ![GitHub Downloads](https://img.shields.io/github/downloads/zeronett777-ux/suss-study-dashboard/total?label=GitHub%20downloads&color=0e7490)
 ![Browser](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-1f7a4c)
 ![Privacy](https://img.shields.io/badge/data-100%25%20local%20%26%20read--only-b45d09)
@@ -86,25 +86,23 @@ Managing a semester at SUSS typically requires checking several separate portals
 ## Repository & Extension Structure
 
 ```text
-Public Repository (zeronett777-ux/suss-study-dashboard)
+suss-study-dashboard/
+├── manifest.json                 Chrome / Edge Manifest V3 configuration (ready for Load unpacked)
+├── icons/                        Toolbar & notification icons (16, 32, 48, 128 px)
+├── src/
+│   ├── sw.js                     Read-only background sync, alarms & update checker
+│   ├── offscreen.{html,js}       Local DOM parser for eServices HTML tables
+│   ├── dashboard.{html,css,js}   Main dashboard UI, calculators, planners & search
+│   ├── welcome.{html,css,js}     First-run 3-step portal login & setup guide
+│   ├── saver.js                  Local snapshot writer & 1-click GitHub auto-updater
+│   └── fx.js                     Optional ambient & floating-bubble lighting canvas
+├── release/
+│   └── update-bundle.json        SHA-256-verified bundle used by 1-Click Auto-Update
+├── docs/screenshots/             Sanitised UI preview screenshots
 ├── README.md                     Extension overview, function guide & setup instructions
 ├── PRIVACY.md                    Local-only data & read-only architecture notice
 ├── TERMS.md                      General terms of use & accuracy/non-liability disclaimer
-├── LICENSE                       Personal non-commercial student use licence
-├── docs/screenshots/             Sanitised UI preview screenshots
-└── release/
-    └── update-bundle.json        SHA-256-verified bundle used by 1-Click Auto-Update
-
-Unpacked Extension Package (suss-command-centre-v0.8.4.zip -> suss-study-dashboard/)
-├── manifest.json                 Chrome / Edge Manifest V3 configuration
-├── icons/                        Toolbar & notification icons (16, 32, 48, 128 px)
-└── src/
-    ├── sw.js                     Read-only background sync, alarms & update checker
-    ├── offscreen.{html,js}       Local DOM parser for eServices HTML tables
-    ├── dashboard.{html,css,js}   Main dashboard UI, calculators, planners & search
-    ├── welcome.{html,css,js}     First-run 3-step portal login & setup guide
-    ├── saver.js                  Local snapshot writer & 1-click GitHub auto-updater
-    └── fx.js                     Optional ambient & floating-bubble lighting canvas
+└── LICENSE                       Personal non-commercial student use licence
 ```
 
 ---
@@ -126,9 +124,9 @@ Unpacked Extension Package (suss-command-centre-v0.8.4.zip -> suss-study-dashboa
 
 ## Quick Install (60 Seconds)
 
-1. Download **`suss-command-centre-v0.8.4.zip`** from [**GitHub Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) and unzip it to a permanent folder on your computer (for example, `Documents/suss-study-dashboard`).
+1. Download **`suss-command-centre-v0.8.5.zip`** from [**GitHub Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) *(or click the green **`<> Code` → `Download ZIP`** button at the top of this repository)* and unzip it to a permanent folder on your computer.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and switch on **Developer mode** (top-right).
-3. Click **Load unpacked** and select the unzipped `suss-study-dashboard` folder (the folder containing `manifest.json`).
+3. Click **Load unpacked** and select the unzipped folder directly (the folder containing `manifest.json`).
 4. On the **Welcome** page that opens:
    - Tick the disclaimer confirmation box, sign in to **Canvas**, **eServices**, and **SUSSConnect** in the same browser, and optionally click **Link extension folder** so future GitHub updates install in one click.
    - Once signed in, the extension pulls your portal data locally and opens your dashboard automatically.

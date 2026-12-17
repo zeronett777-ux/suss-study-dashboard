@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to SUSS Command Centre</title>
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+<div class="sp-wrap" style="max-width:860px">
+<div class="sp">
+  <header class="sp-head">
+    <p class="sp-eyebrow">SUSS Command Centre · unofficial · 100% local setup in 3 steps</p>
+    <h1 class="sp-title">Your centralised SUSS dashboard, rendered on your own laptop</h1>
+    <p class="sp-take">Tracks your Canvas deadlines and scores, eServices academic progression roadmap, course offers, GPA and exams, SUSSConnect announcements, and personal calendars in real time — for both Undergraduate and Postgraduate programmes. Read-only; everything stays on your computer.</p>
+  </header>
+
+  <section class="sp-card wl-step" id="consent-step" style="border-color:color-mix(in srgb,var(--c0) 45%,var(--color-border-line))">
+    <div class="wl-num">✓</div>
+    <div class="wl-body">
+      <h2>Before starting: confirm Terms of Use, Source-Verification &amp; Non-Liability Disclaimer</h2>
+      <p class="sp-note">This is an <b>unofficial student project</b> (not affiliated with or endorsed by SUSS) running 100% locally on your computer. It is a supplementary planning aid that <b>does not replace your actual official academic, exam, or administrative records</b> — automated code/parsers and local caches can misinterpret data or lag behind live portal updates.</p>
+      <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:10px 12px;border-radius:10px;border:1px solid var(--color-border-line);background:color-mix(in srgb,var(--color-bg) 55%,var(--color-panel));font-size:13.5px;line-height:1.5">
+        <input type="checkbox" id="accept-terms" style="margin-top:4px;accent-color:var(--c0);transform:scale(1.15)">
+        <span>I confirm this is my own personal computer, and I have read and agree to the <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/TERMS.md" target="_blank" rel="noopener">Terms of Use</a>, <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/LICENSE" target="_blank" rel="noopener">Personal Use Licence</a>, and <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Notice</a> — including that <b>this extension does not replace my actual official information</b>, <b>I will always check and verify every figure, deadline, exam, score, P/F rule, offer, and scholarship directly against the actual official source (SUSS Canvas, eServices &amp; suss.edu.sg)</b>, and <b>neither this extension nor the developer shall be held liable</b> for any misinterpretation due to the code/parsers/calculators, any sync or caching lag between the extension and the actual source, portal/policy changes, missed deadlines/exams/offers, or losses.</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="sp-card wl-step" id="step1">
+    <div class="wl-num">1</div>
+    <div class="wl-body">
+      <h2>Log in to your SUSS portals in this browser</h2>
+      <p class="sp-note">The extension uses the logins already in this browser. It never asks for or stores your password. Each row turns green by itself once you've logged in; keep those tabs open.</p>
+      <table class="sp-table wl-portals">
+        <tbody>
+          <tr><td><b>Canvas</b><div class="sp-small">Assignments, scores, announcements, inbox, classes</div></td><td id="st-canvas"><span class="sp-pill">Checking…</span></td><td><a class="sp-btn" href="https://lmslogin.suss.edu.sg/" target="_blank" rel="noopener">Log in</a><div class="sp-small">Choose SUSS Users</div></td></tr>
+          <tr><td><b>eServices</b><div class="sp-small">Progression roadmap, courses, offer confirmation, GPA, exams, results</div></td><td id="st-eservices"><span class="sp-pill">Checking…</span></td><td><a class="sp-btn" href="https://sims1.suss.edu.sg/EService/Student/default.aspx" target="_blank" rel="noopener">Log in</a></td></tr>
+          <tr><td><b>SUSSConnect</b><div class="sp-small">Student news, upcoming events, notifications</div></td><td id="st-sussconnect"><span class="sp-pill">Checking…</span></td><td><a class="sp-btn" href="https://sussconnect.suss.edu.sg/" target="_blank" rel="noopener">Log in</a></td></tr>
+        </tbody>
+      </table>
+      <div class="sp-actions">
+        <button class="sp-btn sp-primary" id="open-all-logins" type="button">Open remaining login pages</button>
+        <button class="sp-btn" id="recheck" type="button">Check again</button>
+        <span class="sp-note" id="check-note"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-card wl-step" id="step2">
+    <div class="wl-num">2</div>
+    <div class="wl-body">
+      <h2>(Optional) Choose where to keep your offline backup</h2>
+      <p class="sp-note">Auto-pull starts as soon as Step 1 turns green (saved in your browser and Downloads by default). If you want automatic backup across devices, pick a folder inside your <b>OneDrive</b> here.</p>
+      <p class="sp-take"><b>Recommended: pick a folder inside your OneDrive</b>, for example <i>OneDrive - SUSS / Documents</i>. OneDrive then backs it up and syncs it to your other devices automatically. Your files stay in your own OneDrive and on this laptop only.</p>
+      <div class="sp-actions">
+        <button class="sp-btn sp-primary" id="pick-folder" type="button">Choose a folder (OneDrive recommended)</button>
+        <button class="sp-btn" id="use-downloads" type="button">Use my Downloads folder</button>
+        <button class="sp-btn" id="link-ext-folder" type="button" title="Select your unpacked suss-study-dashboard folder once so future GitHub updates install in 1 click">Link extension folder (1-click auto-updates)</button>
+      </div>
+      <p class="sp-note" id="save-note">Not chosen yet.</p>
+      <p class="sp-note" id="ext-link-note" hidden></p>
+    </div>
+  </section>
+
+  <section class="sp-card wl-step" id="step3">
+    <div class="wl-num">3</div>
+    <div class="wl-body">
+      <h2>Pull your data</h2>
+      <p class="sp-note">This starts by itself once all three portals show as logged in. You can also start now with whichever portals are ready.</p>
+      <div class="sp-actions">
+        <button class="sp-btn sp-primary" id="go" type="button">Compute all now</button>
+        <span class="sp-note" id="go-note"></span>
+      </div>
+      <ul class="sp-note" id="go-result" hidden></ul>
+      <div class="sp-actions" id="done-actions" hidden>
+        <a class="sp-btn sp-primary" id="open-dash" href="dashboard.html">Open my dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-card" id="reddit-feedback-card" style="border-color:color-mix(in srgb,var(--c0) 35%,var(--color-border-line))">
+    <h2>Thank you &amp; share your feedback on r/Suss</h2>
+    <p class="sp-note" style="line-height:1.6">Thank you to all SUSS students for downloading SUSS Command Centre. All feedback, suggestions, and bug reports are captured in the <a href="https://www.reddit.com/r/Suss/comments/1yac66a/built_a_free_1click_suss_study_dashboard_for/" target="_blank" rel="noopener">r/Suss Reddit thread</a>. This helps me as the developer find blindspots and keep making the app better, hoping this helps all SUSS students manage better and create more time for our studies and families.</p>
+    <div class="sp-actions">
+      <a class="sp-btn sp-primary" href="https://www.reddit.com/r/Suss/comments/1yac66a/built_a_free_1click_suss_study_dashboard_for/" target="_blank" rel="noopener" style="text-decoration:none">Share Feedback on r/Suss</a>
+    </div>
+  </section>
+
+  <section class="sp-card">
+    <h2>Good to know</h2>
+    <ul class="wl-tips">
+      <li><b>Pin the extension</b> from the puzzle-piece icon in the toolbar, so the dashboard is one click away.</li>
+      <li>It refreshes in the background every hour while the browser is open, and reminds you before deadlines and exams.</li>
+      <li>Add Google, Apple or Outlook calendars later under <b>Sources and settings</b> to spot clashes with classes and exams.</li>
+      <li>If a portal logs you out, its pill turns red; log in again and press Compute all.</li>
+      <li><b>100% local &amp; zero developer servers:</b> All data is fetched read-only and rendered exclusively inside your browser on this computer. Never use on a shared/public PC without deleting extension data afterwards.</li>
+      <li><b>Terms &amp; Disclaimer:</b> Created by <strong id="author-seal">SUSS Student (PI: W2410538)</strong> — Personal Non-Commercial Student Use Only. Unofficial; not affiliated with or endorsed by SUSS. Provided "as is" without warranty — this extension does not replace official records, so always verify deadlines, exams, offers, calculations, and results directly on official SUSS portals. See <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/TERMS.md" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Notice</a>.</li>
+    </ul>
+  </section>
+
+  <footer class="sp-note sp-legal-footer-grid" id="welcome-non-commercial-disclaimer">
+    <div id="welcome-source-liability-disclaimer" class="sp-legal-box sp-legal-box--warn">
+      <strong>Source Verification &amp; Non-Liability Disclaimer:</strong> <strong>Always check against the actual official source — this extension does not replace your actual official information.</strong> Provided free of charge strictly "as is" without warranty: <strong>neither this extension nor the developer shall be held liable</strong> for any misinterpretation, miscalculation, or bug due to the code/parsers, any sync, caching, or session-expiry lag between the extension and the actual source, portal/policy changes, or any resulting loss.
+    </div>
+    <div class="sp-legal-box">
+      <strong>Non-Commercial Student-Community Disclaimer:</strong> This extension is a free, strictly non-commercial initiative designed solely to help fellow SUSS students better manage their coursework, deadlines, CGPA planning, and study–work–family balance. <strong>Strictly not for commercial purposes — do not sell, monetise, bundle into paid services, or redistribute for monetary gain.</strong>
+    </div>
+  </footer>
+</div>
+</div>
+<script src="saver.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

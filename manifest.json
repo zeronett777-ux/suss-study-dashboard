@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "SUSS Command Centre (Unofficial)",
+  "short_name": "SUSS Command",
+  "version": "0.8.5",
+  "author": "SUSS Student (PI: W2410538)",
+  "homepage_url": "https://suss-command-centre-mockup.prototype-01.workers.dev/",
+  "description": "Read-only personal dashboard for SUSS Undergraduate & Postgraduate students (Canvas, eServices, SUSSConnect). Runs 100% locally.",
+  "minimum_chrome_version": "116",
+  "permissions": ["alarms", "storage", "notifications", "scripting", "offscreen", "downloads"],
+  "host_permissions": [
+    "https://canvas.suss.edu.sg/*",
+    "https://sims1.suss.edu.sg/*",
+    "https://sussconnect.suss.edu.sg/*"
+  ],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {
+    "service_worker": "src/sw.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open SUSS Command Centre",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "src/dashboard.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

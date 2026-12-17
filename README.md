@@ -174,7 +174,7 @@ Canvas API (JSON)         eServices Pages (HTML)        SUSSConnect (JSON)
 | **How can I verify this myself?** | Open your browser's DevTools `Network` tab while syncing — requests only go to `canvas.suss.edu.sg`, `sims1.suss.edu.sg`, `sussconnect.suss.edu.sg`, GitHub Releases (for version checks), and any optional `.ics` calendar host you explicitly add. |
 
 ### Roadmap & Out of Scope
-- **Learnova *(Planned — Next Semester)*:** Not included yet as my current modules are still on Canvas. Once my courses transition onto Learnova next semester, I plan to build and ship a read-only Learnova update (delivered via the 1-click GitHub auto-updater, subject to how the new portal handles browser sessions) so Learnova students can benefit as well.
+- **Learnova *(Planned — Next Semester)*:** Not included yet as my current modules are still on Canvas — my own modules will be moving onto Learnova next semester. Once my courses start on the platform and I can work with it first-hand (assuming the new portal supports standard read-only browser sessions), I plan to ship a Learnova update via the 1-click GitHub auto-updater so fellow students on Learnova modules can benefit as well.
 - **Fees / ePayment:** Never read directly because it hands off to an external payment portal — the dashboard provides a direct shortcut link instead.
 - **SUSS Outlook Mailbox:** Requires institutional OAuth approval; the **SUSS email** tab summarises Canvas inbox messages/notifications and links directly to Outlook on the web.
 

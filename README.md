@@ -111,14 +111,15 @@ suss-study-dashboard/
 
 *All previews below use synthetic placeholder modules and sample figures.*
 
-| View | Preview |
+| Feature & Short Summary | Preview |
 |---|---|
-| **Overview — Light Theme**<br>Header controls, quick search (`/`), portal shortcuts, countdowns & KPI tiles | ![Overview Light](docs/screenshots/01-overview-warm-paper.png) |
-| **Dark Mode & Ambient Lighting Panel**<br>Theme switcher with optional floating-bubble & aurora presets | ![Dark Mode Lighting](docs/screenshots/02-dark-aurora-lighting-panel.png) |
-| **Active Semester Course Cards**<br>Tutorial groups, released Canvas marks, exam seats & status badges | ![Course Cards](docs/screenshots/03-overview-ocean-course-cards.png) |
-| **3-Year Academic Progression & Module Planning**<br>`Jan` / `Jul` availability roadmap & graduation credit-unit progress | ![Modules Roadmap](docs/screenshots/04-modules-suss-navy-roadmap.png) |
-| **Grades, P/F Conversion & CGPA Simulation**<br>Score calculation, P/F simulation & Honours band projections | ![Grades Simulator](docs/screenshots/05-grades-slate-gpa-simulator.png) |
-| **Unified Calendar & Clash Finder**<br>SUSS exams, deadlines, classes & personal `.ics` calendar clash checks | ![Calendar Clash Finder](docs/screenshots/06-calendar-sage-clash-finder.png) |
+| **1. Overview Command Centre & Study Mode Focus Timer**<br>Pulls Canvas, eServices, SUSSConnect, and personal calendars into one dashboard with a built-in Pomodoro / Deep Study timer, distraction-free Zen focus, and a live second-by-second exam/deadline countdown. | ![Overview & Study Mode](docs/screenshots/v085-01-overview-study-mode.png) |
+| **2. Course Score & Exam / ECA Target Calculator (`Grades`)**<br>Imports released Canvas marks into weighted OCAS + OES components, checks SUSS's dual `>= 40%` pass thresholds, and computes the exact Exam / ECA score (`/100`) needed for `A+` down to `D`. | ![Course Score Calculator](docs/screenshots/v085-02-score-calculator.png) |
+| **3. Pass/Fail (P/F) Conversion & Optimum CGPA Optimiser (`Grades`)**<br>Tracks remaining SUSS Core and Non-Core P/F credit-unit quotas and runs an exact solver to recommend which modules to convert for maximum CGPA (or to shield a target Honours band while saving quota). | ![Pass/Fail & CGPA Optimiser](docs/screenshots/v085-03-pf-cgpa-optimiser.png) |
+| **4. Remaining Modules & Final Graduation CGPA Planner (`Modules`)**<br>Auto-schedules remaining CUs across future `Jan` / `Jul` presentation windows (`Balanced`, `Fastest`, or `Ultra-Light`), supports pinning semesters and custom electives, and forecasts your final Graduation CGPA live. | ![Remaining Modules Planner](docs/screenshots/v085-04-remaining-modules-planner.png) |
+| **5. SUSS & External Scholarships Directory (`Scholarships`)**<br>Organises 18 scholarships, sponsorships (SAFRA / HomeTeamNS / NTUC), external awards (MHA / NCSS / ECDA), and bursaries across 7 categories — matched live against your current and P/F-optimised CGPA with official source links. | ![Scholarships Directory](docs/screenshots/v085-05-scholarships-directory.png) |
+| **6. 1-Click GitHub Auto-Update (100% Cache Retention)**<br>Shows live community download counts from GitHub Releases, verifies all `SHA-256` file hashes, reloads the extension while preserving 100% of your cached scores/plans/notes, and prompts you to re-sync and verify. | ![1-Click GitHub Auto-Update](docs/screenshots/v085-06-github-auto-update.png) |
+| **7. Unified Calendar & 60-Day Clash Finder (`Calendar`)**<br>Merges SUSS exams, Canvas due dates, classes, and SUSSConnect events with private Google, Apple, or Outlook `.ics` feeds and automatically flags overlapping timed commitments. | ![Calendar Clash Finder](docs/screenshots/06-calendar-sage-clash-finder.png) |
 
 ---
 

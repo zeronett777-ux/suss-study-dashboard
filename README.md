@@ -173,9 +173,9 @@ Canvas API (JSON)         eServices Pages (HTML)        SUSSConnect (JSON)
 | **Can it submit assignments, confirm/drop modules, or make payments?** | **No.** All portal requests are strictly read-only `GET` requests. |
 | **How can I verify this myself?** | Open your browser's DevTools `Network` tab while syncing — requests only go to `canvas.suss.edu.sg`, `sims1.suss.edu.sg`, `sussconnect.suss.edu.sg`, GitHub Releases (for version checks), and any optional `.ics` calendar host you explicitly add. |
 
-### Out of Scope
-- **Learnova *(Planned)*:** Not yet included; support is planned once portal access is available.
-- **Fees / ePayment:** Never read directly because it hands off to a payment gateway — the dashboard provides a direct shortcut link instead.
+### Roadmap & Out of Scope
+- **Learnova *(Planned — Next Semester)*:** Not included yet as my current modules are still on Canvas. Once my courses transition onto Learnova next semester, I plan to build and ship a read-only Learnova update (delivered via the 1-click GitHub auto-updater, subject to how the new portal handles browser sessions) so Learnova students can benefit as well.
+- **Fees / ePayment:** Never read directly because it hands off to an external payment portal — the dashboard provides a direct shortcut link instead.
 - **SUSS Outlook Mailbox:** Requires institutional OAuth approval; the **SUSS email** tab summarises Canvas inbox messages/notifications and links directly to Outlook on the web.
 
 ---

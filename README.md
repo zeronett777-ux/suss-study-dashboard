@@ -1,6 +1,6 @@
 # SUSS Command Centre (Unofficial)
 
-![Release](https://img.shields.io/badge/release-v0.8.5-2c5ea8)
+![Release](https://img.shields.io/badge/release-v0.8.6-2c5ea8)
 ![GitHub Downloads](https://img.shields.io/github/downloads/zeronett777-ux/suss-study-dashboard/total?label=GitHub%20downloads&color=0e7490)
 ![Browser](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-1f7a4c)
 ![Privacy](https://img.shields.io/badge/data-100%25%20local%20%26%20read--only-b45d09)
@@ -32,7 +32,7 @@ Managing a semester at SUSS typically requires checking several separate portals
 | **Grades — P/F & CGPA Optimiser** | Tracks remaining **SUSS Core** and **Non-Core** Pass/Fail credit-unit quotas and runs an exact mathematical solver to find the P/F combination that maximises CGPA or shields a target Honours band, plus GPA trend charts |
 | **Modules — Remaining Planner** | 3-year progression roadmap (`Jan` / `Jul` runs), auto-paced semester planner (`Balanced`, `Fastest`, `Ultra-Light`), manual semester pinning, custom elective slots, and live **Projected Final Graduation CGPA** |
 | **Scholarships** | Directory of **7 scholarship, sponsorship, and financial-aid categories** (18 programmes) matched against your current and P/F-optimised CGPA, with official source hyperlinks on every entry |
-| **Calendar** | Unified monthly and list calendar merging SUSS exams, deadlines, classes, and events with personal `.ics` feeds (Google, Apple, Outlook) plus an automatic **60-Day Clash Finder** |
+| **Calendar & Manual Timeline** | Unified calendar merging SUSS exams, deadlines, classes, and events with personal `.ics` feeds, plus a **Manual Timeline, Outlook Email & CCA Planner** *(community suggestion by `u/Feudal-Lords`)* and automatic **60-Day Clash Finder** |
 | **Journey, Mail & SUSSConnect** | Intake-to-graduation semester timeline, local study notes, Canvas inbox and notification digest with topic filters, and SUSSConnect campus news and upcoming events |
 | **Header Tools & Study Mode** | Global instant search (`/` or `Cmd+K`), Pomodoro / Deep Study timer (`Study Mode` + `Zen focus`), live `Days / Hours / Mins / Secs` exam countdown, Light/Dark themes, and 9 ambient lighting presets |
 | **Sources & Settings** | **1-Click GitHub Auto-Update** (with live GitHub download counter, `SHA-256` verification, 100% cache retention, and post-update verification checklist), offline HTML/ICS export, JSON backup/restore, and optional Copilot planning brief |
@@ -66,9 +66,10 @@ Managing a semester at SUSS typically requires checking several separate portals
 - **7 Categories Covered:** Includes SUSS Core Merit Scholarships, Donor-Sponsored Awards, SAFRA / HomeTeamNS / NTUC Sponsorships, School of Law Awards, Postgraduate & PhD Scholarships, External Government/Sector Scholarships (such as MHA, NCSS, and ECDA), and Tuition Aid / Bursaries.
 - **Live CGPA Matching & Official Source Links:** Highlights awards matching your detected study track and current or P/F-optimised CGPA, supports bond-free and shortlist (`★`) filtering, and links directly to the official SUSS or external application page for every entry.
 
-#### 6. Unified Calendar & 60-Day Clash Finder (`Calendar`)
-- **Combined Academic & Personal Schedule:** Merges SUSS exams, Canvas assignment due dates, class sessions, and SUSSConnect events with private `.ics` links or `.ics` file imports from Google Calendar, Apple Calendar, or Outlook.
-- **Automatic Clash Detection:** Identifies overlapping timed events over the next 60 days so exam or class conflicts with work and family commitments stand out early.
+#### 6. Unified Calendar, Manual Timeline (Outlook / CCA) & 60-Day Clash Finder (`Calendar`)
+- **Manual Timeline, Outlook Email & CCA Planner *(Community contribution: `u/Feudal-Lords`)*:** Because live SUSS Outlook Web emails use short-lived sign-in tokens, you can log tutor/capstone meetings communicated via SUSS Outlook email, SUSS CCA / Student Life commitments, and personal internal study milestones (for example, finishing a GBA draft 3 days early) directly into the timeline — automatically syncing them into **Overview Countdowns**, **Attention Priority**, the **60-Day Clash Finder**, **Study Mode live countdowns**, and **`.ics` calendar exports**.
+- **Combined Academic & Personal Schedule:** Merges SUSS exams, Canvas assignment due dates, class sessions, SUSSConnect events, and manual timeline items with private `.ics` links or `.ics` file imports from Google Calendar, Apple Calendar, or Outlook.
+- **Automatic Clash Detection:** Identifies overlapping timed events (including timed Outlook/CCA sessions) over the next 60 days so conflicts with classes, exams, work, and family stand out early.
 
 #### 7. Study Mode, Global Search, Mail Digest & Visual Themes
 - **Study Mode & Focus Timer:** Built-in Pomodoro / Deep Study countdown ring (`25m`, `50m`, `5m`, `15m`, or custom `1–180m`), browser-tab timer readout, optional completion chime, distraction-free `Zen focus`, scratchpad, and live second-by-second exam countdown.
@@ -119,13 +120,20 @@ suss-study-dashboard/
 | **4. Remaining Modules & Final Graduation CGPA Planner (`Modules`)**<br>Auto-schedules remaining CUs across future `Jan` / `Jul` presentation windows (`Balanced`, `Fastest`, or `Ultra-Light`), supports pinning semesters and custom electives, and forecasts your final Graduation CGPA live. | ![Remaining Modules Planner](docs/screenshots/v085-04-remaining-modules-planner.png) |
 | **5. SUSS & External Scholarships Directory (`Scholarships`)**<br>Organises 18 scholarships, sponsorships (SAFRA / HomeTeamNS / NTUC), external awards (MHA / NCSS / ECDA), and bursaries across 7 categories — matched live against your current and P/F-optimised CGPA with official source links. | ![Scholarships Directory](docs/screenshots/v085-05-scholarships-directory.png) |
 | **6. 1-Click GitHub Auto-Update (100% Cache Retention)**<br>Shows live community download counts from GitHub Releases, verifies all `SHA-256` file hashes, reloads the extension while preserving 100% of your cached scores/plans/notes, and prompts you to re-sync and verify. | ![1-Click GitHub Auto-Update](docs/screenshots/v085-06-github-auto-update.png) |
-| **7. Unified Calendar & 60-Day Clash Finder (`Calendar`)**<br>Merges SUSS exams, Canvas due dates, classes, and SUSSConnect events with private Google, Apple, or Outlook `.ics` feeds and automatically flags overlapping timed commitments. | ![Calendar Clash Finder](docs/screenshots/06-calendar-sage-clash-finder.png) |
+| **7. Manual Timeline, Outlook Email & CCA Planner (`Calendar` — suggested by `u/Feudal-Lords`)**<br>Log deadlines, supervisor/tutor sessions communicated via SUSS Outlook email, CCA commitments, and personal study milestones — automatically synced into Overview Countdowns, Attention Priority, Study Mode, `.ics` export, and the 60-Day Clash Finder. | ![Manual Timeline & CCA Planner](docs/screenshots/v086-07-manual-timeline-feudal-lords.png) |
+| **8. Unified Calendar & 60-Day Clash Finder (`Calendar`)**<br>Merges SUSS exams, Canvas due dates, classes, and SUSSConnect events with private Google, Apple, or Outlook `.ics` feeds and automatically flags overlapping timed commitments. | ![Calendar Clash Finder](docs/screenshots/06-calendar-sage-clash-finder.png) |
+
+---
+
+## Community Acknowledgements
+
+- **[`u/Feudal-Lords`](https://www.reddit.com/r/Suss/comments/1yac66a/comment/19thg2vvlgrsy/) (`r/Suss`):** Suggested the **Manual Timeline, Outlook Email & CCA Planner** so deadlines, meetings, and events communicated via SUSS Outlook email, CCAs, and personal study schedules sync directly into Overview Countdowns, Attention Priority, Study Mode, and the 60-Day Calendar Clash Finder.
 
 ---
 
 ## Quick Install (60 Seconds)
 
-1. Download **`suss-command-centre-v0.8.5.zip`** from [**GitHub Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) *(or click the green **`<> Code` → `Download ZIP`** button at the top of this repository)* and unzip it to a permanent folder on your computer.
+1. Download **`suss-command-centre-v0.8.6.zip`** from [**GitHub Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) *(or click the green **`<> Code` → `Download ZIP`** button at the top of this repository)* and unzip it to a permanent folder on your computer.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and switch on **Developer mode** (top-right).
 3. Click **Load unpacked** and select the unzipped folder directly (the folder containing `manifest.json`).
 4. On the **Welcome** page that opens:

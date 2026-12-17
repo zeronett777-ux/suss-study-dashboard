@@ -287,8 +287,13 @@
 
 <section class="sp-page" id="attention" data-page hidden>
   <div class="sp-card">
-    <h2>Attention required</h2>
-    <p class="sp-note">Each item says which portal to sign in to and what to do there. The extension never signs in, confirms courses or pays for you.</p>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>
+        <h2>Attention required</h2>
+        <p class="sp-note" style="margin:2px 0 0">Each item says which portal to sign in to and what to do there (plus your custom Outlook email, CCA, and study milestones). The extension never signs in, confirms courses or pays for you.</p>
+      </div>
+      <button class="sp-btn sp-primary" id="att-add-manual-btn" type="button">+ Add Outlook / CCA / Study Date</button>
+    </div>
     <div class="sp-chips" role="group" aria-label="Filter to do">
       <button class="sp-chip" data-tfilter="all" aria-pressed="true">All</button>
       <button class="sp-chip" data-tfilter="High" aria-pressed="false">High</button>
@@ -501,6 +506,57 @@
 
 
 <section class="sp-page" id="calendar" data-page hidden>
+  <div class="sp-card" id="manual-timeline-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>
+        <h2>Manual Timeline, Outlook Email &amp; CCA Planner</h2>
+        <p class="sp-note" style="margin:2px 0 0">Add deadlines, tutor/capstone meetings communicated via SUSS Outlook email, CCA commitments, and personal study milestones. Syncs automatically into <b>Overview Countdowns</b>, <b>Attention Priority</b>, the <b>60-Day Clash Finder</b>, <b>Study Mode</b>, and <b>.ics exports</b>.</p>
+      </div>
+      <a class="sp-pill p-ok" href="https://www.reddit.com/r/Suss/comments/1yac66a/comment/19thg2vvlgrsy/" target="_blank" rel="noopener" style="text-decoration:none" title="Suggested by u/Feudal-Lords on r/Suss">✨ Community idea: u/Feudal-Lords ↗</a>
+    </div>
+    <div class="sp-actions" id="mt-form" style="gap:6px;flex-wrap:wrap;margin:12px 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--color-border-line);background:color-mix(in srgb,var(--color-bg) 52%,var(--color-panel))">
+      <select id="mt-cat" class="sp-search" style="min-width:0;padding:5px 8px" aria-label="Timeline item source">
+        <option value="outlook">📧 Outlook Email</option>
+        <option value="cca">🏅 SUSS CCA / Club</option>
+        <option value="study">📚 Study Milestone</option>
+        <option value="admin">📌 Course / Admin</option>
+      </select>
+      <select id="mt-kind" class="sp-search" style="min-width:0;padding:5px 8px" aria-label="Item type">
+        <option value="deadline">Deadline (To-Do &amp; Countdown)</option>
+        <option value="event">Timed Session (Clash-Checked)</option>
+      </select>
+      <label id="mt-dur-wrap" class="sp-small" hidden style="display:inline-flex;align-items:center;gap:4px">Duration
+        <select id="mt-dur" class="sp-search" style="min-width:0;padding:5px 7px">
+          <option value="60">1 hr</option>
+          <option value="90">1.5 hr</option>
+          <option value="120" selected>2 hr</option>
+          <option value="180">3 hr</option>
+        </select>
+      </label>
+      <input type="text" id="mt-course" class="sp-search" placeholder="Course / CCA (e.g. MOD388)" style="width:155px;min-width:0;padding:5px 8px">
+      <input type="text" id="mt-title" class="sp-search" placeholder="What's happening? (e.g. Supervisor meeting from Outlook / GBA internal draft)" style="flex:1 1 240px;min-width:0;padding:5px 8px">
+      <input type="datetime-local" id="mt-start" class="sp-search" style="width:178px;min-width:0;padding:5px 8px" aria-label="Date and time">
+      <input type="text" id="mt-where" class="sp-search" placeholder="Where / Note (e.g. Zoom / Blk C)" style="width:165px;min-width:0;padding:5px 8px">
+      <button class="sp-btn sp-primary" id="mt-add-btn" type="button" style="padding:5px 12px">+ Add to Timeline</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <div class="sp-chips" id="mt-filters" role="group" aria-label="Filter manual timeline items">
+        <button class="sp-chip" type="button" data-mtf="open" aria-pressed="true">Open</button>
+        <button class="sp-chip" type="button" data-mtf="all" aria-pressed="false">All</button>
+        <button class="sp-chip" type="button" data-mtf="outlook" aria-pressed="false">Outlook Email</button>
+        <button class="sp-chip" type="button" data-mtf="cca" aria-pressed="false">SUSS CCA / Club</button>
+        <button class="sp-chip" type="button" data-mtf="study" aria-pressed="false">Study Milestones</button>
+        <button class="sp-chip" type="button" data-mtf="done" aria-pressed="false">Completed ✓</button>
+      </div>
+      <span class="sp-small" id="mt-count-note"></span>
+    </div>
+    <div class="sp-scroll" style="max-height:20rem">
+      <table class="sp-table">
+        <thead><tr><th>Source &amp; Type</th><th>When</th><th>Item &amp; Course / CCA</th><th>Where / Note</th><th>Actions</th></tr></thead>
+        <tbody id="mt-rows"></tbody>
+      </table>
+    </div>
+  </div>
   <div class="sp-grid">
     <div class="sp-card">
       <div class="sp-calhead">
@@ -514,6 +570,7 @@
         <button class="sp-chip" data-ctype="deadline" aria-pressed="false"><i class="sp-dot" style="background:var(--c-deadline)"></i>Deadlines</button>
         <button class="sp-chip" data-ctype="class" aria-pressed="false"><i class="sp-dot" style="background:var(--c-class)"></i>Classes</button>
         <button class="sp-chip" data-ctype="event" aria-pressed="false"><i class="sp-dot" style="background:var(--c-event)"></i>SUSS events</button>
+        <button class="sp-chip" data-ctype="manual" aria-pressed="false"><i class="sp-dot" style="background:var(--c-manual)"></i>Manual / CCA / Email</button>
         <button class="sp-chip" data-ctype="personal" aria-pressed="false"><i class="sp-dot" style="background:var(--c-personal)"></i>My calendars</button>
       </div>
       <div class="sp-dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
@@ -897,8 +954,11 @@
   </div>
   <div class="sp-card">
     <h2>SUSS Outlook mailbox</h2>
-    <p class="sp-note">Outlook on the web uses short-lived Microsoft sign-in tokens, not a plain browser session, so it can't be read the way the portals are. Reading it needs Microsoft's official mail API with a one-time Microsoft sign-in, which SUSS IT may have to approve for student accounts. Until then, open Outlook directly.</p>
-    <div class="sp-actions"><a class="sp-btn" href="https://outlook.cloud.microsoft/mail/" target="_blank" rel="noopener">Open Outlook</a></div>
+    <p class="sp-note">Outlook on the web uses short-lived Microsoft sign-in tokens, not a plain browser session, so it can't be read the way the portals are. Open Outlook below — and if an email contains an important tutor deadline, capstone meeting, or CCA session, click <b>+ Log Outlook Email Date</b> to sync it into your Overview Countdowns, Attention list, and 60-Day Clash Finder (suggested by <b>u/Feudal-Lords</b>).</p>
+    <div class="sp-actions">
+      <a class="sp-btn" href="https://outlook.cloud.microsoft/mail/" target="_blank" rel="noopener">Open Outlook</a>
+      <button class="sp-btn sp-primary" id="em-add-outlook-btn" type="button">+ Log Outlook Email Date / Meeting</button>
+    </div>
   </div>
 </section>
 
@@ -990,6 +1050,7 @@
   <div class="sp-card" id="reddit-feedback-card">
     <h2>Thank you &amp; community feedback (r/Suss)</h2>
     <p class="sp-note" style="line-height:1.6">Thank you to all users for downloading SUSS Command Centre. All feedback is captured in the <a href="https://www.reddit.com/r/Suss/comments/1yac66a/built_a_free_1click_suss_study_dashboard_for/" target="_blank" rel="noopener">r/Suss Reddit post</a> — this helps me as the developer uncover blindspots and make the app better, hoping this helps all SUSS students manage better and create more time for our studies and families.</p>
+    <p class="sp-small" style="margin:6px 0 10px;padding:8px 10px;border-radius:8px;border:1px solid var(--color-border-line);background:color-mix(in srgb,var(--color-bg) 50%,var(--color-panel))"><b>Community contributors:</b> Special thanks to <a href="https://www.reddit.com/r/Suss/comments/1yac66a/comment/19thg2vvlgrsy/" target="_blank" rel="noopener"><b>u/Feudal-Lords</b></a> on r/Suss for suggesting the <b>Manual Timeline, Outlook Email &amp; CCA Planner</b> (for logging Outlook email dates, CCA commitments, and personal study timelines into Overview Countdowns, Attention, and the 60-Day Calendar Clash Finder).</p>
     <div class="sp-actions">
       <a class="sp-btn sp-primary" href="https://www.reddit.com/r/Suss/comments/1yac66a/built_a_free_1click_suss_study_dashboard_for/" target="_blank" rel="noopener" style="text-decoration:none">Open r/Suss Feedback Thread</a>
     </div>

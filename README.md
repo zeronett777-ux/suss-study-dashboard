@@ -1,6 +1,6 @@
 # SUSS Command Centre (Unofficial)
 
-![Release](https://img.shields.io/badge/release-v0.8.6-2c5ea8)
+![Release](https://img.shields.io/badge/release-v0.8.7-2c5ea8)
 ![GitHub Downloads](https://img.shields.io/github/downloads/zeronett777-ux/suss-study-dashboard/total?label=GitHub%20downloads&color=0e7490)
 ![Browser](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-1f7a4c)
 ![Privacy](https://img.shields.io/badge/data-100%25%20local%20%26%20read--only-b45d09)
@@ -133,7 +133,7 @@ suss-study-dashboard/
 
 ## Quick Install (60 Seconds)
 
-1. Download **`suss-command-centre-v0.8.6.zip`** from [**GitHub Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) *(or click the green **`<> Code` → `Download ZIP`** button at the top of this repository)* and unzip it to a permanent folder on your computer.
+1. Download **`suss-command-centre-v0.8.7.zip`** from [**GitHub Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) *(or click the green **`<> Code` → `Download ZIP`** button at the top of this repository)* and unzip it to a permanent folder on your computer.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and switch on **Developer mode** (top-right).
 3. Click **Load unpacked** and select the unzipped folder directly (the folder containing `manifest.json`).
 4. On the **Welcome** page that opens:
@@ -197,6 +197,9 @@ Canvas API (JSON)         eServices Pages (HTML)        SUSSConnect (JSON)
 ---
 
 ## Disclaimer & Non-Commercial Notice
+
+> [!CAUTION]
+> <strong style="color:#dc2626">Check Official Sources — Does Not Replace Your Actual Information</strong>: This unofficial extension is a supplementary personal study aid and does not replace your actual official academic, exam, course offer, scholarship, or financial records. <strong style="color:#dc2626">Always check and verify every figure, deadline, exam schedule/seat, mark, P/F rule, and offer directly against the actual official source</strong> ([Canvas](https://canvas.suss.edu.sg/), [eServices](https://sims1.suss.edu.sg/EService/Student/default.aspx) & [suss.edu.sg](https://www.suss.edu.sg/)). Neither this extension nor the developer shall be held liable for any misinterpretation due to code/parsers/formulas, sync or caching lag between the extension and the actual source, portal changes, or reliance loss.
 
 - **Always Check Actual Official Sources — Does Not Replace Official Information:** This extension is an unofficial, supplementary personal study aid and **does not replace your actual official academic, examination, course-offer, Pass/Fail, scholarship, or financial records**. Always check and verify every deadline, exam date/time/venue/seat, mark, calculation, P/F rule, module offer, and scholarship term directly against the actual official source (`Canvas`, `eServices`, `SUSSConnect`, and `suss.edu.sg`) before taking action.
 - **Provided "As Is" — No Liability for Code Misinterpretation or Sync Lag:** Automated parsers, score/CGPA formulas, module projections, and cached local data can misinterpret information when code or portal layouts change, and may lag behind live updates between syncs or after session expiry. This extension is provided **"as is"** without warranty of any kind. Neither this extension nor the developer shall be held liable for any misinterpretation, calculation discrepancy, bug, sync or caching lag between the extension and the actual source, portal/policy changes, missed deadlines/exams/offers/applications, local device data exposure, or any resulting loss.

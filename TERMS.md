@@ -1,6 +1,6 @@
 # Terms of Use & General Disclaimer
 
-**Last updated: 17 December 2026 (v0.8.6)**  
+**Last updated: 17 December 2026 (v0.8.7)**  
 **Project:** SUSS Command Centre (Unofficial)  
 **Licence:** [Personal Non-Commercial Student Use Licence](LICENSE)
 
@@ -17,6 +17,9 @@ By downloading, installing, loading, or using **SUSS Command Centre (Unofficial)
 ---
 
 ## 2. Does Not Replace Official Sources — Always Verify Actual Records
+
+> [!CAUTION]
+> <strong style="color:#dc2626">Check Official Sources — Does Not Replace Your Actual Information</strong>: This unofficial extension is a supplementary personal study aid and does not replace your actual official academic, exam, course offer, scholarship, or financial records. <strong style="color:#dc2626">Always check and verify every figure, deadline, exam schedule/seat, mark, P/F rule, and offer directly against the actual official source</strong> ([Canvas](https://canvas.suss.edu.sg/), [eServices](https://sims1.suss.edu.sg/EService/Student/default.aspx) & [suss.edu.sg](https://www.suss.edu.sg/)). Neither this extension nor the developer shall be held liable for any misinterpretation due to code/parsers/formulas, sync or caching lag between the extension and the actual source, portal changes, or reliance loss.
 
 1. **Secondary Study Aid Only:** The Extension (including its interactive preview and any saved `SUSS-Dashboard.html`, `suss-data.json`, or `suss-calendar.ics` files) is a supplementary convenience viewer and personal planning aid. **It does not replace, supersede, or act as your actual official academic, assessment, examination, course-registration, eCourse offer confirmation, Pass/Fail (P/F), scholarship, or financial records.** Whenever any difference or ambiguity exists, the **actual official source** (`canvas.suss.edu.sg`, `sims1.suss.edu.sg`, `sussconnect.suss.edu.sg`, `suss.edu.sg`, official SUSS handbooks/course guides, and external scholarship providers) **always prevails**.
 2. **Possible Code Misinterpretation & Sync / Caching Lag:** All figures, dates, and projections shown in the Extension are automated local outputs that may be incomplete, outdated, or inaccurate due to:

@@ -1,6 +1,6 @@
 # Privacy & Local-Only Data Notice
 
-**Last updated: 17 December 2026 (v0.8.7)**
+**Last updated: 17 December 2026 (v0.9.0)**
 
 SUSS Command Centre (Unofficial) is a 100% local, client-side browser extension that processes and displays all academic information inside your own desktop or laptop browser. See also [TERMS.md](TERMS.md) for general Terms of Use and disclaimers.
 
@@ -12,11 +12,12 @@ SUSS Command Centre (Unofficial) is a 100% local, client-side browser extension 
 
 ## What the Extension Reads
 
-When you press **Compute all** or a scheduled sync runs, your browser sends read-only `GET` requests using your existing active portal sessions:
+When you complete **Guided Onboarding**, press **Refresh All**, or a scheduled sync runs, your browser performs read-only requests using your existing active sessions:
 
-- **Canvas** (`canvas.suss.edu.sg`): login check (`/api/v1/users/self` — your name and numeric ID are not stored), active courses, assignment/quiz deadlines, released marks, announcements, calendar events, inbox thread summaries, and notification counts.
+- **Canvas** (`canvas.suss.edu.sg`): login check (`/api/v1/users/self` — your name and numeric ID are not stored), active courses, all course folders and file listings (`/folders`, `/files`), study unit modules (`/modules?include[]=items`), assignment groups and weights (`/assignment_groups`), assignment/quiz deadlines, released marks, discussions, announcements, calendar events, inbox thread summaries, and notification counts.
 - **eServices** (`sims1.suss.edu.sg`): Student Portal login check, Academic Progression roadmap, eCourse Offer Confirmation status, Academic Profile (programme track, CU totals, GPA history), Course Timetable, Personalised Exam Timetable, Exam Results / release date notice, and eCourse Registration requests. Personal identity fields (full name, NRIC/FIN, Student ID) are skipped and not stored.
-- **SUSSConnect** (`sussconnect.suss.edu.sg`): campus news, upcoming student events, and unread notification count.
+- **SUSSConnect** (`sussconnect.suss.edu.sg`): all subscribed topic folders, campus news, upcoming student events, and unread notification count.
+- **SUSS Outlook *(optional browser-tab sync)*:** when you click **Enable & Sign in** for Outlook (`outlook.cloud.microsoft` / `outlook.office.com` / `outlook.office365.com`) and keep a signed-in tab open, the extension reads mail folder names/counts, recent message headers/previews, calendar appointments, Sticky Notes, and Microsoft To-Do tasks inside that tab and stores only sanitised metadata in `chrome.storage.local` (zero passwords, cookies, or bearer tokens ever leave the Outlook tab).
 - **Personal Calendars *(optional)*:** `.ics` / `webcal://` links or local `.ics` files you explicitly add (fetched without cookies from the host you approve).
 - **GitHub Release Updates *(anonymous)*:** checks `api.github.com` / `raw.githubusercontent.com` (`zeronett777-ux/suss-study-dashboard`) without cookies to check for new versions, show public release download counts, and verify `SHA-256` file hashes during 1-click auto-updates while preserving your local `chrome.storage.local` cache.
 

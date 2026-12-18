@@ -1,6 +1,6 @@
 # Terms of Use & General Disclaimer
 
-**Last updated: 17 December 2026 (v0.8.7)**  
+**Last updated: 17 December 2026 (v0.9.0)**  
 **Project:** SUSS Command Centre (Unofficial)  
 **Licence:** [Personal Non-Commercial Student Use Licence](LICENSE)
 

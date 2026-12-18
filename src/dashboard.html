@@ -17,6 +17,7 @@
     <p class="sp-eyebrow" id="eyebrow">SUSS · Command Centre (unofficial)</p>
     <div class="sp-headctls">
       <button class="sp-btn" id="update-pill" type="button" hidden style="background:var(--c0);color:#fff;border-color:var(--c0);font-weight:600" title="Fetch update from GitHub and auto-load into this extension while keeping all cached data">✨ Update Ready — Auto-Load</button>
+      <button class="sp-btn" id="onboard-btn" type="button" title="Open the step-by-step onboarding guide to sign in to SUSS portals &amp; Outlook and auto-crawl all folders">🧭 Onboarding Guide</button>
       <button class="sp-btn" id="check-update-btn" type="button" title="Check GitHub for a newer version and auto-load while keeping all cached data">Check for Updates</button>
       <button class="sp-btn sp-studybtn" id="study-btn" type="button" title="Toggle Study Mode &amp; Countdown Timer" aria-pressed="false">Study Mode</button>
       <button class="sp-btn" id="share-btn" type="button" title="Copy 1-click invite link for a classmate">Share Link</button>
@@ -83,17 +84,24 @@
     </div>
   </div>
   <h1 class="sp-title" id="title">SUSS Study Command Centre</h1>
-  <p class="sp-take" id="take">Log in to Canvas, eServices and SUSSConnect in this browser, then press Compute all.</p>
+  <p class="sp-take" id="take">Sign in to Canvas, eServices, SUSSConnect and SUSS Outlook in this browser (use 🧭 Onboarding Guide), then press Refresh All to crawl all folders.</p>
   <div class="sp-headrow">
     <div class="sp-src" id="src-pills" aria-label="Data sources"></div>
     <div class="sp-actions">
       <span class="sp-note" id="last-sync">Never synced</span>
-      <button class="sp-btn sp-primary" id="sync-btn" type="button" title="Sync every portal and calendar, merge them and check for clashes"><svg class="sp-sync-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6"/><path d="M13.5 2.5v2.7h-2.7"/></svg><span id="sync-btn-label">Compute all</span></button>
+      <button class="sp-btn sp-primary" id="sync-btn" type="button" title="Refresh &amp; re-crawl all signed-in SUSS portals, course folders, grades, Outlook mail folders, appointments &amp; notes"><svg class="sp-sync-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6"/><path d="M13.5 2.5v2.7h-2.7"/></svg><span id="sync-btn-label">Refresh All</span></button>
       <button class="sp-btn" id="save-btn" type="button">Save to laptop</button>
       <button class="sp-btn" id="copilot-btn" type="button" title="Prepare a planning brief and open Microsoft Copilot">Ask Copilot</button>
     </div>
   </div>
   <p class="sp-small sp-source-guard" id="verify-notice" style="margin:6px 0 0"><strong class="sp-warn-red" style="color:#dc2626;font-weight:700">Check Official Sources — Does Not Replace Your Actual Information</strong>: This unofficial extension is a supplementary personal study aid and does not replace your actual official academic, exam, course offer, scholarship, or financial records. <strong class="sp-warn-red" style="color:#dc2626;font-weight:700">Always check and verify every figure, deadline, exam schedule/seat, mark, P/F rule, and offer directly against the actual official source</strong> (<a href="https://canvas.suss.edu.sg/" target="_blank" rel="noopener">Canvas</a>, <a href="https://sims1.suss.edu.sg/EService/Student/default.aspx" target="_blank" rel="noopener">eServices</a> &amp; <a href="https://www.suss.edu.sg/" target="_blank" rel="noopener">suss.edu.sg</a>). Neither this extension nor the developer shall be held liable for any misinterpretation due to code/parsers/formulas, sync or caching lag between the extension and the actual source, portal changes, or reliance loss.</p>
+  <div class="sp-crawl-strip" id="crawl-progress-wrap" hidden role="status" aria-live="polite">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+      <span class="sp-small" id="crawl-progress-step" style="font-weight:600;color:var(--c0)">Crawling signed-in SUSS portals &amp; folders…</span>
+      <span class="sp-small" id="crawl-progress-pct" style="font-variant-numeric:tabular-nums">0%</span>
+    </div>
+    <div class="sp-bar" style="height:6px"><i id="crawl-progress-bar" style="width:0%;transition:width .25s ease"></i></div>
+  </div>
 </header>
 
 <section class="sp-card sp-study-panel" id="study-panel" hidden aria-label="Study Mode and Countdown Timer">
@@ -205,6 +213,7 @@
     <a class="sp-qlink" href="https://sims1.suss.edu.sg/EService/Student/ECourseOfferConfirmation/ECourseOfferConfirmRequest.aspx" target="_blank" rel="noopener">Course Offer</a>
     <a class="sp-qlink" href="https://sims1.suss.edu.sg/EService/Student/StudentAcademicProfile/ViewExamResults.aspx" target="_blank" rel="noopener">Results</a>
     <a class="sp-qlink" href="https://sussconnect.suss.edu.sg/" target="_blank" rel="noopener">SUSSConnect</a>
+    <a class="sp-qlink" href="https://outlook.cloud.microsoft/mail/" target="_blank" rel="noopener">Outlook</a>
   </div>
 </div>
 
@@ -217,7 +226,7 @@
   <button class="sp-tab" role="tab" data-tab="grades" aria-selected="false">Grades</button>
   <button class="sp-tab" role="tab" data-tab="scholarships" aria-selected="false">Scholarships</button>
   <button class="sp-tab" role="tab" data-tab="journey" aria-selected="false">Journey and notes</button>
-  <button class="sp-tab" role="tab" data-tab="email" aria-selected="false">SUSS email</button>
+  <button class="sp-tab" role="tab" data-tab="email" aria-selected="false">SUSS Email &amp; Outlook</button>
   <button class="sp-tab" role="tab" data-tab="news" aria-selected="false">SUSSConnect</button>
   <button class="sp-tab" role="tab" data-tab="settings" aria-selected="false">Sources and settings</button>
 </nav>
@@ -360,6 +369,37 @@
     </div>
     <div class="sp-bar" style="height:10px;margin:6px 0 8px"><i id="deg-bar" style="width:0%"></i></div>
     <div class="sp-chips" id="deg-cat-pills" aria-label="Remaining modules by category"></div>
+  </div>
+
+  <div class="sp-card" id="course-folders-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>
+        <h2>Course Folders, Files &amp; Study Units Explorer</h2>
+        <p class="sp-note" style="margin:2px 0 0">Auto-crawled across every active Canvas course: full folder hierarchy, TMA/GBA/ECA briefs &amp; rubrics, past-year exam papers, lecture slides, and study unit modules.</p>
+      </div>
+      <div class="sp-actions">
+        <span class="sp-pill p-ok" id="cf-summary-pill">0 files · 0 folders</span>
+        <button class="sp-btn sp-primary" id="cf-refresh-btn" type="button" title="Re-crawl all course folders, files and study units">🔄 Refresh Folders</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0 8px">
+      <div class="sp-chips" id="cf-course-chips" role="group" aria-label="Filter crawled folders by course"></div>
+      <input type="search" id="cf-search" class="sp-search" placeholder="Filter folder path, TMA, rubric, PYP, slides or unit…" aria-label="Search course folders and files" style="min-width:230px">
+    </div>
+    <div class="sp-chips" id="cf-bucket-chips" role="group" aria-label="Filter crawled materials by category" style="margin-bottom:10px">
+      <button class="sp-chip" type="button" data-cfb="all" aria-pressed="true">All Materials</button>
+      <button class="sp-chip" type="button" data-cfb="assessment" aria-pressed="false">Assessments &amp; Rubrics</button>
+      <button class="sp-chip" type="button" data-cfb="revision" aria-pressed="false">Past-Year Papers &amp; Revision</button>
+      <button class="sp-chip" type="button" data-cfb="slides" aria-pressed="false">Slides &amp; Study Guides</button>
+      <button class="sp-chip" type="button" data-cfb="unit" aria-pressed="false">Study Unit Modules</button>
+      <button class="sp-chip" type="button" data-cfb="general" aria-pressed="false">Other Course Files</button>
+    </div>
+    <div class="sp-scroll" style="max-height:28rem">
+      <table class="sp-table">
+        <thead><tr><th>Course</th><th>File / Study Unit &amp; Folder Path</th><th>Category</th><th>Updated / Size</th><th>Open</th></tr></thead>
+        <tbody id="cf-rows"></tbody>
+      </table>
+    </div>
   </div>
 
   <div class="sp-card" id="grad-planner-card">
@@ -569,6 +609,7 @@
         <button class="sp-chip" data-ctype="exam" aria-pressed="false"><i class="sp-dot" style="background:var(--c-exam)"></i>Exams</button>
         <button class="sp-chip" data-ctype="deadline" aria-pressed="false"><i class="sp-dot" style="background:var(--c-deadline)"></i>Deadlines</button>
         <button class="sp-chip" data-ctype="class" aria-pressed="false"><i class="sp-dot" style="background:var(--c-class)"></i>Classes</button>
+        <button class="sp-chip" data-ctype="outlook" aria-pressed="false"><i class="sp-dot" style="background:var(--c-outlook)"></i>Outlook appointments</button>
         <button class="sp-chip" data-ctype="event" aria-pressed="false"><i class="sp-dot" style="background:var(--c-event)"></i>SUSS events</button>
         <button class="sp-chip" data-ctype="manual" aria-pressed="false"><i class="sp-dot" style="background:var(--c-manual)"></i>Manual / CCA / Email</button>
         <button class="sp-chip" data-ctype="personal" aria-pressed="false"><i class="sp-dot" style="background:var(--c-personal)"></i>My calendars</button>
@@ -868,6 +909,26 @@
       <div class="sp-scroll" id="notes-list"></div>
     </div>
   </div>
+  <div class="sp-card" id="outlook-notes-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>
+        <h2>Synced SUSS Outlook Notes &amp; To-Do Tasks</h2>
+        <p class="sp-note" style="margin:2px 0 0">Fetched read-only from your signed-in SUSS Outlook browser tab (Sticky Notes, Notes folder &amp; Microsoft To-Do tasks). Copy any item into your permanent local notes or pin due tasks onto your timeline.</p>
+      </div>
+      <div class="sp-actions">
+        <span class="sp-pill" id="oln-status-pill">Not synced yet</span>
+        <button class="sp-btn" id="oln-connect-btn" type="button">Enable &amp; Sign In to Outlook</button>
+        <button class="sp-btn sp-primary" id="oln-refresh-btn" type="button">🔄 Refresh</button>
+        <a class="sp-btn" href="https://outlook.cloud.microsoft/mail/notes" target="_blank" rel="noopener" style="text-decoration:none">Open Outlook Notes ↗</a>
+      </div>
+    </div>
+    <div class="sp-scroll" style="max-height:24rem;margin-top:10px">
+      <table class="sp-table">
+        <thead><tr><th>Source / Folder</th><th>Note or To-Do Task</th><th>Updated / Due</th><th>Actions</th></tr></thead>
+        <tbody id="oln-rows"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 
@@ -899,15 +960,32 @@
 
 
 <section class="sp-page" id="email" data-page hidden>
+  <div class="sp-card" id="outlook-sync-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <h2 style="margin:0">SUSS Outlook Browser Sync (Mail Folders, Appointments &amp; Notes)</h2>
+          <span class="sp-pill" id="ol-sync-pill">Sign in via browser</span>
+        </div>
+        <p class="sp-note" id="ol-sync-note" style="margin:4px 0 0">Sign in to your SUSS Microsoft Outlook account in a browser tab, then click <b>Refresh Outlook &amp; All Portals</b>. The extension automatically crawls your Outlook mail folders, calendar appointments/Teams meetings, Sticky Notes, and To-Do tasks locally without storing your password or tokens.</p>
+      </div>
+      <div class="sp-actions" style="flex-wrap:wrap">
+        <button class="sp-btn" id="ol-connect-btn" type="button">Enable &amp; Sign In to Outlook</button>
+        <button class="sp-btn sp-primary" id="ol-refresh-btn" type="button">🔄 Refresh Outlook &amp; All Portals</button>
+        <a class="sp-btn" href="https://outlook.cloud.microsoft/mail/" target="_blank" rel="noopener" style="text-decoration:none">Open Outlook Web ↗</a>
+      </div>
+    </div>
+    <div class="sp-chips" id="ol-folder-chips" role="group" aria-label="Crawled mail folders" style="margin-top:10px"></div>
+  </div>
   <div class="sp-tiles">
-    <div class="sp-tile"><span class="sp-label">Items read</span><span class="sp-big" id="em-total">—</span><span class="sp-small" id="em-total-sub">Canvas inbox and notifications</span></div>
-    <div class="sp-tile"><span class="sp-label">Unread</span><span class="sp-big" id="em-unread">—</span><span class="sp-small">Mostly routine Canvas alerts</span></div>
+    <div class="sp-tile"><span class="sp-label">Items read</span><span class="sp-big" id="em-total">—</span><span class="sp-small" id="em-total-sub">Outlook folders &amp; Canvas inbox</span></div>
+    <div class="sp-tile"><span class="sp-label">Unread</span><span class="sp-big" id="em-unread">—</span><span class="sp-small">Unread across synced folders</span></div>
     <div class="sp-tile"><span class="sp-label">This semester</span><span class="sp-big" id="em-recent">—</span><span class="sp-small" id="em-recent-sub">Since the semester started</span></div>
-    <div class="sp-tile sp-alert"><span class="sp-label">Need action</span><span class="sp-big" id="em-action">—</span><span class="sp-small">From the key items below</span></div>
+    <div class="sp-tile sp-alert"><span class="sp-label">Need action</span><span class="sp-big" id="em-action">—</span><span class="sp-small">Flagged or action-required mail</span></div>
   </div>
   <div class="sp-card">
-    <h2>Summary of your SUSS mail</h2>
-    <p class="sp-note" id="em-source-note">Built from your Canvas inbox and Canvas notifications, which are what SUSS emails you about. Outlook itself can't be read through your browser login; see the note at the bottom.</p>
+    <h2>Summary of your SUSS mail &amp; Outlook folders</h2>
+    <p class="sp-note" id="em-source-note">Combined from your signed-in SUSS Outlook mail folders, Canvas inbox, and Canvas notifications.</p>
     <div class="sp-digest" id="em-digest"></div>
   </div>
   <div class="sp-grid">
@@ -947,14 +1025,14 @@
     </div>
     <div class="sp-scroll" style="max-height:34rem">
       <table class="sp-table">
-        <thead><tr><th>Sent</th><th>Status</th><th>Course</th><th>From</th><th>Subject and summary</th></tr></thead>
+        <thead><tr><th>Sent</th><th>Status</th><th>Folder / Source</th><th>Course</th><th>From</th><th>Subject and summary</th></tr></thead>
         <tbody id="em-rows"></tbody>
       </table>
     </div>
   </div>
   <div class="sp-card">
-    <h2>SUSS Outlook mailbox</h2>
-    <p class="sp-note">Outlook on the web uses short-lived Microsoft sign-in tokens, not a plain browser session, so it can't be read the way the portals are. Open Outlook below — and if an email contains an important tutor deadline, capstone meeting, or CCA session, click <b>+ Log Outlook Email Date</b> to sync it into your Overview Countdowns, Attention list, and 60-Day Clash Finder (suggested by <b>u/Feudal-Lords</b>).</p>
+    <h2>Manual Outlook email date &amp; meeting logger</h2>
+    <p class="sp-note">Keep a signed-in <a href="https://outlook.cloud.microsoft/mail/" target="_blank" rel="noopener">SUSS Outlook</a> tab open in Chrome so <b>Refresh All</b> automatically syncs your mail folders, calendar appointments, and notes. If an unscheduled deadline, capstone supervision, or CCA session is mentioned inside an email body without a calendar invite, click <b>+ Log Outlook Email Date / Meeting</b> to pin it into your Overview Countdowns, Attention list, and 60-Day Clash Finder (suggested by <b>u/Feudal-Lords</b>).</p>
     <div class="sp-actions">
       <a class="sp-btn" href="https://outlook.cloud.microsoft/mail/" target="_blank" rel="noopener">Open Outlook</a>
       <button class="sp-btn sp-primary" id="em-add-outlook-btn" type="button">+ Log Outlook Email Date / Meeting</button>
@@ -970,15 +1048,18 @@
       <p class="sp-note">Log in to each portal in this browser first. The extension uses those logins as they are; it never asks for or stores your password.</p>
       <fieldset>
         <legend class="sp-label">Read from</legend>
-        <label><input type="checkbox" data-conn="canvas"> Canvas: assignments, scores, announcements, inbox</label>
+        <label><input type="checkbox" data-conn="canvas"> Canvas: course folders &amp; files, study units, weights, assignments, scores, announcements, inbox</label>
         <label><input type="checkbox" data-conn="eservices"> eServices: progression roadmap, courses, offer confirmation, GPA, exams, results</label>
-        <label><input type="checkbox" data-conn="sussconnect"> SUSSConnect: student news, events, notifications</label>
+        <label><input type="checkbox" data-conn="sussconnect"> SUSSConnect: all subscribed topic folders, student news, events, notifications</label>
+        <label><input type="checkbox" data-conn="outlook"> SUSS Outlook (browser tab): all mail folders, calendar appointments &amp; Sticky Notes / To-Do tasks</label>
         <label><input type="checkbox" data-conn="calendars"> My calendars: personal links and .ics files below</label>
       </fieldset>
-      <div class="sp-actions">
+      <div class="sp-actions" style="flex-wrap:wrap">
+        <button class="sp-btn sp-primary" id="settings-onboard-btn" type="button">🧭 Onboarding Guide &amp; Auto-Crawl</button>
         <a class="sp-btn" href="https://lmslogin.suss.edu.sg/" target="_blank" rel="noopener">Log in to Canvas</a>
         <a class="sp-btn" href="https://sims1.suss.edu.sg/EService/Student/default.aspx" target="_blank" rel="noopener">Open eServices</a>
         <a class="sp-btn" href="https://sussconnect.suss.edu.sg/" target="_blank" rel="noopener">Open SUSSConnect</a>
+        <button class="sp-btn" id="settings-outlook-btn" type="button">Enable &amp; Open Outlook</button>
       </div>
     </div>
     <div class="sp-card sp-form">
@@ -989,7 +1070,7 @@
       <label>Remind me <select id="s-hours"><option value="24">24 h before</option><option value="48">48 h before</option><option value="72">72 h before</option></select></label>
       <label>Save files to <select id="s-target"><option value="folder">A folder I choose (OneDrive recommended)</option><option value="downloads">Downloads folder</option></select></label>
       <div class="sp-actions"><button class="sp-btn" id="s-folder" type="button">Choose folder</button><span class="sp-note" id="s-folder-name"></span></div>
-      <label>Save to laptop <select id="s-save"><option value="manual">After each Compute all</option><option value="every">After every sync</option><option value="off">Only when I press Save</option></select></label>
+      <label>Save to laptop <select id="s-save"><option value="manual">After each Refresh All</option><option value="every">After every sync</option><option value="off">Only when I press Save</option></select></label>
       <p class="sp-note">Writes a <b>SUSS-Dashboard</b> folder with <b>SUSS-Dashboard.html</b> (opens offline in any browser), <b>suss-calendar.ics</b> (import into Google, Apple or Outlook Calendar) and <b>suss-data.json</b>. Each save replaces the last. Keep it in OneDrive so it is backed up and synced to your other devices.</p>
       <div class="sp-actions">
         <button class="sp-btn" id="export-btn" type="button">Export data (JSON)</button>
@@ -1133,10 +1214,82 @@
   <div class="sp-tiles" id="post-update-summary" style="margin:10px 0"></div>
   <pre class="sp-pre" id="post-update-notes" hidden style="max-height:10rem;overflow:auto;white-space:pre-wrap;margin:8px 0"></pre>
   <div class="sp-actions" style="flex-wrap:wrap;margin-top:10px">
-    <button class="sp-btn sp-primary" id="post-update-resync-btn" type="button">Re-Sync Portals &amp; Verify Now (Compute all)</button>
+    <button class="sp-btn sp-primary" id="post-update-resync-btn" type="button">Re-Sync Portals &amp; Verify Now (Refresh All)</button>
     <button class="sp-btn" id="post-update-check-grades-btn" type="button">Check Scores &amp; P/F</button>
     <button class="sp-btn" id="post-update-check-mods-btn" type="button">Check Remaining Modules</button>
     <button class="sp-btn" id="post-update-confirm-btn" type="button">I've Checked All Information ✓</button>
+  </div>
+</dialog>
+
+<dialog class="sp-card sp-dialog" id="onboarding-dialog" aria-labelledby="onboarding-title" style="width:min(760px,95vw)">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+    <div>
+      <p class="sp-eyebrow" style="margin:0 0 2px">GUIDED ONBOARDING · SIGN IN VIA BROWSER &amp; AUTO-CRAWL</p>
+      <h2 id="onboarding-title" style="margin:0">Onboard Your SUSS Portals &amp; Outlook</h2>
+    </div>
+    <span class="sp-pill p-ok" id="ob-ready-pill">0 / 4 signed in</span>
+  </div>
+  <p class="sp-note" style="margin:8px 0">Follow these 3 quick steps once. As soon as you finish Step 3, the extension automatically crawls all your course folders, study units, grading weights, academic progression, SUSSConnect topics, and SUSS Outlook mail folders, appointments &amp; notes — and populates every tab of your dashboard. Anytime later, just press <b>Refresh All</b> in the header.</p>
+
+  <div class="sp-small" style="padding:9px 12px;border-radius:10px;border:1px solid var(--color-border-line);background:color-mix(in srgb,var(--color-bg) 52%,var(--color-panel));margin-bottom:10px">
+    <strong>Step 1 — 100% Local &amp; Read-Only:</strong> You sign in directly inside normal browser tabs. The extension never asks for or stores your password, never runs a remote server, and never submits, confirms, or alters anything on SUSS portals or Outlook.
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+    <strong class="sp-small">Step 2 — Sign in to your SUSS tabs in this browser (auto-detected live):</strong>
+    <div class="sp-actions" style="gap:6px">
+      <button class="sp-btn" id="ob-open-all-btn" type="button">Open All 4 Sign-In Tabs</button>
+      <button class="sp-btn" id="ob-recheck-btn" type="button">Re-check Sign-Ins</button>
+    </div>
+  </div>
+
+  <div class="sp-scroll" style="max-height:17rem;margin-bottom:10px">
+    <table class="sp-table">
+      <thead><tr><th>Portal</th><th>What gets crawled &amp; populated</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1. SUSS Canvas</strong></td>
+          <td class="sp-small">All course folders &amp; files (TMAs, rubrics, PYPs, slides), study units, grading weights, deadlines, scores &amp; inbox</td>
+          <td id="ob-st-canvas"><span class="sp-pill">Checking…</span></td>
+          <td><a class="sp-btn" href="https://lmslogin.suss.edu.sg/" target="_blank" rel="noopener" style="padding:4px 9px;text-decoration:none">Sign in ↗</a></td>
+        </tr>
+        <tr>
+          <td><strong>2. SUSS eServices</strong></td>
+          <td class="sp-small">Degree progression matrix, cleared/remaining CU, CGPA, exam timetable/seats, course offers &amp; results</td>
+          <td id="ob-st-eservices"><span class="sp-pill">Checking…</span></td>
+          <td><a class="sp-btn" href="https://sims1.suss.edu.sg/EService/Student/default.aspx" target="_blank" rel="noopener" style="padding:4px 9px;text-decoration:none">Sign in ↗</a></td>
+        </tr>
+        <tr>
+          <td><strong>3. SUSSConnect</strong></td>
+          <td class="sp-small">All subscribed topic folders, student announcements, campus events &amp; unread alerts</td>
+          <td id="ob-st-sussconnect"><span class="sp-pill">Checking…</span></td>
+          <td><a class="sp-btn" href="https://sussconnect.suss.edu.sg/" target="_blank" rel="noopener" style="padding:4px 9px;text-decoration:none">Sign in ↗</a></td>
+        </tr>
+        <tr>
+          <td><strong>4. SUSS Outlook</strong></td>
+          <td class="sp-small">All mail folders &amp; messages, calendar appointments/Teams meetings (clash-checked), Sticky Notes &amp; To-Do tasks (keep tab open)</td>
+          <td id="ob-st-outlook"><span class="sp-pill">Checking…</span></td>
+          <td><button class="sp-btn" id="ob-outlook-btn" type="button" style="padding:4px 9px">Enable &amp; Sign in ↗</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="ob-crawl-wrap" class="sp-crawl-strip" hidden style="margin:0 0 10px">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+      <span class="sp-small" id="ob-crawl-step" style="font-weight:600;color:var(--c0)">Starting full crawl…</span>
+      <span class="sp-small" id="ob-crawl-pct" style="font-variant-numeric:tabular-nums">0%</span>
+    </div>
+    <div class="sp-bar" style="height:7px"><i id="ob-crawl-bar" style="width:0%;transition:width .25s ease"></i></div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px">
+    <strong class="sp-small">Step 3 — Start automatic folder crawl &amp; populate dashboard:</strong>
+    <div class="sp-actions" style="flex-wrap:wrap">
+      <button class="sp-btn sp-primary" id="ob-start-crawl-btn" type="button">🚀 Finish Onboarding &amp; Crawl All Folders</button>
+      <a class="sp-btn" id="ob-welcome-link" href="welcome.html" target="_blank" rel="noopener" style="text-decoration:none">Full Onboarding Page ↗</a>
+      <button class="sp-btn" id="ob-close-btn" type="button">Close</button>
+    </div>
   </div>
 </dialog>
 

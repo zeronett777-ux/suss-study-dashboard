@@ -3,25 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Welcome to SUSS Command Centre</title>
+<title>Welcome &amp; Onboarding — SUSS Command Centre</title>
 <link rel="stylesheet" href="dashboard.css">
 <link rel="stylesheet" href="welcome.css">
 </head>
 <body>
-<div class="sp-wrap" style="max-width:860px">
+<div class="sp-wrap" style="max-width:900px">
 <div class="sp">
   <header class="sp-head">
-    <p class="sp-eyebrow">SUSS Command Centre · unofficial · 100% local setup in 3 steps</p>
-    <h1 class="sp-title">Your centralised SUSS dashboard, rendered on your own laptop</h1>
-    <p class="sp-take">Tracks your Canvas deadlines and scores, eServices academic progression roadmap, course offers, GPA and exams, SUSSConnect announcements, and personal calendars in real time — for both Undergraduate and Postgraduate programmes. Read-only; everything stays on your computer.</p>
-    <p class="sp-small sp-source-guard" id="welcome-verify-notice" style="margin:8px 0 0"><strong class="sp-warn-red" style="color:#dc2626;font-weight:700">Check Official Sources — Does Not Replace Your Actual Information</strong>: This unofficial extension is a supplementary personal study aid and does not replace your actual official academic, exam, course offer, scholarship, or financial records. <strong class="sp-warn-red" style="color:#dc2626;font-weight:700">Always check and verify every figure, deadline, exam schedule/seat, mark, P/F rule, and offer directly against the actual official source</strong> (<a href="https://canvas.suss.edu.sg/" target="_blank" rel="noopener">Canvas</a>, <a href="https://sims1.suss.edu.sg/EService/Student/default.aspx" target="_blank" rel="noopener">eServices</a> &amp; <a href="https://www.suss.edu.sg/" target="_blank" rel="noopener">suss.edu.sg</a>). Neither this extension nor the developer shall be held liable for any misinterpretation due to code/parsers/formulas, sync or caching lag between the extension and the actual source, portal changes, or reliance loss.</p>
+    <p class="sp-eyebrow">SUSS Command Centre · Unofficial · Guided 1-Minute Onboarding</p>
+    <h1 class="sp-title">Onboard your SUSS portals — then watch every folder auto-populate</h1>
+    <p class="sp-take">Sign in to your SUSS portals in this browser once. As soon as onboarding completes, the extension automatically crawls your Canvas courses &amp; all course folders/files/study units, eServices academic progression &amp; exam seats, SUSSConnect notices, and your signed-in SUSS Outlook mail folders, appointments, and notes — 100% locally and read-only on your computer.</p>
   </header>
 
   <section class="sp-card wl-step" id="consent-step" style="border-color:color-mix(in srgb,var(--c0) 45%,var(--color-border-line))">
-    <div class="wl-num">✓</div>
+    <div class="wl-num">1</div>
     <div class="wl-body">
-      <h2>Before starting: confirm Terms of Use, Source-Verification &amp; Non-Liability Disclaimer</h2>
-      <p class="sp-note">This is an <b>unofficial student project</b> (not affiliated with or endorsed by SUSS) running 100% locally on your computer. It is a supplementary planning aid that <b>does not replace your actual official academic, exam, or administrative records</b> — automated code/parsers and local caches can misinterpret data or lag behind live portal updates.</p>
+      <h2>Step 1 of 3 — Confirm Local-Only Privacy &amp; Source-Verification Disclaimer</h2>
+      <p class="sp-note">This is an <b>unofficial, free student project</b> (not affiliated with or endorsed by SUSS) running 100% locally inside your browser. It is a supplementary planning aid that <b>does not replace your actual official academic, exam, or administrative records</b>.</p>
       <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:10px 12px;border-radius:10px;border:1px solid var(--color-border-line);background:color-mix(in srgb,var(--color-bg) 55%,var(--color-panel));font-size:13.5px;line-height:1.5">
         <input type="checkbox" id="accept-terms" style="margin-top:4px;accent-color:var(--c0);transform:scale(1.15)">
         <span>I confirm this is my own personal computer, and I have read and agree to the <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/TERMS.md" target="_blank" rel="noopener">Terms of Use</a>, <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/LICENSE" target="_blank" rel="noopener">Personal Use Licence</a>, and <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Notice</a> — including that <b>this extension does not replace my actual official information</b>, <b>I will always check and verify every figure, deadline, exam, score, P/F rule, offer, and scholarship directly against the actual official source (SUSS Canvas, eServices &amp; suss.edu.sg)</b>, and <b>neither this extension nor the developer shall be held liable</b> for any misinterpretation due to the code/parsers/calculators, any sync or caching lag between the extension and the actual source, portal/policy changes, missed deadlines/exams/offers, or losses.</span>
@@ -30,53 +29,74 @@
   </section>
 
   <section class="sp-card wl-step" id="step1">
-    <div class="wl-num">1</div>
+    <div class="wl-num">2</div>
     <div class="wl-body">
-      <h2>Log in to your SUSS portals in this browser</h2>
-      <p class="sp-note">The extension uses the logins already in this browser. It never asks for or stores your password. Each row turns green by itself once you've logged in; keep those tabs open.</p>
+      <h2>Step 2 of 3 — Sign in to your SUSS portals in this browser</h2>
+      <p class="sp-note">The extension reuses your active browser sessions (never asks for or stores your password). Keep your signed-in tabs open — each row turns green automatically within seconds:</p>
       <table class="sp-table wl-portals">
         <tbody>
-          <tr><td><b>Canvas</b><div class="sp-small">Assignments, scores, announcements, inbox, classes</div></td><td id="st-canvas"><span class="sp-pill">Checking…</span></td><td><a class="sp-btn" href="https://lmslogin.suss.edu.sg/" target="_blank" rel="noopener">Log in</a><div class="sp-small">Choose SUSS Users</div></td></tr>
-          <tr><td><b>eServices</b><div class="sp-small">Progression roadmap, courses, offer confirmation, GPA, exams, results</div></td><td id="st-eservices"><span class="sp-pill">Checking…</span></td><td><a class="sp-btn" href="https://sims1.suss.edu.sg/EService/Student/default.aspx" target="_blank" rel="noopener">Log in</a></td></tr>
-          <tr><td><b>SUSSConnect</b><div class="sp-small">Student news, upcoming events, notifications</div></td><td id="st-sussconnect"><span class="sp-pill">Checking…</span></td><td><a class="sp-btn" href="https://sussconnect.suss.edu.sg/" target="_blank" rel="noopener">Log in</a></td></tr>
+          <tr>
+            <td><b>1. Canvas LMS</b><div class="sp-small">Crawls courses, assignments, grades, official grading weights, study units, and <b>all course folders &amp; files</b> (slides, TMA/GBA briefs, past papers)</div></td>
+            <td id="st-canvas"><span class="sp-pill">Checking…</span></td>
+            <td><a class="sp-btn" href="https://lmslogin.suss.edu.sg/" target="_blank" rel="noopener">Sign in</a><div class="sp-small">Choose SUSS Users</div></td>
+          </tr>
+          <tr>
+            <td><b>2. SUSS eServices</b><div class="sp-small">Crawls Academic Profile, 3-Year Progression Roadmap, CGPA, Exam Timetable &amp; Seats, Results, eCR &amp; Course Offers</div></td>
+            <td id="st-eservices"><span class="sp-pill">Checking…</span></td>
+            <td><a class="sp-btn" href="https://sims1.suss.edu.sg/EService/Student/default.aspx" target="_blank" rel="noopener">Sign in</a></td>
+          </tr>
+          <tr>
+            <td><b>3. SUSSConnect</b><div class="sp-small">Crawls all subscribed student &amp; school topic folders, announcements, upcoming events &amp; alerts</div></td>
+            <td id="st-sussconnect"><span class="sp-pill">Checking…</span></td>
+            <td><a class="sp-btn" href="https://sussconnect.suss.edu.sg/" target="_blank" rel="noopener">Sign in</a></td>
+          </tr>
+          <tr>
+            <td><b>4. SUSS Outlook (Mail, Appointments &amp; Notes)</b><div class="sp-small">Sign in via browser tab &amp; keep Outlook open — fetches <b>all mail folders</b>, <b>calendar appointments/Teams meetings</b> (clash-checked!), and <b>Outlook sticky notes &amp; To-Do tasks</b></div></td>
+            <td id="st-outlook"><span class="sp-pill">Optional · Connect</span></td>
+            <td><button class="sp-btn" id="connect-outlook-btn" type="button">Enable &amp; Sign in</button><div class="sp-small">Keep Outlook tab open</div></td>
+          </tr>
         </tbody>
       </table>
-      <div class="sp-actions">
-        <button class="sp-btn sp-primary" id="open-all-logins" type="button">Open remaining login pages</button>
-        <button class="sp-btn" id="recheck" type="button">Check again</button>
+      <div class="sp-actions" style="flex-wrap:wrap">
+        <button class="sp-btn sp-primary" id="open-all-logins" type="button">Open All Remaining Sign-In Tabs</button>
+        <button class="sp-btn" id="recheck" type="button">Re-check Sign-In Status</button>
         <span class="sp-note" id="check-note"></span>
       </div>
     </div>
   </section>
 
   <section class="sp-card wl-step" id="step2">
-    <div class="wl-num">2</div>
+    <div class="wl-num">⚙</div>
     <div class="wl-body">
-      <h2>(Optional) Choose where to keep your offline backup</h2>
-      <p class="sp-note">Auto-pull starts as soon as Step 1 turns green (saved in your browser and Downloads by default). If you want automatic backup across devices, pick a folder inside your <b>OneDrive</b> here.</p>
-      <p class="sp-take"><b>Recommended: pick a folder inside your OneDrive</b>, for example <i>OneDrive - SUSS / Documents</i>. OneDrive then backs it up and syncs it to your other devices automatically. Your files stay in your own OneDrive and on this laptop only.</p>
-      <div class="sp-actions">
-        <button class="sp-btn sp-primary" id="pick-folder" type="button">Choose a folder (OneDrive recommended)</button>
-        <button class="sp-btn" id="use-downloads" type="button">Use my Downloads folder</button>
-        <button class="sp-btn" id="link-ext-folder" type="button" title="Select your unpacked suss-study-dashboard folder once so future GitHub updates install in 1 click">Link extension folder (1-click auto-updates)</button>
+      <h2>(Optional) Link offline backup &amp; 1-click GitHub auto-update folders</h2>
+      <p class="sp-note">You can skip this and configure it later under <b>Sources and settings</b>, or link a OneDrive backup folder and your unpacked extension folder now.</p>
+      <div class="sp-actions" style="flex-wrap:wrap">
+        <button class="sp-btn" id="pick-folder" type="button">Choose OneDrive / Backup Folder</button>
+        <button class="sp-btn" id="use-downloads" type="button">Use Downloads Folder</button>
+        <button class="sp-btn" id="link-ext-folder" type="button" title="Select your unpacked suss-study-dashboard folder once so future GitHub updates install in 1 click">Link Extension Folder (1-Click Auto-Updates)</button>
       </div>
-      <p class="sp-note" id="save-note">Not chosen yet.</p>
+      <p class="sp-note" id="save-note">Default: local browser storage + Downloads/SUSS-Dashboard.</p>
       <p class="sp-note" id="ext-link-note" hidden></p>
     </div>
   </section>
 
-  <section class="sp-card wl-step" id="step3">
+  <section class="sp-card wl-step" id="step3" style="border-color:color-mix(in srgb,var(--c0) 45%,var(--color-border-line))">
     <div class="wl-num">3</div>
     <div class="wl-body">
-      <h2>Pull your data</h2>
-      <p class="sp-note">This starts by itself once all three portals show as logged in. You can also start now with whichever portals are ready.</p>
-      <div class="sp-actions">
-        <button class="sp-btn sp-primary" id="go" type="button">Compute all now</button>
+      <h2>Step 3 of 3 — Finish Onboarding &amp; Auto-Crawl All Folders</h2>
+      <p class="sp-note">Crawling starts <b>automatically</b> once all 4 portals turn green — or click <b>Complete Onboarding &amp; Start Full Crawl</b> right now to crawl whichever portals you have signed into. Afterwards, use the <b>🔄 Refresh All</b> button at the top of your dashboard anytime.</p>
+      <div class="sp-actions" style="flex-wrap:wrap">
+        <button class="sp-btn sp-primary" id="go" type="button">🚀 Complete Onboarding &amp; Start Full Crawl</button>
+        <a class="sp-btn" href="dashboard.html" style="text-decoration:none">Skip straight to Dashboard →</a>
         <span class="sp-note" id="go-note"></span>
+      </div>
+      <div id="wl-crawl-progress" hidden style="margin-top:12px">
+        <div class="sp-bar" style="height:9px;margin-bottom:6px"><i id="wl-crawl-bar" style="width:8%;transition:width .28s ease"></i></div>
+        <p class="sp-small" id="wl-crawl-step" style="margin:0;font-weight:600;color:var(--c0)">Starting deep folder &amp; portal crawl…</p>
       </div>
       <ul class="sp-note" id="go-result" hidden></ul>
       <div class="sp-actions" id="done-actions" hidden>
-        <a class="sp-btn sp-primary" id="open-dash" href="dashboard.html">Open my dashboard</a>
+        <a class="sp-btn sp-primary" id="open-dash" href="dashboard.html">Open My Populated Dashboard →</a>
       </div>
     </div>
   </section>
@@ -92,11 +112,9 @@
   <section class="sp-card">
     <h2>Good to know</h2>
     <ul class="wl-tips">
-      <li><b>Pin the extension</b> from the puzzle-piece icon in the toolbar, so the dashboard is one click away.</li>
-      <li>It refreshes in the background every hour while the browser is open, and reminds you before deadlines and exams.</li>
-      <li>Add Google, Apple or Outlook calendars later under <b>Sources and settings</b> to spot clashes with classes and exams.</li>
-      <li>If a portal logs you out, its pill turns red; log in again and press Compute all.</li>
-      <li><b>100% local &amp; zero developer servers:</b> All data is fetched read-only and rendered exclusively inside your browser on this computer. Never use on a shared/public PC without deleting extension data afterwards.</li>
+      <li><b>Pin the extension</b> from the puzzle-piece icon in your browser toolbar so your Command Centre is always one click away.</li>
+      <li><b>1-Click Refresh Anytime:</b> Press <b>🔄 Refresh All</b> in the top bar of the dashboard whenever you want to re-crawl Canvas folders, eServices, SUSSConnect, and your open Outlook tab (background auto-refresh also runs hourly).</li>
+      <li><b>100% local &amp; zero developer servers:</b> All data is fetched read-only and rendered exclusively inside your browser on this computer. Never use on a shared/public PC without clicking <b>Delete everything</b> afterwards.</li>
       <li><b>Terms &amp; Disclaimer:</b> Created by <strong id="author-seal">SUSS Student (PI: W2410538)</strong> — Personal Non-Commercial Student Use Only. Unofficial; not affiliated with or endorsed by SUSS. Provided "as is" without warranty — this extension does not replace official records, so always verify deadlines, exams, offers, calculations, and results directly on official SUSS portals. See <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/TERMS.md" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Notice</a>.</li>
     </ul>
   </section>

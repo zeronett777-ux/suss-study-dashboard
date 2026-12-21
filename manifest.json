@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SUSS Command Centre (Unofficial)",
   "short_name": "SUSS Command",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "SUSS Student (PI: W2410538)",
   "homepage_url": "https://suss-command-centre-mockup.prototype-01.workers.dev/",
   "description": "Human-centric read-only dashboard for SUSS UG & PG students: syncs Learnova, Canvas, eServices, SUSSConnect & SUSS Outlook locally.",

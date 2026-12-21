@@ -1,6 +1,6 @@
 # SUSS Command Centre (Unofficial)
 
-![Release](https://img.shields.io/badge/release-v1.0.0-1d5bbf)
+![Release](https://img.shields.io/badge/release-v1.0.1-1d5bbf)
 ![GitHub Downloads](https://img.shields.io/github/downloads/zeronett777-ux/suss-study-dashboard/total?label=GitHub%20downloads&color=0e7490)
 ![Browser](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-15803d)
 ![Privacy](https://img.shields.io/badge/data-100%25%20local%20%26%20read--only-b45309)
@@ -135,7 +135,7 @@ suss-study-dashboard/
 
 ## Quick Install & Guided Onboarding (60 Seconds)
 
-1. Download **`suss-command-centre-v1.0.0.zip`** from [**GitHub Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) *(or click the green **`<> Code` → `Download ZIP`** button at the top of this repository)* and unzip it to a permanent folder on your computer.
+1. Download **`suss-command-centre-v1.0.1.zip`** from [**GitHub Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) *(or click the green **`<> Code` → `Download ZIP`** button at the top of this repository)* and unzip it to a permanent folder on your computer.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and switch on **Developer mode** (top-right).
 3. Click **Load unpacked** and select the unzipped folder directly (the folder containing `manifest.json`).
 4. Follow the **3-Step Guided Onboarding** that opens automatically (or click **`🧭 Onboarding Guide`** in the dashboard header anytime):

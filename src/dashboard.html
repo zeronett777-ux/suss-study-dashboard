@@ -107,11 +107,21 @@
   </div>
   <p class="sp-small sp-source-guard" id="verify-notice" style="margin:6px 0 0"><strong class="sp-warn-red" style="color:#dc2626;font-weight:700">Check Official Sources — Does Not Replace Your Actual Information</strong>: This unofficial extension is a supplementary personal study aid and does not replace your actual official academic, exam, course offer, scholarship, or financial records. <strong class="sp-warn-red" style="color:#dc2626;font-weight:700">Always check and verify every figure, deadline, exam schedule/seat, mark, P/F rule, and offer directly against the actual official source</strong> (<a href="https://learnova.suss.edu.sg/d2l/login" target="_blank" rel="noopener">Learnova</a>, <a href="https://canvas.suss.edu.sg/" target="_blank" rel="noopener">Canvas</a>, <a href="https://sims1.suss.edu.sg/EService/Student/default.aspx" target="_blank" rel="noopener">eServices</a> &amp; <a href="https://www.suss.edu.sg/" target="_blank" rel="noopener">suss.edu.sg</a>). Neither this extension nor the developer shall be held liable for any misinterpretation due to code/parsers/formulas, sync or caching lag between the extension and the actual source, portal changes, or reliance loss.</p>
   <div class="sp-crawl-strip" id="crawl-progress-wrap" hidden role="status" aria-live="polite">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
-      <span class="sp-small" id="crawl-progress-step" style="font-weight:600;color:var(--c0)">Crawling signed-in SUSS portals &amp; folders…</span>
-      <span class="sp-small" id="crawl-progress-pct" style="font-variant-numeric:tabular-nums">0%</span>
+    <div class="sp-act-head">
+      <span class="sp-act-status"><i class="sp-act-dot" aria-hidden="true"></i><span id="crawl-progress-step">Crawling signed-in SUSS portals &amp; folders…</span></span>
+      <span class="sp-act-meta">
+        <span class="sp-act-time" id="crawl-progress-elapsed">0.0s</span>
+        <span class="sp-act-pct" id="crawl-progress-pct">0%</span>
+      </span>
     </div>
-    <div class="sp-bar" style="height:6px"><i id="crawl-progress-bar" style="width:0%;transition:width .25s ease"></i></div>
+    <div class="sp-bar" style="height:9px"><i id="crawl-progress-bar" style="width:0%"></i></div>
+    <div class="sp-act-stages" id="crawl-act-stages" aria-label="Portal crawl pipeline">
+      <span class="sp-act-stage" data-stage="learnova">Learnova</span>
+      <span class="sp-act-stage" data-stage="canvas">Canvas</span>
+      <span class="sp-act-stage" data-stage="eservices">eServices</span>
+      <span class="sp-act-stage" data-stage="sussconnect">SUSSConnect</span>
+      <span class="sp-act-stage" data-stage="outlook">Outlook</span>
+    </div>
   </div>
 </header>
 
@@ -1368,21 +1378,34 @@
     </table>
   </div>
 
-  <div id="ob-crawl-wrap" class="sp-crawl-strip" hidden style="margin:0 0 10px">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
-      <span class="sp-small" id="ob-crawl-step" style="font-weight:600;color:var(--c0)">Starting full crawl…</span>
-      <span class="sp-small" id="ob-crawl-pct" style="font-variant-numeric:tabular-nums">0%</span>
-    </div>
-    <div class="sp-bar" style="height:7px"><i id="ob-crawl-bar" style="width:0%;transition:width .25s ease"></i></div>
-  </div>
-
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px">
-    <strong class="sp-small">Step 3 — Start automatic folder crawl &amp; populate dashboard:</strong>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px">
+    <strong class="sp-small">Step 3 of 3 — Finish Onboarding &amp; Auto-Crawl All Folders:</strong>
     <div class="sp-actions" style="flex-wrap:wrap">
       <button class="sp-btn sp-primary" id="ob-start-crawl-btn" type="button">🚀 Finish Onboarding &amp; Crawl All Folders</button>
       <a class="sp-btn" id="ob-welcome-link" href="welcome.html" target="_blank" rel="noopener" style="text-decoration:none">Full Onboarding Page ↗</a>
       <button class="sp-btn" id="ob-close-btn" type="button">Close</button>
     </div>
+  </div>
+
+  <div id="ob-crawl-wrap" class="sp-actbar is-ready" role="status" aria-live="polite" aria-label="Step 3 onboarding crawl activity bar">
+    <div class="sp-act-head">
+      <span class="sp-act-status"><i class="sp-act-dot" aria-hidden="true"></i><span id="ob-crawl-step">Ready — click Finish Onboarding &amp; Crawl All Folders above</span></span>
+      <span class="sp-act-meta">
+        <span class="sp-act-time" id="ob-crawl-elapsed">0.0s</span>
+        <span class="sp-act-pct" id="ob-crawl-pct">0%</span>
+      </span>
+    </div>
+    <div class="sp-bar" style="height:10px"><i id="ob-crawl-bar" style="width:0%"></i></div>
+    <div class="sp-act-stages" id="ob-act-stages" aria-label="Portal crawl pipeline">
+      <span class="sp-act-stage" data-stage="learnova">1. Learnova</span>
+      <span class="sp-act-stage" data-stage="canvas">2. Canvas</span>
+      <span class="sp-act-stage" data-stage="eservices">3. eServices</span>
+      <span class="sp-act-stage" data-stage="sussconnect">4. SUSSConnect</span>
+      <span class="sp-act-stage" data-stage="outlook">5. Outlook</span>
+    </div>
+    <ul class="sp-act-log" id="ob-crawl-log">
+      <li>[00.0s] Ready — waiting to crawl signed-in SUSS portals &amp; course folders…</li>
+    </ul>
   </div>
 </dialog>
 

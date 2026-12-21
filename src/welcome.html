@@ -89,16 +89,34 @@
     <div class="wl-num">3</div>
     <div class="wl-body">
       <h2>Step 3 of 3 — Finish Onboarding &amp; Auto-Crawl All Folders</h2>
-      <p class="sp-note">Crawling starts <b>automatically</b> once all 4 portals turn green — or click <b>Complete Onboarding &amp; Start Full Crawl</b> right now to crawl whichever portals you have signed into. Afterwards, use the <b>🔄 Refresh All</b> button at the top of your dashboard anytime.</p>
+      <p class="sp-note">Crawling starts <b>automatically</b> once all 5 portals turn green — or click <b>Complete Onboarding &amp; Start Full Crawl</b> right now to crawl whichever portals you have signed into. Watch the live <b>Crawl Activity Bar</b> below as each portal populates.</p>
       <div class="sp-actions" style="flex-wrap:wrap">
         <button class="sp-btn sp-primary" id="go" type="button">🚀 Complete Onboarding &amp; Start Full Crawl</button>
         <a class="sp-btn" href="dashboard.html" style="text-decoration:none">Skip straight to Dashboard →</a>
         <span class="sp-note" id="go-note"></span>
       </div>
-      <div id="wl-crawl-progress" hidden style="margin-top:12px">
-        <div class="sp-bar" style="height:9px;margin-bottom:6px"><i id="wl-crawl-bar" style="width:8%;transition:width .28s ease"></i></div>
-        <p class="sp-small" id="wl-crawl-step" style="margin:0;font-weight:600;color:var(--c0)">Starting deep folder &amp; portal crawl…</p>
+
+      <div class="sp-actbar" id="wl-crawl-progress" role="status" aria-live="polite" aria-label="Step 3 folder crawl activity bar">
+        <div class="sp-act-head">
+          <span class="sp-act-status"><i class="sp-act-dot" aria-hidden="true"></i><span id="wl-crawl-step">Standby — complete Step 1 &amp; sign in above to begin auto-crawl</span></span>
+          <span class="sp-act-meta">
+            <span class="sp-act-time" id="wl-crawl-elapsed">0.0s</span>
+            <span class="sp-act-pct" id="wl-crawl-pct">0%</span>
+          </span>
+        </div>
+        <div class="sp-bar" style="height:11px"><i id="wl-crawl-bar" style="width:0%"></i></div>
+        <div class="sp-act-stages" id="wl-act-stages" aria-label="Portal crawl pipeline">
+          <span class="sp-act-stage" data-stage="learnova">1. Learnova</span>
+          <span class="sp-act-stage" data-stage="canvas">2. Canvas</span>
+          <span class="sp-act-stage" data-stage="eservices">3. eServices</span>
+          <span class="sp-act-stage" data-stage="sussconnect">4. SUSSConnect</span>
+          <span class="sp-act-stage" data-stage="outlook">5. Outlook</span>
+        </div>
+        <ul class="sp-act-log" id="wl-crawl-log">
+          <li>[00.0s] Ready — waiting to start read-only local folder &amp; portal crawl…</li>
+        </ul>
       </div>
+
       <ul class="sp-note" id="go-result" hidden></ul>
       <div class="sp-actions" id="done-actions" hidden>
         <a class="sp-btn sp-primary" id="open-dash" href="dashboard.html">Open My Populated Dashboard →</a>

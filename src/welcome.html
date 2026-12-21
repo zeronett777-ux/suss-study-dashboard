@@ -112,8 +112,19 @@
           <span class="sp-act-stage" data-stage="sussconnect">4. SUSSConnect</span>
           <span class="sp-act-stage" data-stage="outlook">5. Outlook</span>
         </div>
+        <div class="sp-act-counters" id="wl-act-counters" aria-label="Discovered items">
+          <span class="sp-act-cnt">📚 Courses: <b data-cnt="courses">0</b></span>
+          <span class="sp-act-cnt">📁 Files &amp; Units: <b data-cnt="files">0</b></span>
+          <span class="sp-act-cnt">⏰ Deadlines &amp; Exams: <b data-cnt="deadlines">0</b></span>
+          <span class="sp-act-cnt">📊 Marks: <b data-cnt="grades">0</b></span>
+          <span class="sp-act-cnt">📧 Mail &amp; Notes: <b data-cnt="mail">0</b></span>
+        </div>
+        <div class="sp-act-console-head">
+          <span class="sp-act-console-lbl">Verbose Live Activity Log · Read-Only Local GET (<span id="wl-log-count">1 event</span>)</span>
+          <button class="sp-act-vbtn" id="wl-verbose-toggle" type="button" aria-pressed="true">Verbose: Detailed ✓</button>
+        </div>
         <ul class="sp-act-log" id="wl-crawl-log">
-          <li>[00.0s] Ready — waiting to start read-only local folder &amp; portal crawl…</li>
+          <li>[00.0s] [READY] Waiting to start 100% local read-only portal &amp; course folder crawl…</li>
         </ul>
       </div>
 

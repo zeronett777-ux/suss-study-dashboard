@@ -13,17 +13,17 @@
   <header class="sp-head">
     <p class="sp-eyebrow">SUSS Command Centre · Unofficial · Guided 1-Minute Onboarding</p>
     <h1 class="sp-title">Onboard your SUSS portals — then watch every folder auto-populate</h1>
-    <p class="sp-take">Sign in to your SUSS portals in this browser once. As soon as onboarding completes, the extension automatically crawls your Canvas courses &amp; all course folders/files/study units, eServices academic progression &amp; exam seats, SUSSConnect notices, and your signed-in SUSS Outlook mail folders, appointments, and notes — 100% locally and read-only on your computer.</p>
+    <p class="sp-take">Sign in to your SUSS portals in this browser once. As soon as onboarding completes, the extension automatically crawls your <b>Learnova (Brightspace)</b> &amp; <b>Canvas</b> courses, OCAS weights, study units, and course files, <b>eServices</b> academic progression &amp; exam seats, <b>SUSSConnect</b> notices, and your signed-in <b>SUSS Outlook</b> mail folders, appointments, and notes — 100% locally and read-only on your computer.</p>
   </header>
 
   <section class="sp-card wl-step" id="consent-step" style="border-color:color-mix(in srgb,var(--c0) 45%,var(--color-border-line))">
     <div class="wl-num">1</div>
     <div class="wl-body">
       <h2>Step 1 of 3 — Confirm Local-Only Privacy &amp; Source-Verification Disclaimer</h2>
-      <p class="sp-note">This is an <b>unofficial, free student project</b> (not affiliated with or endorsed by SUSS) running 100% locally inside your browser. It is a supplementary planning aid that <b>does not replace your actual official academic, exam, or administrative records</b>.</p>
+      <p class="sp-note">This is an <b>unofficial, free student project</b> (not affiliated with or endorsed by SUSS) running 100% locally inside your browser. <strong class="sp-warn-red" style="color:#dc2626;font-weight:700">Check Official Sources — Does Not Replace Your Actual Information</strong>.</p>
       <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:10px 12px;border-radius:10px;border:1px solid var(--color-border-line);background:color-mix(in srgb,var(--color-bg) 55%,var(--color-panel));font-size:13.5px;line-height:1.5">
         <input type="checkbox" id="accept-terms" style="margin-top:4px;accent-color:var(--c0);transform:scale(1.15)">
-        <span>I confirm this is my own personal computer, and I have read and agree to the <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/TERMS.md" target="_blank" rel="noopener">Terms of Use</a>, <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/LICENSE" target="_blank" rel="noopener">Personal Use Licence</a>, and <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Notice</a> — including that <b>this extension does not replace my actual official information</b>, <b>I will always check and verify every figure, deadline, exam, score, P/F rule, offer, and scholarship directly against the actual official source (SUSS Canvas, eServices &amp; suss.edu.sg)</b>, and <b>neither this extension nor the developer shall be held liable</b> for any misinterpretation due to the code/parsers/calculators, any sync or caching lag between the extension and the actual source, portal/policy changes, missed deadlines/exams/offers, or losses.</span>
+        <span>I confirm this is my own personal computer, and I have read and agree to the <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/TERMS.md" target="_blank" rel="noopener">Terms of Use</a>, <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/LICENSE" target="_blank" rel="noopener">Personal Use Licence</a>, and <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Notice</a> — including that <b>this extension does not replace my actual official information</b>, <strong class="sp-warn-red" style="color:#dc2626;font-weight:700">Always check and verify every figure, deadline, exam schedule/seat, mark, P/F rule, and offer directly against the actual official source</strong> (SUSS Learnova, Canvas, eServices &amp; suss.edu.sg), and <b>neither this extension nor the developer shall be held liable</b> for any misinterpretation due to the code/parsers/calculators, any sync or caching lag between the extension and the actual source, portal/policy changes, missed deadlines/exams/offers, or losses.</span>
       </label>
     </div>
   </section>
@@ -36,22 +36,27 @@
       <table class="sp-table wl-portals">
         <tbody>
           <tr>
-            <td><b>1. Canvas LMS</b><div class="sp-small">Crawls courses, assignments, grades, official grading weights, study units, and <b>all course folders &amp; files</b> (slides, TMA/GBA briefs, past papers)</div></td>
+            <td><b>1. SUSS Learnova (Brightspace)</b><div class="sp-small">Crawls active Brightspace course offerings, OCAS weights &amp; gradebook marks, dropbox/quiz 23:55 deadlines, announcements, and Content TOC study units &amp; files</div></td>
+            <td id="st-learnova"><span class="sp-pill">Checking…</span></td>
+            <td><a class="sp-btn" href="https://learnova.suss.edu.sg/d2l/login" target="_blank" rel="noopener">Sign in</a><div class="sp-small">SUSS SSO</div></td>
+          </tr>
+          <tr>
+            <td><b>2. Canvas LMS</b><div class="sp-small">Crawls Canvas courses, assignments, grades, official grading weights, study units, and <b>all course folders &amp; files</b> (slides, TMA/GBA briefs, past papers)</div></td>
             <td id="st-canvas"><span class="sp-pill">Checking…</span></td>
             <td><a class="sp-btn" href="https://lmslogin.suss.edu.sg/" target="_blank" rel="noopener">Sign in</a><div class="sp-small">Choose SUSS Users</div></td>
           </tr>
           <tr>
-            <td><b>2. SUSS eServices</b><div class="sp-small">Crawls Academic Profile, 3-Year Progression Roadmap, CGPA, Exam Timetable &amp; Seats, Results, eCR &amp; Course Offers</div></td>
+            <td><b>3. SUSS eServices</b><div class="sp-small">Crawls Academic Profile, 3-Year Progression Roadmap, CGPA, Exam Timetable &amp; Seats, Results, eCR &amp; Course Offers</div></td>
             <td id="st-eservices"><span class="sp-pill">Checking…</span></td>
             <td><a class="sp-btn" href="https://sims1.suss.edu.sg/EService/Student/default.aspx" target="_blank" rel="noopener">Sign in</a></td>
           </tr>
           <tr>
-            <td><b>3. SUSSConnect</b><div class="sp-small">Crawls all subscribed student &amp; school topic folders, announcements, upcoming events &amp; alerts</div></td>
+            <td><b>4. SUSSConnect</b><div class="sp-small">Crawls all subscribed student &amp; school topic folders, announcements, upcoming events &amp; alerts</div></td>
             <td id="st-sussconnect"><span class="sp-pill">Checking…</span></td>
             <td><a class="sp-btn" href="https://sussconnect.suss.edu.sg/" target="_blank" rel="noopener">Sign in</a></td>
           </tr>
           <tr>
-            <td><b>4. SUSS Outlook (Mail, Appointments &amp; Notes)</b><div class="sp-small">Sign in via browser tab &amp; keep Outlook open — fetches <b>all mail folders</b>, <b>calendar appointments/Teams meetings</b> (clash-checked!), and <b>Outlook sticky notes &amp; To-Do tasks</b></div></td>
+            <td><b>5. SUSS Outlook (Mail, Appointments &amp; Notes)</b><div class="sp-small">Sign in via browser tab &amp; keep Outlook open — fetches <b>all mail folders</b>, <b>calendar appointments/Teams meetings</b> (clash-checked!), and <b>Outlook sticky notes &amp; To-Do tasks</b></div></td>
             <td id="st-outlook"><span class="sp-pill">Optional · Connect</span></td>
             <td><button class="sp-btn" id="connect-outlook-btn" type="button">Enable &amp; Sign in</button><div class="sp-small">Keep Outlook tab open</div></td>
           </tr>
@@ -121,7 +126,7 @@
 
   <footer class="sp-note sp-legal-footer-grid" id="welcome-non-commercial-disclaimer">
     <div id="welcome-source-liability-disclaimer" class="sp-legal-box sp-legal-box--warn">
-      <strong>Source Verification &amp; Non-Liability Disclaimer:</strong> <strong>Always check against the actual official source — this extension does not replace your actual official information.</strong> Provided free of charge strictly "as is" without warranty: <strong>neither this extension nor the developer shall be held liable</strong> for any misinterpretation, miscalculation, or bug due to the code/parsers, any sync, caching, or session-expiry lag between the extension and the actual source, portal/policy changes, or any resulting loss.
+      <strong>Source Verification &amp; Non-Liability Disclaimer:</strong> <strong class="sp-warn-red" style="color:#dc2626;font-weight:700">Check Official Sources — Does Not Replace Your Actual Information</strong>. <strong class="sp-warn-red" style="color:#dc2626;font-weight:700">Always check and verify every figure, deadline, exam schedule/seat, mark, P/F rule, and offer directly against the actual official source</strong> (Learnova, Canvas, eServices &amp; suss.edu.sg). Provided free of charge strictly "as is" without warranty: <strong>neither this extension nor the developer shall be held liable</strong> for any misinterpretation, miscalculation, or bug due to the code/parsers, any sync, caching, or session-expiry lag between the extension and the actual source, portal/policy changes, or any resulting loss.
     </div>
     <div class="sp-legal-box">
       <strong>Non-Commercial Student-Community Disclaimer:</strong> This extension is a free, strictly non-commercial initiative designed solely to help fellow SUSS students better manage their coursework, deadlines, CGPA planning, and study–work–family balance. <strong>Strictly not for commercial purposes — do not sell, monetise, bundle into paid services, or redistribute for monetary gain.</strong>

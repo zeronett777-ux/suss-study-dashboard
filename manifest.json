@@ -2,13 +2,14 @@
   "manifest_version": 3,
   "name": "SUSS Command Centre (Unofficial)",
   "short_name": "SUSS Command",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "author": "SUSS Student (PI: W2410538)",
   "homepage_url": "https://suss-command-centre-mockup.prototype-01.workers.dev/",
-  "description": "Read-only personal dashboard for SUSS UG & PG students: auto-crawls Canvas folders, eServices, SUSSConnect & SUSS Outlook locally.",
+  "description": "Human-centric read-only dashboard for SUSS UG & PG students: syncs Learnova, Canvas, eServices, SUSSConnect & SUSS Outlook locally.",
   "minimum_chrome_version": "116",
   "permissions": ["alarms", "storage", "notifications", "scripting", "offscreen", "downloads"],
   "host_permissions": [
+    "https://learnova.suss.edu.sg/*",
     "https://canvas.suss.edu.sg/*",
     "https://sims1.suss.edu.sg/*",
     "https://sussconnect.suss.edu.sg/*"

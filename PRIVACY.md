@@ -1,6 +1,6 @@
 # Privacy & Local-Only Data Notice
 
-**Last updated: 17 December 2026 (v0.9.0)**
+**Last updated: 21 December 2026 (v1.0.0)**
 
 SUSS Command Centre (Unofficial) is a 100% local, client-side browser extension that processes and displays all academic information inside your own desktop or laptop browser. See also [TERMS.md](TERMS.md) for general Terms of Use and disclaimers.
 
@@ -14,6 +14,7 @@ SUSS Command Centre (Unofficial) is a 100% local, client-side browser extension 
 
 When you complete **Guided Onboarding**, press **Refresh All**, or a scheduled sync runs, your browser performs read-only requests using your existing active sessions:
 
+- **SUSS Learnova (Brightspace)** (`learnova.suss.edu.sg`): dynamic API version discovery (`/d2l/api/versions/`), session check (`/d2l/api/lp/{lp}/users/whoami` — your name and numeric identifier are not stored), active enrolled course offerings (`/enrollments/myenrollments/`), gradebook weights and released marks (`/grades/`, `/grades/values/myGradeValues/`), dropbox assignment and quiz deadlines (`/dropbox/folders/`, `/quizzes/`), Content TOC study units, folders, and files (`/content/toc`), course announcements (`/news/`), discussion forums (`/discussions/forums/`), and calendar events (`/calendar/events/myEvents/`).
 - **Canvas** (`canvas.suss.edu.sg`): login check (`/api/v1/users/self` — your name and numeric ID are not stored), active courses, all course folders and file listings (`/folders`, `/files`), study unit modules (`/modules?include[]=items`), assignment groups and weights (`/assignment_groups`), assignment/quiz deadlines, released marks, discussions, announcements, calendar events, inbox thread summaries, and notification counts.
 - **eServices** (`sims1.suss.edu.sg`): Student Portal login check, Academic Progression roadmap, eCourse Offer Confirmation status, Academic Profile (programme track, CU totals, GPA history), Course Timetable, Personalised Exam Timetable, Exam Results / release date notice, and eCourse Registration requests. Personal identity fields (full name, NRIC/FIN, Student ID) are skipped and not stored.
 - **SUSSConnect** (`sussconnect.suss.edu.sg`): all subscribed topic folders, campus news, upcoming student events, and unread notification count.

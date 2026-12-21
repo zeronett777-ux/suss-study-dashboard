@@ -1,12 +1,12 @@
 # SUSS Command Centre (Unofficial)
 
-![Release](https://img.shields.io/badge/release-v0.9.0-2c5ea8)
+![Release](https://img.shields.io/badge/release-v1.0.0-1d5bbf)
 ![GitHub Downloads](https://img.shields.io/github/downloads/zeronett777-ux/suss-study-dashboard/total?label=GitHub%20downloads&color=0e7490)
-![Browser](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-1f7a4c)
-![Privacy](https://img.shields.io/badge/data-100%25%20local%20%26%20read--only-b45d09)
-![Purpose](https://img.shields.io/badge/purpose-non--commercial%20student%20tool-646057)
+![Browser](https://img.shields.io/badge/browser-Chrome%20%26%20Edge%20(MV3)-15803d)
+![Privacy](https://img.shields.io/badge/data-100%25%20local%20%26%20read--only-b45309)
+![Purpose](https://img.shields.io/badge/purpose-non--commercial%20student%20tool-4b5675)
 
-A local, read-only Chrome and Edge extension built for **SUSS Undergraduate and Postgraduate students** to automatically crawl and organise **Canvas course folders/files & study units**, **eServices academic progression & exam timetables**, **SUSSConnect topic folders**, and **browser-signed-in SUSS Outlook mail folders, appointments & notes** alongside score calculators, Pass/Fail simulations, remaining-module planning, scholarships, and calendar clash checks in one place on their own computer.
+A human-centric, local, read-only Chrome and Edge extension built for **SUSS Undergraduate and Postgraduate students** to unify **SUSS Learnova (`learnova.suss.edu.sg` — D2L Brightspace)**, **Canvas**, **eServices academic progression & exam timetables**, **SUSSConnect**, and **browser-signed-in SUSS Outlook mail folders, appointments & notes** alongside OCAS/OES target calculators, Pass/Fail & Jul 2027 retroactive P/F simulations, non-CU graduation milestones, remaining-module planning, scholarships, and 60-day clash detection on their own computer.
 
 **[Live Interactive Demo](https://suss-command-centre-mockup.prototype-01.workers.dev/)** · **[Download Latest Release (.zip)](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest)** · **[Functions Available](#functions-available-in-this-extension)** · **[60-Second Install](#quick-install-60-seconds)** · **[Auto-Update](#1-click-auto-update-retains-cached-data)** · **[Privacy & Architecture](#how-it-works-locally)** · **[Disclaimer](#disclaimer--non-commercial-notice)**
 
@@ -14,7 +14,7 @@ A local, read-only Chrome and Edge extension built for **SUSS Undergraduate and 
 
 ## Overview
 
-Managing a semester at SUSS typically requires checking several separate portals: **Canvas** for course folders, rubrics, past-year papers, slides, assignment deadlines, quizzes, and marks; **eServices** for academic progression, course offers, exam timetables, and GPA; **SUSSConnect** for student notices and events; **SUSS Outlook** for academic emails, Teams consultations, and Sticky Notes / To-Do tasks; and personal **Google, Apple, or Outlook calendars** to spot schedule clashes.
+Managing a semester at SUSS typically requires checking several separate portals: **Learnova (Brightspace)** and **Canvas** for course folders, study units, rubrics, past-year papers, slides, assignment `23:55` deadlines, quizzes, and OCAS marks; **eServices** for academic progression, course offers, exam timetables, and GPA; **SUSSConnect** for student notices and events; **SUSS Outlook** for academic emails, Teams consultations, and Sticky Notes / To-Do tasks; and personal **Google, Apple, or Outlook calendars** to spot schedule clashes.
 
 **SUSS Command Centre** guides you through signing in via your normal browser tabs once, automatically crawls your folders and portals to populate every section of the dashboard locally, and lets you re-crawl anytime in one click with **`Refresh All`** — with zero external developer servers, zero password prompts, and zero write actions.
 
@@ -26,17 +26,16 @@ Managing a semester at SUSS typically requires checking several separate portals
 
 | Tab / Area | Core Functions Available |
 |---|---|
-| **Overview** | Automatic UG / PG programme detection, active semester course cards (tutorial group, released Canvas marks, crawled file/unit counts, exam seat), live countdown spotlight, clickable KPI tiles, **`🧭 Onboarding Guide`**, and **`Refresh All`** button with live crawl progress bar |
-| **Attention** | Priority queue of open, late, and missing coursework items, upcoming SUSS Outlook appointments & due To-Do tasks, flagged Outlook emails, imminent calendar clash warnings, and SUSSConnect notices tagged by course relevance |
-| **Modules — Course Folders Explorer** | **Full Course Folders, Files & Study Units Explorer** auto-crawled across every active Canvas course (TMA/GBA/ECA briefs & rubrics, past-year exam papers, lecture slides, and study unit progress) with course chips, category filters, instant search, and **`🔄 Refresh Folders`** |
-| **Modules — Remaining Planner** | 3-year progression roadmap (`Jan` / `Jul` runs), auto-paced semester planner (`Balanced`, `Fastest`, `Ultra-Light`), manual semester pinning, custom elective slots, and live **Projected Final Graduation CGPA** |
-| **Grades — Score Calculator** | Weighted **OCAS + OES** course score calculator auto-seeded from official Canvas assignment groups & released marks, dual `>= 40%` pass-threshold check, and exact **Exam / ECA target score (`/100`)** needed for `A+` through `D` |
-| **Grades — P/F & CGPA Optimiser** | Tracks remaining **SUSS Core** and **Non-Core** Pass/Fail credit-unit quotas and runs an exact mathematical solver to find the P/F combination that maximises CGPA or shields a target Honours band, plus GPA trend charts |
+| **Today (`Page 1`)** | Human-centric daily triage first: live SGT focus briefing strip, urgency-ordered KPI tiles (`Action needed` & `Active courses` first), **Do First · Priority Action Queue** + **Coming Up · Next 14 Days** above the fold, dual-LMS **Learnova + Canvas** semester module cards (with OCAS marks, 1-click `📁 Files` & `🎯 Target Calc`), degree progression bar, and **`Refresh All`** |
+| **Action** | Full priority queue of open, late, and missing coursework (`23:55` cutoffs), **Learnova & Canvas** course announcements, upcoming Outlook appointments & To-Do tasks, flagged Outlook emails, imminent schedule clashes, and SUSSConnect notices |
+| **Schedule** | Month & day calendar view first, automatic **60-Day Clash Detector**, **Manual Timeline, Outlook Email & CCA Planner** *(community suggestion by `u/Feudal-Lords`)*, and unified dates table across Learnova, Canvas, eServices, Outlook & personal `.ics` feeds |
+| **Grades & P/F** | Quick-jump bar to (1) **OCAS + OES Target Calculator** auto-seeded from Learnova Brightspace gradebook & Canvas assignment groups, (2) **P/F & CGPA Optimiser** with **Jul 2027 Retroactive P/F** full-transcript preview, and (3) GPA charts & released marks |
+| **Modules & Files** | **Learnova & Canvas Course Files & Study Units Explorer** (with `All Portals` / `Learnova` / `Canvas` filters), **Graduation & eCR Semester Planner** (`Balanced`, `Fastest`, `Ultra-Light` + live Projected Final CGPA), and 3-year progression roadmap |
+| **Journey** | **Non-CU Graduation Milestones Checklist** (`CE`, `OE / NIE351`, `WA`, `SDE101`, `ETB`, `Grad Audit`), intake-to-graduation semester timeline, local study notes, and **Synced SUSS Outlook Sticky Notes & Microsoft To-Do Tasks** |
 | **Scholarships** | Directory of **7 scholarship, sponsorship, and financial-aid categories** (18 programmes) matched against your current and P/F-optimised CGPA, with official source hyperlinks on every entry |
-| **Calendar & Manual Timeline** | Unified calendar merging SUSS exams, deadlines, classes, **synced SUSS Outlook appointments/Teams meetings**, and SUSSConnect events with personal `.ics` feeds, plus the **Manual Timeline, Outlook Email & CCA Planner** *(community suggestion by `u/Feudal-Lords`)* and automatic **60-Day Clash Finder** |
-| **Journey, Outlook Notes & Mail** | Intake-to-graduation semester timeline, local study notes, **Synced SUSS Outlook Sticky Notes & Microsoft To-Do Tasks**, **SUSS Email & Outlook** multi-folder browser sync (with clickable crawled Outlook folder filters), and SUSSConnect subscribed topic news & events |
-| **Header Tools & Study Mode** | Global instant search (`/` or `Cmd+K`), Pomodoro / Deep Study timer (`Study Mode` + `Zen focus`), live `Days / Hours / Mins / Secs` exam countdown, Light/Dark themes, and 9 ambient lighting presets |
-| **Sources & Settings** | **1-Click GitHub Auto-Update** (with live GitHub download counter, `SHA-256` verification, 100% cache retention, and post-update verification checklist), offline HTML/ICS export, JSON backup/restore, and optional Copilot planning brief |
+| **Outlook Mail & Campus News** | **SUSS Outlook** multi-folder browser sync (with clickable folder filters & monthly digest) plus **SUSSConnect** subscribed topic news & campus events |
+| **Header Tools & Study Mode** | Global instant search (`/`), Pomodoro / Deep Study timer (`Study Mode` + `Zen focus`), live `Days / Hours / Mins / Secs` exam countdown, refreshing Light/Dark themes, and 9 ambient lighting presets |
+| **Setup** | **1-Click GitHub Auto-Update** (live GitHub download counter, `SHA-256` verification, 100% cache retention, post-update verification checklist), Learnova/Canvas/eServices/Outlook toggles, offline HTML/ICS export, and JSON backup/restore |
 
 ---
 
@@ -136,12 +135,12 @@ suss-study-dashboard/
 
 ## Quick Install & Guided Onboarding (60 Seconds)
 
-1. Download **`suss-command-centre-v0.9.0.zip`** from [**GitHub Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) *(or click the green **`<> Code` → `Download ZIP`** button at the top of this repository)* and unzip it to a permanent folder on your computer.
+1. Download **`suss-command-centre-v1.0.0.zip`** from [**GitHub Releases**](https://github.com/zeronett777-ux/suss-study-dashboard/releases/latest) *(or click the green **`<> Code` → `Download ZIP`** button at the top of this repository)* and unzip it to a permanent folder on your computer.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and switch on **Developer mode** (top-right).
 3. Click **Load unpacked** and select the unzipped folder directly (the folder containing `manifest.json`).
 4. Follow the **3-Step Guided Onboarding** that opens automatically (or click **`🧭 Onboarding Guide`** in the dashboard header anytime):
    - **Step 1:** Tick the local-only read-only disclaimer confirmation box (and optionally click **Link Extension Folder** for 1-click GitHub auto-updates).
-   - **Step 2:** Click **Open All 4 Sign-In Tabs** (or sign in individually) to **SUSS Canvas**, **SUSS eServices**, **SUSSConnect**, and **SUSS Outlook** (click **Enable & Sign in** once to allow read-only tab sync for Outlook, and keep the Outlook tab open). Each card turns green (**`Signed in ✓`**) automatically.
+   - **Step 2:** Click **Open All 5 Sign-In Tabs** (or sign in individually) to **SUSS Learnova**, **SUSS Canvas**, **SUSS eServices**, **SUSSConnect**, and **SUSS Outlook** (click **Enable & Sign in** once to allow read-only tab sync for Outlook, and keep the Outlook tab open). Each card turns green (**`Signed in ✓`**) automatically.
    - **Step 3:** Click **`🚀 Complete Onboarding & Start Full Crawl`** — the extension immediately crawls all your folders, courses, grades, Outlook mail folders, appointments, and notes with a live progress bar and populates your entire dashboard. Anytime later, press **`Refresh All`** in the header to re-crawl fresh data.
 
 ---

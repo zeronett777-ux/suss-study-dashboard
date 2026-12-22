@@ -17,7 +17,7 @@
     <p class="sp-eyebrow" id="eyebrow">SUSS · Command Centre (unofficial)</p>
     <div class="sp-headctls">
       <button class="sp-btn" id="update-pill" type="button" hidden style="background:var(--c0);color:#fff;border-color:var(--c0);font-weight:600" title="Fetch update from GitHub and auto-load into this extension while keeping all cached data">✨ Update Ready — Auto-Load</button>
-      <button class="sp-btn" id="onboard-btn" type="button" title="Open the step-by-step onboarding guide to sign in to SUSS portals &amp; Outlook and auto-crawl all folders">🧭 Onboarding Guide</button>
+      <button class="sp-btn" id="onboard-btn" type="button" title="Open the step-by-step onboarding guide to sign in to your SUSS portals and auto-crawl all folders">🧭 Onboarding Guide</button>
       <button class="sp-btn" id="check-update-btn" type="button" title="Check GitHub for a newer version and auto-load while keeping all cached data">Check for Updates</button>
       <button class="sp-btn sp-studybtn" id="study-btn" type="button" title="Toggle Study Mode &amp; Countdown Timer" aria-pressed="false">Study Mode</button>
       <button class="sp-btn" id="share-btn" type="button" title="Copy 1-click invite link for a classmate">Share Link</button>
@@ -84,7 +84,7 @@
     </div>
   </div>
   <h1 class="sp-title" id="title">SUSS Study Command Centre</h1>
-  <p class="sp-take" id="take">Sign in to Learnova, Canvas, eServices, SUSSConnect and SUSS Outlook in this browser (use 🧭 Onboarding Guide), then press Refresh All to populate your workspace.</p>
+  <p class="sp-take" id="take">Sign in to Learnova, Canvas, eServices and SUSSConnect in this browser (use 🧭 Onboarding Guide), then press Refresh All to populate your workspace.</p>
   <div class="sp-human-brief" id="human-brief" aria-label="Today's smart study briefing">
     <div class="sp-hb-left">
       <span class="sp-hb-greet" id="hb-greeting">Today's Focus</span>
@@ -100,7 +100,7 @@
     <div class="sp-src" id="src-pills" aria-label="Data sources"></div>
     <div class="sp-actions">
       <span class="sp-note" id="last-sync">Never synced</span>
-      <button class="sp-btn sp-primary" id="sync-btn" type="button" title="Refresh &amp; re-crawl all signed-in SUSS portals (Learnova, Canvas, eServices, SUSSConnect &amp; Outlook)"><svg class="sp-sync-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6"/><path d="M13.5 2.5v2.7h-2.7"/></svg><span id="sync-btn-label">Refresh All</span></button>
+      <button class="sp-btn sp-primary" id="sync-btn" type="button" title="Refresh &amp; re-crawl all signed-in SUSS portals (Learnova, Canvas, eServices &amp; SUSSConnect)"><svg class="sp-sync-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6"/><path d="M13.5 2.5v2.7h-2.7"/></svg><span id="sync-btn-label">Refresh All</span></button>
       <button class="sp-btn" id="save-btn" type="button">Save to laptop</button>
       <button class="sp-btn" id="copilot-btn" type="button" title="Prepare a planning brief and open Microsoft Copilot">Ask Copilot</button>
     </div>
@@ -120,14 +120,13 @@
       <span class="sp-act-stage" data-stage="canvas">Canvas</span>
       <span class="sp-act-stage" data-stage="eservices">eServices</span>
       <span class="sp-act-stage" data-stage="sussconnect">SUSSConnect</span>
-      <span class="sp-act-stage" data-stage="outlook">Outlook</span>
     </div>
     <div class="sp-act-counters" id="crawl-act-counters" aria-label="Discovered items">
       <span class="sp-act-cnt">📚 Courses: <b data-cnt="courses">0</b></span>
       <span class="sp-act-cnt">📁 Files &amp; Units: <b data-cnt="files">0</b></span>
       <span class="sp-act-cnt">⏰ Deadlines &amp; Exams: <b data-cnt="deadlines">0</b></span>
       <span class="sp-act-cnt">📊 Marks: <b data-cnt="grades">0</b></span>
-      <span class="sp-act-cnt">📧 Mail &amp; Notes: <b data-cnt="mail">0</b></span>
+      <span class="sp-act-cnt">💬 Inbox &amp; Notices: <b data-cnt="mail">0</b></span>
     </div>
     <div class="sp-act-console-head">
       <span class="sp-act-console-lbl">Verbose Live Activity Log · Read-Only Local GET (<span id="crawl-log-count">0 events</span>)</span>
@@ -247,7 +246,6 @@
     <a class="sp-qlink" href="https://sims1.suss.edu.sg/EService/Student/ECourseOfferConfirmation/ECourseOfferConfirmRequest.aspx" target="_blank" rel="noopener">Course Offer</a>
     <a class="sp-qlink" href="https://sims1.suss.edu.sg/EService/Student/StudentAcademicProfile/ViewExamResults.aspx" target="_blank" rel="noopener">Results</a>
     <a class="sp-qlink" href="https://sussconnect.suss.edu.sg/" target="_blank" rel="noopener">SUSSConnect</a>
-    <a class="sp-qlink" href="https://outlook.cloud.microsoft/mail/" target="_blank" rel="noopener">Outlook</a>
   </div>
 </div>
 
@@ -262,7 +260,7 @@
   <span class="sp-tab-sep" aria-hidden="true"></span>
   <button class="sp-tab" role="tab" data-tab="journey" aria-selected="false">Journey</button>
   <button class="sp-tab" role="tab" data-tab="scholarships" aria-selected="false">Scholarships</button>
-  <button class="sp-tab" role="tab" data-tab="email" aria-selected="false">Outlook Mail</button>
+  <button class="sp-tab" role="tab" data-tab="email" aria-selected="false">LMS Inbox</button>
   <button class="sp-tab" role="tab" data-tab="news" aria-selected="false">Campus News</button>
   <span class="sp-tab-sep" aria-hidden="true"></span>
   <button class="sp-tab" role="tab" data-tab="settings" aria-selected="false">Setup</button>
@@ -277,7 +275,7 @@
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
         <div>
           <h2>Do First · Priority Action Queue</h2>
-          <p class="sp-note" style="margin:2px 0 0">Ranked by urgency &amp; 23:55 cutoffs across Learnova, Canvas, eServices &amp; Outlook.</p>
+          <p class="sp-note" style="margin:2px 0 0">Ranked by urgency &amp; 23:55 cutoffs across Learnova, Canvas, eServices &amp; SUSSConnect.</p>
         </div>
         <div class="sp-actions" style="gap:6px">
           <button class="sp-btn" type="button" id="ov-log-date-btn" style="padding:4px 9px;font-size:12px">+ Log Date</button>
@@ -364,9 +362,9 @@
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
       <div>
         <h2>Action queue</h2>
-        <p class="sp-note" style="margin:2px 0 0">Each item shows which portal (Learnova, Canvas, eServices, SUSSConnect or Outlook) to open and what to complete there. The extension never submits, confirms courses, or pays on your behalf.</p>
+        <p class="sp-note" style="margin:2px 0 0">Each item shows which portal (Learnova, Canvas, eServices or SUSSConnect) to open and what to complete there. The extension never submits, confirms courses, or pays on your behalf.</p>
       </div>
-      <button class="sp-btn sp-primary" id="att-add-manual-btn" type="button">+ Add Outlook / CCA / Study Date</button>
+      <button class="sp-btn sp-primary" id="att-add-manual-btn" type="button">+ Add Email / CCA / Study Date</button>
     </div>
     <div class="sp-chips" role="group" aria-label="Filter to do">
       <button class="sp-chip" data-tfilter="all" aria-pressed="true">All</button>
@@ -448,7 +446,7 @@
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
       <div>
         <h2>Learnova &amp; Canvas Course Files &amp; Study Units</h2>
-        <p class="sp-note" style="margin:2px 0 0">Auto-crawled across every active Learnova (Brightspace) &amp; Canvas course: folder hierarchy, TMA/GBA/ECA briefs &amp; rubrics, past-year exam papers, lecture slides, and study units.</p>
+        <p class="sp-note" style="margin:2px 0 0">Auto-crawled metadata index across every active Learnova (Brightspace) &amp; Canvas course: folder hierarchy, TMA/GBA/ECA briefs &amp; rubrics, past-year exam papers, lecture slides, and study units (opens directly on official SUSS portals; never downloads or exports copyrighted courseware).</p>
       </div>
       <div class="sp-actions">
         <span class="sp-pill p-ok" id="cf-summary-pill">0 files · 0 folders</span>
@@ -468,7 +466,7 @@
       <button class="sp-chip" type="button" data-cfb="all" aria-pressed="true">All Materials</button>
       <button class="sp-chip" type="button" data-cfb="assessment" aria-pressed="false">Assessments &amp; Rubrics</button>
       <button class="sp-chip" type="button" data-cfb="revision" aria-pressed="false">Past-Year Papers &amp; Revision</button>
-      <button class="sp-chip" type="button" data-cfb="slides" aria-pressed="false">Slides &amp; Study Guides</button>
+      <button class="sp-chip" type="button" data-cfb="slides" aria-pressed="false">Slides &amp; Readings</button>
       <button class="sp-chip" type="button" data-cfb="unit" aria-pressed="false">Study Unit Modules</button>
       <button class="sp-chip" type="button" data-cfb="general" aria-pressed="false">Other Course Files</button>
     </div>
@@ -512,6 +510,15 @@
       </div>
     </div>
     <div class="sp-take" id="planner-reco" style="margin:10px 0"></div>
+    <div class="sp-mini-gantt-box" id="planner-mini-gantt-wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <span class="sp-label" id="planner-mini-gantt-title">7-Year Academic Journey Load &amp; Buffer Strip (Intake → Ceiling)</span>
+        <button class="sp-btn" id="open-full-gantt-btn" type="button" style="padding:3px 10px;font-size:12px" title="Open the full interactive module-by-module 7-Year Gantt Chart &amp; HTML/CSV exporter">📊 Open Full 7-Year Gantt &amp; Export →</button>
+      </div>
+      <div style="overflow-x:auto">
+        <svg id="planner-mini-gantt-svg" class="sp-mini-gantt-svg" viewBox="0 0 860 112" role="img" aria-label="7-Year Semester CU Load and Buffer Strip"></svg>
+      </div>
+    </div>
     <div class="sp-scroll">
       <table class="sp-table">
         <thead><tr><th>Semester</th><th>Planned modules</th><th class="sp-num">Mods</th><th class="sp-num">CU</th><th>Load &amp; advisory</th></tr></thead>
@@ -628,7 +635,7 @@
     <span class="sp-subnav-lbl">Jump to</span>
     <button class="sp-subnav-btn" type="button" data-scroll-to="cal-month-wrap">📅 Month &amp; Day View</button>
     <button class="sp-subnav-btn" type="button" data-scroll-to="clash-card">⚡ 60-Day Clash Detector</button>
-    <button class="sp-subnav-btn" type="button" data-scroll-to="manual-timeline-card">+ Log Outlook / CCA / Study Date</button>
+    <button class="sp-subnav-btn" type="button" data-scroll-to="manual-timeline-card">+ Log Email / CCA / Study Date</button>
     <button class="sp-subnav-btn" type="button" data-scroll-to="cal-all-card">📋 All Scheduled Dates</button>
   </div>
   <div class="sp-grid" id="cal-month-wrap">
@@ -643,7 +650,6 @@
         <button class="sp-chip" data-ctype="exam" aria-pressed="false"><i class="sp-dot" style="background:var(--c-exam)"></i>Exams</button>
         <button class="sp-chip" data-ctype="deadline" aria-pressed="false"><i class="sp-dot" style="background:var(--c-deadline)"></i>Deadlines</button>
         <button class="sp-chip" data-ctype="class" aria-pressed="false"><i class="sp-dot" style="background:var(--c-class)"></i>Classes</button>
-        <button class="sp-chip" data-ctype="outlook" aria-pressed="false"><i class="sp-dot" style="background:var(--c-outlook)"></i>Outlook appointments</button>
         <button class="sp-chip" data-ctype="event" aria-pressed="false"><i class="sp-dot" style="background:var(--c-event)"></i>SUSS events</button>
         <button class="sp-chip" data-ctype="manual" aria-pressed="false"><i class="sp-dot" style="background:var(--c-manual)"></i>Manual / CCA / Email</button>
         <button class="sp-chip" data-ctype="personal" aria-pressed="false"><i class="sp-dot" style="background:var(--c-personal)"></i>My calendars</button>
@@ -658,12 +664,12 @@
         <thead><tr><th>Time</th><th>What</th><th>Where</th></tr></thead>
         <tbody id="cal-day-rows"></tbody>
       </table>
-      <p class="sp-note">Pick a day in the month view. Classes &amp; deadlines sync from Learnova, Canvas &amp; Outlook; add personal .ics calendars under Setup.</p>
+      <p class="sp-note">Pick a day in the month view. Classes &amp; deadlines sync from Learnova &amp; Canvas; add personal .ics calendars under Setup.</p>
     </div>
   </div>
   <div class="sp-card" id="clash-card">
     <h2>60-Day Schedule Clash Detector</h2>
-    <p class="sp-note">Timed classes, exams, Outlook meetings, and personal calendar events that overlap in the next 60 days.</p>
+    <p class="sp-note">Timed classes, exams, manual sessions, and personal calendar events that overlap in the next 60 days.</p>
     <div class="sp-scroll">
       <table class="sp-table">
         <thead><tr><th>When</th><th>This</th><th>Overlaps with</th><th class="sp-num">Overlap</th></tr></thead>
@@ -674,14 +680,14 @@
   <div class="sp-card" id="manual-timeline-card">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
       <div>
-        <h2>Manual Timeline, Outlook Email &amp; CCA Planner</h2>
-        <p class="sp-note" style="margin:2px 0 0">Add deadlines, tutor/capstone meetings communicated via SUSS Outlook email, CCA commitments, and personal study milestones. Syncs automatically into <b>Today Countdowns</b>, <b>Action Queue</b>, the <b>60-Day Clash Detector</b>, <b>Study Mode</b>, and <b>.ics exports</b>.</p>
+        <h2>Manual Timeline, Email &amp; CCA Planner</h2>
+        <p class="sp-note" style="margin:2px 0 0">Add deadlines, tutor/capstone consultations communicated via email, CCA commitments, and personal study milestones. Syncs automatically into <b>Today Countdowns</b>, <b>Action Queue</b>, the <b>60-Day Clash Detector</b>, <b>Study Mode</b>, and <b>.ics exports</b>.</p>
       </div>
       <a class="sp-pill p-ok" href="https://www.reddit.com/r/Suss/comments/1yac66a/comment/19thg2vvlgrsy/" target="_blank" rel="noopener" style="text-decoration:none" title="Suggested by u/Feudal-Lords on r/Suss">✨ Community idea: u/Feudal-Lords ↗</a>
     </div>
     <div class="sp-actions" id="mt-form" style="gap:6px;flex-wrap:wrap;margin:12px 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--color-border-line);background:color-mix(in srgb,var(--color-bg) 52%,var(--color-panel))">
       <select id="mt-cat" class="sp-search" style="min-width:0;padding:5px 8px" aria-label="Timeline item source">
-        <option value="outlook">📧 Outlook Email</option>
+        <option value="outlook">📧 Email / Consultation</option>
         <option value="cca">🏅 SUSS CCA / Club</option>
         <option value="study">📚 Study Milestone</option>
         <option value="admin">📌 Course / Admin</option>
@@ -699,7 +705,7 @@
         </select>
       </label>
       <input type="text" id="mt-course" class="sp-search" placeholder="Course / CCA (e.g. MOD388)" style="width:155px;min-width:0;padding:5px 8px">
-      <input type="text" id="mt-title" class="sp-search" placeholder="What's happening? (e.g. Supervisor meeting from Outlook / GBA internal draft)" style="flex:1 1 240px;min-width:0;padding:5px 8px">
+      <input type="text" id="mt-title" class="sp-search" placeholder="What's happening? (e.g. Supervisor consultation / GBA internal draft)" style="flex:1 1 240px;min-width:0;padding:5px 8px">
       <input type="datetime-local" id="mt-start" class="sp-search" style="width:178px;min-width:0;padding:5px 8px" aria-label="Date and time">
       <input type="text" id="mt-where" class="sp-search" placeholder="Where / Note (e.g. Zoom / Blk C)" style="width:165px;min-width:0;padding:5px 8px">
       <button class="sp-btn sp-primary" id="mt-add-btn" type="button" style="padding:5px 12px">+ Add to Timeline</button>
@@ -708,7 +714,7 @@
       <div class="sp-chips" id="mt-filters" role="group" aria-label="Filter manual timeline items">
         <button class="sp-chip" type="button" data-mtf="open" aria-pressed="true">Open</button>
         <button class="sp-chip" type="button" data-mtf="all" aria-pressed="false">All</button>
-        <button class="sp-chip" type="button" data-mtf="outlook" aria-pressed="false">Outlook Email</button>
+        <button class="sp-chip" type="button" data-mtf="outlook" aria-pressed="false">Email / Consultation</button>
         <button class="sp-chip" type="button" data-mtf="cca" aria-pressed="false">SUSS CCA / Club</button>
         <button class="sp-chip" type="button" data-mtf="study" aria-pressed="false">Study Milestones</button>
         <button class="sp-chip" type="button" data-mtf="done" aria-pressed="false">Completed ✓</button>
@@ -989,6 +995,83 @@
 
 
 <section class="sp-page" id="journey" data-page hidden>
+  <div class="sp-card" id="journey-gantt-card">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>
+        <h2>Academic Journey Gantt Chart (&le; 7-Year Horizon)</h2>
+        <p class="sp-note" style="margin:2px 0 0">End-to-end visual roadmap across cleared, active, and planned modules against your candidature ceiling (default <b>&le; 7.0 years / 14 regular semesters</b>). Switch pacing tracks or inspect current-semester assessment gates below.</p>
+      </div>
+      <div class="sp-actions">
+        <label class="sp-small" for="jg-cap-years" style="display:inline-flex;align-items:center;gap:5px;font-weight:600">
+          Horizon:
+          <select id="jg-cap-years" class="sp-search" style="min-width:0;padding:4px 8px" aria-label="Academic journey ceiling in years">
+            <option value="7" selected>&le; 7.0 Yrs (14 Sems · Target Cap)</option>
+            <option value="8">&le; 8.0 Yrs (16 Sems · PT Statutory Max)</option>
+            <option value="6">&le; 6.0 Yrs (12 Sems · FT Cap)</option>
+            <option value="5">&le; 5.0 Yrs (10 Sems)</option>
+            <option value="4">&le; 4.0 Yrs (8 Sems)</option>
+          </select>
+        </label>
+        <button class="sp-btn" id="jg-export-html-btn" type="button" title="Download a standalone Dual-Theme (OLED Dark / Light) HTML Gantt Roadmap">⬇ Export Gantt (.html)</button>
+        <button class="sp-btn" id="jg-export-csv-btn" type="button" title="Download an Excel-ready semester Gantt matrix (.csv)">⬇ Export Matrix (.csv)</button>
+      </div>
+    </div>
+
+    <div class="sp-tiles" style="margin:12px 0 10px">
+      <div class="sp-tile">
+        <span class="sp-label">Cumulative Progress</span>
+        <span class="sp-big" id="jg-kpi-cum">—</span>
+        <span class="sp-small" id="jg-kpi-cum-sub">Cleared + active semester CU</span>
+      </div>
+      <div class="sp-tile">
+        <span class="sp-label">Projected Finish</span>
+        <span class="sp-big" id="jg-kpi-grad">—</span>
+        <span class="sp-small" id="jg-kpi-grad-sub">Based on selected pacing track</span>
+      </div>
+      <div class="sp-tile">
+        <span class="sp-label" id="jg-kpi-buf-lbl">Buffer vs 7.0-Yr Ceiling</span>
+        <span class="sp-big" id="jg-kpi-buf">—</span>
+        <span class="sp-small" id="jg-kpi-buf-sub">Unused contingency semesters</span>
+      </div>
+      <div class="sp-tile">
+        <span class="sp-label">Intake &amp; Retirement Locks</span>
+        <span class="sp-big" id="jg-kpi-locks">—</span>
+        <span class="sp-small" id="jg-kpi-locks-sub">Single-intake &amp; expiring courses</span>
+      </div>
+    </div>
+
+    <div class="sp-gantt-toolbar">
+      <div class="sp-chips" id="jg-view-chips" role="group" aria-label="Gantt view mode">
+        <button class="sp-chip" type="button" data-gview="macro" aria-pressed="true">Macro Degree Gantt (Intake → Ceiling)</button>
+        <button class="sp-chip" type="button" data-gview="micro" aria-pressed="false">Current Semester Execution Gantt (Deadlines &amp; Exams)</button>
+      </div>
+      <div class="sp-chips" role="group" aria-label="Graduation planner pace">
+        <button class="sp-chip" type="button" data-plan="balanced" aria-pressed="true">Balanced · Optimum GPA</button>
+        <button class="sp-chip" type="button" data-plan="fastest" aria-pressed="false">Fastest Finish</button>
+        <button class="sp-chip" type="button" data-plan="light" aria-pressed="false">Ultra-Light (2 mods/sem)</button>
+      </div>
+    </div>
+
+    <div class="sp-gantt-legend">
+      <span class="sp-gantt-sw"><span style="color:#4a94f0">●</span> Major / Compulsory</span>
+      <span class="sp-gantt-sw"><span style="color:#e0a020">■</span> Minor</span>
+      <span class="sp-gantt-sw"><span style="color:#22b07d">◆</span> SUSS Core</span>
+      <span class="sp-gantt-sw"><span style="color:#8b5cf6">★</span> Elective</span>
+      <span class="sp-gantt-sw"><span style="color:#ef5757">▲</span> Final Offering / Ceiling Gate</span>
+      <span class="sp-gantt-sw">[Hatched] Unused Buffer Semesters</span>
+    </div>
+
+    <div class="sp-gantt-scroll">
+      <svg id="jg-svg" class="sp-gantt-svg" viewBox="0 0 1240 420" role="img" aria-label="Academic Journey Gantt Chart"></svg>
+    </div>
+
+    <div class="sp-gantt-inspect" id="jg-inspect">
+      <span id="jg-inspect-text">Click or hover any course bar on the Gantt chart to inspect its credit units, grade / target grade, offering window, and retirement locks.</span>
+      <button class="sp-btn" id="jg-pin-jump-btn" type="button" hidden style="padding:3px 10px;font-size:12px">📌 Customise / Pin Semesters →</button>
+    </div>
+    <p class="sp-source-guard" style="margin-top:8px"><strong>Source-check notice:</strong> Gantt timelines, candidature ceilings, and presentation windows are local planning estimates derived from your last sync — always verify your official Maximum Candidature, Course Offer Confirmation, and retirement flags directly on <a href="https://sims1.suss.edu.sg/EService/Student/default.aspx" target="_blank" rel="noopener">eServices</a> and official SUSS Curriculum Plans.</p>
+  </div>
+
   <div class="sp-card" id="grad-milestones-card">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
       <div>
@@ -1014,26 +1097,6 @@
       <div class="sp-actions"><button class="sp-btn sp-primary" id="note-add" type="button">Add note</button><span class="sp-note" id="note-status" role="status"></span></div>
       <div class="sp-label" style="margin-top:var(--cds-gap-sm)">Saved notes</div>
       <div class="sp-scroll" id="notes-list"></div>
-    </div>
-  </div>
-  <div class="sp-card" id="outlook-notes-card">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-      <div>
-        <h2>Synced SUSS Outlook Notes &amp; To-Do Tasks</h2>
-        <p class="sp-note" style="margin:2px 0 0">Fetched read-only from your signed-in SUSS Outlook browser tab (Sticky Notes, Notes folder &amp; Microsoft To-Do tasks). Copy any item into your permanent local notes or pin due tasks onto your timeline.</p>
-      </div>
-      <div class="sp-actions">
-        <span class="sp-pill" id="oln-status-pill">Not synced yet</span>
-        <button class="sp-btn" id="oln-connect-btn" type="button">Enable &amp; Sign In to Outlook</button>
-        <button class="sp-btn sp-primary" id="oln-refresh-btn" type="button">🔄 Refresh</button>
-        <a class="sp-btn" href="https://outlook.cloud.microsoft/mail/notes" target="_blank" rel="noopener" style="text-decoration:none">Open Outlook Notes ↗</a>
-      </div>
-    </div>
-    <div class="sp-scroll" style="max-height:24rem;margin-top:10px">
-      <table class="sp-table">
-        <thead><tr><th>Source / Folder</th><th>Note or To-Do Task</th><th>Updated / Due</th><th>Actions</th></tr></thead>
-        <tbody id="oln-rows"></tbody>
-      </table>
     </div>
   </div>
 </section>
@@ -1067,32 +1130,15 @@
 
 
 <section class="sp-page" id="email" data-page hidden>
-  <div class="sp-card" id="outlook-sync-card">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-      <div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <h2 style="margin:0">SUSS Outlook Browser Sync (Mail Folders, Appointments &amp; Notes)</h2>
-          <span class="sp-pill" id="ol-sync-pill">Sign in via browser</span>
-        </div>
-        <p class="sp-note" id="ol-sync-note" style="margin:4px 0 0">Sign in to your SUSS Microsoft Outlook account in a browser tab, then click <b>Refresh Outlook &amp; All Portals</b>. The extension automatically crawls your Outlook mail folders, calendar appointments/Teams meetings, Sticky Notes, and To-Do tasks locally without storing your password or tokens.</p>
-      </div>
-      <div class="sp-actions" style="flex-wrap:wrap">
-        <button class="sp-btn" id="ol-connect-btn" type="button">Enable &amp; Sign In to Outlook</button>
-        <button class="sp-btn sp-primary" id="ol-refresh-btn" type="button">🔄 Refresh Outlook &amp; All Portals</button>
-        <a class="sp-btn" href="https://outlook.cloud.microsoft/mail/" target="_blank" rel="noopener" style="text-decoration:none">Open Outlook Web ↗</a>
-      </div>
-    </div>
-    <div class="sp-chips" id="ol-folder-chips" role="group" aria-label="Crawled mail folders" style="margin-top:10px"></div>
-  </div>
   <div class="sp-tiles">
-    <div class="sp-tile"><span class="sp-label">Items read</span><span class="sp-big" id="em-total">—</span><span class="sp-small" id="em-total-sub">Outlook folders &amp; Canvas inbox</span></div>
-    <div class="sp-tile"><span class="sp-label">Unread</span><span class="sp-big" id="em-unread">—</span><span class="sp-small">Unread across synced folders</span></div>
+    <div class="sp-tile"><span class="sp-label">Items read</span><span class="sp-big" id="em-total">—</span><span class="sp-small" id="em-total-sub">Canvas inbox &amp; LMS alerts</span></div>
+    <div class="sp-tile"><span class="sp-label">Unread</span><span class="sp-big" id="em-unread">—</span><span class="sp-small">Unread LMS inbox &amp; notices</span></div>
     <div class="sp-tile"><span class="sp-label">This semester</span><span class="sp-big" id="em-recent">—</span><span class="sp-small" id="em-recent-sub">Since the semester started</span></div>
-    <div class="sp-tile sp-alert"><span class="sp-label">Need action</span><span class="sp-big" id="em-action">—</span><span class="sp-small">Flagged or action-required mail</span></div>
+    <div class="sp-tile sp-alert"><span class="sp-label">Need action</span><span class="sp-big" id="em-action">—</span><span class="sp-small">Action-required LMS items</span></div>
   </div>
   <div class="sp-card">
-    <h2>Summary of your SUSS mail &amp; Outlook folders</h2>
-    <p class="sp-note" id="em-source-note">Combined from your signed-in SUSS Outlook mail folders, Canvas inbox, and Canvas notifications.</p>
+    <h2>Summary of your LMS inbox &amp; course alerts</h2>
+    <p class="sp-note" id="em-source-note">Combined from your Canvas inbox conversations, Learnova &amp; Canvas course announcements, and LMS activity alerts.</p>
     <div class="sp-digest" id="em-digest"></div>
   </div>
   <div class="sp-grid">
@@ -1138,11 +1184,10 @@
     </div>
   </div>
   <div class="sp-card">
-    <h2>Manual Outlook email date &amp; meeting logger</h2>
-    <p class="sp-note">Keep a signed-in <a href="https://outlook.cloud.microsoft/mail/" target="_blank" rel="noopener">SUSS Outlook</a> tab open in Chrome so <b>Refresh All</b> automatically syncs your mail folders, calendar appointments, and notes. If an unscheduled deadline, capstone supervision, or CCA session is mentioned inside an email body without a calendar invite, click <b>+ Log Outlook Email Date / Meeting</b> to pin it into your Overview Countdowns, Attention list, and 60-Day Clash Finder (suggested by <b>u/Feudal-Lords</b>).</p>
+    <h2>Manual email date &amp; meeting logger</h2>
+    <p class="sp-note">If an unscheduled deadline, capstone supervision, or CCA session is communicated via email without an LMS calendar entry, click <b>+ Log Email Date / Meeting</b> below (or export/import a standard <code>.ics</code> calendar under <b>Setup → My calendars</b>) to pin it directly into your Today Countdowns, Action Queue, Study Mode, and 60-Day Clash Detector (suggested by <b>u/Feudal-Lords</b>).</p>
     <div class="sp-actions">
-      <a class="sp-btn" href="https://outlook.cloud.microsoft/mail/" target="_blank" rel="noopener">Open Outlook</a>
-      <button class="sp-btn sp-primary" id="em-add-outlook-btn" type="button">+ Log Outlook Email Date / Meeting</button>
+      <button class="sp-btn sp-primary" id="em-add-outlook-btn" type="button">+ Log Email Date / Meeting</button>
     </div>
   </div>
 </section>
@@ -1159,7 +1204,6 @@
         <label><input type="checkbox" data-conn="canvas"> Canvas: course folders &amp; files, study units, weights, assignments, scores, announcements, inbox</label>
         <label><input type="checkbox" data-conn="eservices"> eServices: progression roadmap, courses, offer confirmation, GPA, exams, results</label>
         <label><input type="checkbox" data-conn="sussconnect"> SUSSConnect: all subscribed topic folders, student news, events, notifications</label>
-        <label><input type="checkbox" data-conn="outlook"> SUSS Outlook (browser tab): all mail folders, calendar appointments &amp; Sticky Notes / To-Do tasks</label>
         <label><input type="checkbox" data-conn="calendars"> My calendars: personal links and .ics files below</label>
       </fieldset>
       <div class="sp-actions" style="flex-wrap:wrap">
@@ -1168,7 +1212,6 @@
         <a class="sp-btn" href="https://lmslogin.suss.edu.sg/" target="_blank" rel="noopener">Log in to Canvas</a>
         <a class="sp-btn" href="https://sims1.suss.edu.sg/EService/Student/default.aspx" target="_blank" rel="noopener">Open eServices</a>
         <a class="sp-btn" href="https://sussconnect.suss.edu.sg/" target="_blank" rel="noopener">Open SUSSConnect</a>
-        <button class="sp-btn" id="settings-outlook-btn" type="button">Enable &amp; Open Outlook</button>
       </div>
     </div>
     <div class="sp-card sp-form">
@@ -1239,10 +1282,11 @@
   </div>
   <div class="sp-card" id="reddit-feedback-card">
     <h2>Thank you &amp; community feedback (r/Suss)</h2>
-    <p class="sp-note" style="line-height:1.6">Thank you to all users for downloading SUSS Command Centre. All feedback is captured in the <a href="https://www.reddit.com/r/Suss/comments/1yac66a/built_a_free_1click_suss_study_dashboard_for/" target="_blank" rel="noopener">r/Suss Reddit post</a> — this helps me as the developer uncover blindspots and make the app better, hoping this helps all SUSS students manage better and create more time for our studies and families.</p>
-    <p class="sp-small" style="margin:6px 0 10px;padding:8px 10px;border-radius:8px;border:1px solid var(--color-border-line);background:color-mix(in srgb,var(--color-bg) 50%,var(--color-panel))"><b>Community contributors:</b> Special thanks to <a href="https://www.reddit.com/r/Suss/comments/1yac66a/comment/19thg2vvlgrsy/" target="_blank" rel="noopener"><b>u/Feudal-Lords</b></a> on r/Suss for suggesting the <b>Manual Timeline, Outlook Email &amp; CCA Planner</b> (for logging Outlook email dates, CCA commitments, and personal study timelines into Overview Countdowns, Attention, and the 60-Day Calendar Clash Finder).</p>
+    <p class="sp-note" style="line-height:1.6">Thank you to all users for downloading SUSS Command Centre. Feature updates and community feedback are shared on <a href="https://www.reddit.com/r/Suss/comments/1yac66a/built_a_free_1click_suss_study_dashboard_for/" target="_blank" rel="noopener">our original r/Suss feedback thread</a> and the <a href="https://www.reddit.com/r/Suss/comments/1yqtaur/update_v110_on_the_free_1click_suss_study/" target="_blank" rel="noopener">v1.1.2 r/Suss update &amp; changelog thread</a> — helping uncover blindspots and make the dashboard better so fellow SUSS students can create more time for studies, work, and family.</p>
+    <p class="sp-small" style="margin:6px 0 10px;padding:8px 10px;border-radius:8px;border:1px solid var(--color-border-line);background:color-mix(in srgb,var(--color-bg) 50%,var(--color-panel))"><b>Community contributors:</b> Special thanks to <a href="https://www.reddit.com/r/Suss/comments/1yac66a/comment/19thg2vvlgrsy/" target="_blank" rel="noopener"><b>u/Feudal-Lords</b></a> on r/Suss for suggesting the <b>Manual Timeline, Email &amp; CCA Planner</b> so deadlines, tutor consultations, and CCA commitments sync directly into Countdowns, Action Priority, Study Mode, and the 60-Day Clash Detector.</p>
     <div class="sp-actions">
-      <a class="sp-btn sp-primary" href="https://www.reddit.com/r/Suss/comments/1yac66a/built_a_free_1click_suss_study_dashboard_for/" target="_blank" rel="noopener" style="text-decoration:none">Open r/Suss Feedback Thread</a>
+      <a class="sp-btn sp-primary" href="https://www.reddit.com/r/Suss/comments/1yqtaur/update_v110_on_the_free_1click_suss_study/" target="_blank" rel="noopener" style="text-decoration:none">Open v1.1.2 Update Thread (r/Suss) ↗</a>
+      <a class="sp-btn" href="https://www.reddit.com/r/Suss/comments/1yac66a/built_a_free_1click_suss_study_dashboard_for/" target="_blank" rel="noopener" style="text-decoration:none">Open Original Feedback Thread ↗</a>
     </div>
   </div>
   <div class="sp-card">
@@ -1334,20 +1378,20 @@
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
     <div>
       <p class="sp-eyebrow" style="margin:0 0 2px">GUIDED ONBOARDING · SIGN IN VIA BROWSER &amp; AUTO-CRAWL</p>
-      <h2 id="onboarding-title" style="margin:0">Onboard Your SUSS Portals (Learnova, Canvas, eServices &amp; Outlook)</h2>
+      <h2 id="onboarding-title" style="margin:0">Onboard Your SUSS Portals (Learnova, Canvas, eServices &amp; SUSSConnect)</h2>
     </div>
-    <span class="sp-pill p-ok" id="ob-ready-pill">0 / 5 signed in</span>
+    <span class="sp-pill p-ok" id="ob-ready-pill">0 / 4 signed in</span>
   </div>
-  <p class="sp-note" style="margin:8px 0">Follow these 3 quick steps once. As soon as you finish Step 3, the extension automatically crawls your Learnova &amp; Canvas course folders, study units, OCAS grading weights, academic progression, SUSSConnect topics, and SUSS Outlook mail folders, appointments &amp; notes — and populates every tab of your dashboard. Anytime later, just press <b>Refresh All</b> in the header.</p>
+  <p class="sp-note" style="margin:8px 0">Follow these 3 quick steps once. As soon as you finish Step 3, the extension automatically crawls your Learnova &amp; Canvas course folders, study units, OCAS grading weights, academic progression, and SUSSConnect topics — and populates every tab of your dashboard. Anytime later, just press <b>Refresh All</b> in the header.</p>
 
   <div class="sp-small" style="padding:9px 12px;border-radius:10px;border:1px solid var(--color-border-line);background:color-mix(in srgb,var(--color-bg) 52%,var(--color-panel));margin-bottom:10px">
-    <strong>Step 1 — 100% Local &amp; Read-Only:</strong> You sign in directly inside normal browser tabs. The extension never asks for or stores your password, never runs a remote server, and never submits, confirms, or alters anything on SUSS portals or Outlook.
+    <strong>Step 1 — 100% Local &amp; Read-Only:</strong> You sign in directly inside normal browser tabs. The extension never asks for or stores your password, never runs a remote server, and never submits, confirms, or alters anything on SUSS portals.
   </div>
 
   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
     <strong class="sp-small">Step 2 — Sign in to your SUSS tabs in this browser (auto-detected live):</strong>
     <div class="sp-actions" style="gap:6px">
-      <button class="sp-btn" id="ob-open-all-btn" type="button">Open All 5 Sign-In Tabs</button>
+      <button class="sp-btn" id="ob-open-all-btn" type="button">Open All 4 Sign-In Tabs</button>
       <button class="sp-btn" id="ob-recheck-btn" type="button">Re-check Sign-Ins</button>
     </div>
   </div>
@@ -1380,12 +1424,6 @@
           <td id="ob-st-sussconnect"><span class="sp-pill">Checking…</span></td>
           <td><a class="sp-btn" href="https://sussconnect.suss.edu.sg/" target="_blank" rel="noopener" style="padding:4px 9px;text-decoration:none">Sign in ↗</a></td>
         </tr>
-        <tr>
-          <td><strong>5. SUSS Outlook</strong></td>
-          <td class="sp-small">All mail folders &amp; messages, calendar appointments/Teams meetings (clash-checked), Sticky Notes &amp; To-Do tasks (keep tab open)</td>
-          <td id="ob-st-outlook"><span class="sp-pill">Checking…</span></td>
-          <td><button class="sp-btn" id="ob-outlook-btn" type="button" style="padding:4px 9px">Enable &amp; Sign in ↗</button></td>
-        </tr>
       </tbody>
     </table>
   </div>
@@ -1413,14 +1451,13 @@
       <span class="sp-act-stage" data-stage="canvas">2. Canvas</span>
       <span class="sp-act-stage" data-stage="eservices">3. eServices</span>
       <span class="sp-act-stage" data-stage="sussconnect">4. SUSSConnect</span>
-      <span class="sp-act-stage" data-stage="outlook">5. Outlook</span>
     </div>
     <div class="sp-act-counters" id="ob-act-counters" aria-label="Discovered items">
       <span class="sp-act-cnt">📚 Courses: <b data-cnt="courses">0</b></span>
       <span class="sp-act-cnt">📁 Files &amp; Units: <b data-cnt="files">0</b></span>
       <span class="sp-act-cnt">⏰ Deadlines &amp; Exams: <b data-cnt="deadlines">0</b></span>
       <span class="sp-act-cnt">📊 Marks: <b data-cnt="grades">0</b></span>
-      <span class="sp-act-cnt">📧 Mail &amp; Notes: <b data-cnt="mail">0</b></span>
+      <span class="sp-act-cnt">💬 Inbox &amp; Notices: <b data-cnt="mail">0</b></span>
     </div>
     <div class="sp-act-console-head">
       <span class="sp-act-console-lbl">Verbose Live Activity Log · Read-Only Local GET (<span id="ob-log-count">1 event</span>)</span>

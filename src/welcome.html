@@ -13,7 +13,7 @@
   <header class="sp-head">
     <p class="sp-eyebrow">SUSS Command Centre · Unofficial · Guided 1-Minute Onboarding</p>
     <h1 class="sp-title">Onboard your SUSS portals — then watch every folder auto-populate</h1>
-    <p class="sp-take">Sign in to your SUSS portals in this browser once. As soon as onboarding completes, the extension automatically crawls your <b>Learnova (Brightspace)</b> &amp; <b>Canvas</b> courses, OCAS weights, study units, and course files, <b>eServices</b> academic progression &amp; exam seats, <b>SUSSConnect</b> notices, and your signed-in <b>SUSS Outlook</b> mail folders, appointments, and notes — 100% locally and read-only on your computer.</p>
+    <p class="sp-take">Sign in to your SUSS portals in this browser once. As soon as onboarding completes, the extension automatically crawls your <b>Learnova (Brightspace)</b> &amp; <b>Canvas</b> courses, OCAS weights, study units, and course files, <b>eServices</b> academic progression &amp; exam seats, and <b>SUSSConnect</b> notices &amp; campus events — 100% locally and read-only on your computer.</p>
   </header>
 
   <section class="sp-card wl-step" id="consent-step" style="border-color:color-mix(in srgb,var(--c0) 45%,var(--color-border-line))">
@@ -55,11 +55,6 @@
             <td id="st-sussconnect"><span class="sp-pill">Checking…</span></td>
             <td><a class="sp-btn" href="https://sussconnect.suss.edu.sg/" target="_blank" rel="noopener">Sign in</a></td>
           </tr>
-          <tr>
-            <td><b>5. SUSS Outlook (Mail, Appointments &amp; Notes)</b><div class="sp-small">Sign in via browser tab &amp; keep Outlook open — fetches <b>all mail folders</b>, <b>calendar appointments/Teams meetings</b> (clash-checked!), and <b>Outlook sticky notes &amp; To-Do tasks</b></div></td>
-            <td id="st-outlook"><span class="sp-pill">Optional · Connect</span></td>
-            <td><button class="sp-btn" id="connect-outlook-btn" type="button">Enable &amp; Sign in</button><div class="sp-small">Keep Outlook tab open</div></td>
-          </tr>
         </tbody>
       </table>
       <div class="sp-actions" style="flex-wrap:wrap">
@@ -89,7 +84,7 @@
     <div class="wl-num">3</div>
     <div class="wl-body">
       <h2>Step 3 of 3 — Finish Onboarding &amp; Auto-Crawl All Folders</h2>
-      <p class="sp-note">Crawling starts <b>automatically</b> once all 5 portals turn green — or click <b>Complete Onboarding &amp; Start Full Crawl</b> right now to crawl whichever portals you have signed into. Watch the live <b>Crawl Activity Bar</b> below as each portal populates.</p>
+      <p class="sp-note">Crawling starts <b>automatically</b> once all 4 portals turn green — or click <b>Complete Onboarding &amp; Start Full Crawl</b> right now to crawl whichever portals you have signed into. Watch the live <b>Crawl Activity Bar</b> below as each portal populates.</p>
       <div class="sp-actions" style="flex-wrap:wrap">
         <button class="sp-btn sp-primary" id="go" type="button">🚀 Complete Onboarding &amp; Start Full Crawl</button>
         <a class="sp-btn" href="dashboard.html" style="text-decoration:none">Skip straight to Dashboard →</a>
@@ -110,14 +105,13 @@
           <span class="sp-act-stage" data-stage="canvas">2. Canvas</span>
           <span class="sp-act-stage" data-stage="eservices">3. eServices</span>
           <span class="sp-act-stage" data-stage="sussconnect">4. SUSSConnect</span>
-          <span class="sp-act-stage" data-stage="outlook">5. Outlook</span>
         </div>
         <div class="sp-act-counters" id="wl-act-counters" aria-label="Discovered items">
           <span class="sp-act-cnt">📚 Courses: <b data-cnt="courses">0</b></span>
           <span class="sp-act-cnt">📁 Files &amp; Units: <b data-cnt="files">0</b></span>
           <span class="sp-act-cnt">⏰ Deadlines &amp; Exams: <b data-cnt="deadlines">0</b></span>
           <span class="sp-act-cnt">📊 Marks: <b data-cnt="grades">0</b></span>
-          <span class="sp-act-cnt">📧 Mail &amp; Notes: <b data-cnt="mail">0</b></span>
+          <span class="sp-act-cnt">💬 Inbox &amp; Notices: <b data-cnt="mail">0</b></span>
         </div>
         <div class="sp-act-console-head">
           <span class="sp-act-console-lbl">Verbose Live Activity Log · Read-Only Local GET (<span id="wl-log-count">1 event</span>)</span>
@@ -147,7 +141,7 @@
     <h2>Good to know</h2>
     <ul class="wl-tips">
       <li><b>Pin the extension</b> from the puzzle-piece icon in your browser toolbar so your Command Centre is always one click away.</li>
-      <li><b>1-Click Refresh Anytime:</b> Press <b>🔄 Refresh All</b> in the top bar of the dashboard whenever you want to re-crawl Canvas folders, eServices, SUSSConnect, and your open Outlook tab (background auto-refresh also runs hourly).</li>
+      <li><b>1-Click Refresh Anytime:</b> Press <b>🔄 Refresh All</b> in the top bar of the dashboard whenever you want to re-crawl Learnova, Canvas folders, eServices, and SUSSConnect (background auto-refresh also runs hourly).</li>
       <li><b>100% local &amp; zero developer servers:</b> All data is fetched read-only and rendered exclusively inside your browser on this computer. Never use on a shared/public PC without clicking <b>Delete everything</b> afterwards.</li>
       <li><b>Terms &amp; Disclaimer:</b> Created by <strong id="author-seal">SUSS Student (PI: W2410538)</strong> — Personal Non-Commercial Student Use Only. Unofficial; not affiliated with or endorsed by SUSS. Provided "as is" without warranty — this extension does not replace official records, so always verify deadlines, exams, offers, calculations, and results directly on official SUSS portals. See <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/TERMS.md" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://github.com/zeronett777-ux/suss-study-dashboard/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Notice</a>.</li>
     </ul>

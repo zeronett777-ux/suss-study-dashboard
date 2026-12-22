@@ -1,6 +1,6 @@
 # Terms of Use & General Disclaimer
 
-**Last updated: 21 December 2026 (v1.0.2)**  
+**Last updated: 22 December 2026 (v1.1.2)**  
 **Project:** SUSS Command Centre (Unofficial)  
 **Licence:** [Personal Non-Commercial Student Use Licence](LICENSE)
 
@@ -13,6 +13,7 @@ By downloading, installing, loading, or using **SUSS Command Centre (Unofficial)
 1. **Unofficial Community Project:** This Extension is an independent personal study organiser built by a fellow SUSS student. It is **not** affiliated with, endorsed by, sponsored by, authorised by, or officially connected with **Singapore University of Social Sciences (SUSS)**, D2L (Brightspace / Learnova), Instructure (Canvas), Microsoft, Google, or Apple. All portal and product names belong to their respective owners and are referenced solely to describe compatibility.
 2. **Non-Commercial Purpose Only:** This Extension is shared free of charge solely to help fellow SUSS students better manage their coursework, deadlines, CGPA planning, and study–work–family balance. **It is strictly not for commercial purposes.** You must **not** sell, rent, charge fees for, monetise, bundle into paid tutoring/consulting services, or redistribute this Extension (or any part or export of it) for monetary or commercial gain.
 3. **Institutional Cooperation:** Should SUSS IT or Administration wish to request any rate-limit adjustment, modification, or removal, please open an issue at `https://github.com/zeronett777-ux/suss-study-dashboard/issues` and it will be honoured promptly.
+4. **Respect for SUSS & Licensor Intellectual Property (No Courseware Exporting):** All university course materials, digital textbooks and study books, lecture slides, past-year examination papers, assessment briefs, and portal contents are the copyrighted intellectual property of **SUSS and/or its respective publishers and licensors** under the Singapore Copyright Act 2021. The Extension strictly indexes course metadata and opens official SUSS portal hyperlinks inside your signed-in browser; it does **not** download, scrape, format-shift, convert, reproduce, or export copyrighted courseware or textbooks.
 
 ---
 
@@ -23,7 +24,7 @@ By downloading, installing, loading, or using **SUSS Command Centre (Unofficial)
 
 1. **Secondary Study Aid Only:** The Extension (including its interactive preview and any saved `SUSS-Dashboard.html`, `suss-data.json`, or `suss-calendar.ics` files) is a supplementary convenience viewer and personal planning aid. **It does not replace, supersede, or act as your actual official academic, assessment, examination, course-registration, eCourse offer confirmation, Pass/Fail (P/F), scholarship, or financial records.** Whenever any difference or ambiguity exists, the **actual official source** (`learnova.suss.edu.sg`, `canvas.suss.edu.sg`, `sims1.suss.edu.sg`, `sussconnect.suss.edu.sg`, `suss.edu.sg`, official SUSS handbooks/course guides, and external scholarship providers) **always prevails**.
 2. **Possible Code Misinterpretation & Sync / Caching Lag:** All figures, dates, and projections shown in the Extension are automated local outputs that may be incomplete, outdated, or inaccurate due to:
-   - **Code, parser, or formula misinterpretation:** HTML/API parsing errors, layout changes on university portals, rounding differences, or estimation assumptions in the Course Score Calculator (`OCAS`/`OES`), Pass/Fail Quota & CGPA Optimiser, Remaining Modules Planner, Scholarships Directory matchers, or Calendar Clash Finder;
+   - **Code, parser, or formula misinterpretation:** HTML/API parsing errors, layout changes on university portals, rounding differences, or estimation assumptions in the Course Score Calculator (`OCAS`/`OES`), Pass/Fail Quota & CGPA Optimiser, Academic Journey Gantt Chart (`<= 7-Year` / Candidature Horizon), Remaining Modules Planner, Scholarships Directory matchers, or Calendar Clash Finder;
    - **Lag between the Extension and the actual source:** delays between live portal updates and your last background or manual sync, expired browser login sessions retaining older cached data, cached information preserved across 1-click GitHub auto-updates before re-syncing, offline saved copies, or network/portal downtime; and
    - **Course or policy variations:** module-specific grading rules, special pass thresholds, programme-specific P/F exclusions or windows, or updated university/scholarship terms.
 3. **Mandatory Verification Against Official Portals:** **You are responsible for checking and verifying every figure, mark, weightage, deadline, exam date/time/venue/seat, course offer window, registration status, P/F rule, scholarship requirement, fee, and graduation requirement directly against the actual official source before taking or omitting any action.**
